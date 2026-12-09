@@ -1,0 +1,7 @@
+model_id,notebook,architecture,representation,target_order,seed,checkpoint_selection,checkpoint_sha256,source_status,provenance_note
+n06_baseline_seed42,N06,PTBXL_CompactResNet1D_v1,12-lead 250Hz waveform,NORM|MI|STTC|CD|HYP,42,lowest validation BCE,PENDING,not published,Configuration reported; exact source and checkpoint to be inspected
+n07_age_color_seed42,N07,PENDING,age-color,NORM|MI|STTC|CD|HYP,42,PENDING,PENDING,not published,Historical artifact reconciliation pending
+n07_gray_seed42,N07,PENDING,grayscale control,NORM|MI|STTC|CD|HYP,42,PENDING,PENDING,not published,Historical artifact reconciliation pending
+n08_spatial_seed42,N08,SpatialLeadTimeCNN,lead-time with view coordinates,NORM|MI|STTC|CD|HYP,42,lowest validation BCE,PENDING,not published,Recorded best epoch 26; verify source artifacts
+legacy_xception_candidate_c_color_seed42,N11,timm legacy_xception,Candidate C RGB,NORM|MI|STTC|CD|HYP,42,lowest validation BCE,a89c381ef859afa2cfde00a4291566d609640d9035634d323c81b8c54e932359,not published,Checkpoint verification reported; original cache manifest missing
+legacy_xception_candidate_c_luminance_gray_seed42,N11,timm legacy_xception,PIL luminance gray replicated to RGB,NORM|MI|STTC|CD|HYP,42,lowest validation BCE,ea690131c536f2890edb624f95ba61e99d356a5bab6f850d4ded50c69dcdce71,not published,Recorded best epoch 3; original cache manifest missing
