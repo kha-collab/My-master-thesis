@@ -1,195 +1,276 @@
-# PTB-XL ECG Deep Learning — Master's Thesis
+# PTB-XL ECG Deep Learning — Master's Thesis / PTB-XL 心電圖深度學習碩士論文
 
-**A modelling-focused study of waveform, demographic-coloring and spatial ECG representations.**
+**A modelling- and preprocessing-focused study of waveform, demographic-coloring and spatial ECG representations.**  
+**以波形、人口學著色與空間心電圖表示為核心的模型與前處理研究。**
 
 Author: Kyaw Htin Aung (丘寶廷)  
+作者：Kyaw Htin Aung（丘寶廷）
+
 Programme: Master Program of AI Application in Health Industry, Kaohsiung Medical University  
+學程：高雄醫學大學健康產業人工智慧應用碩士學位學程
+
 Thesis supervisor: Prof. Henry Horng-Shing Lu  
+論文指導教授：Prof. Henry Horng-Shing Lu
+
 Clinical advisor: Dr. Tsai  
-Documentation updated: 9 December 2026
+臨床顧問：Dr. Tsai
 
-> **Repository status:** This repository currently provides project documentation. Executable notebooks, trained weights, environments and evaluation artifacts have not yet been published here. Results below summarize author-supplied project records; they have not been independently reproduced from this repository.
+Documentation updated: 10 December 2026  
+文件更新日期：2026 年 12 月 10 日
 
-## Modelling documentation
+> **Repository status:** This public repository currently provides reviewed project documentation and compact metadata only. Large datasets, credentialed patient data, private clinical data, trained weights and unreconciled caches are intentionally not redistributed here.  
+> **儲存庫狀態：** 本公開儲存庫目前提供已審閱的專案文件與精簡中繼資料。大型資料集、需授權的病人資料、私人臨床資料、訓練權重與尚未完成來源核對的快取檔案，均不在此重新散布。
 
-- [Model registry](docs/model_registry.csv): six recorded model entries and outstanding evidence gaps.
-- [Reproduction guide](docs/reproduction.md): requirements for metric recalculation, inference reproduction and training reproduction.
-- [Candidate C model card](docs/candidate_c_model_card.md): intended task, training settings and limitations.
+> Results below summarize the project's recorded experiments. A result being documented here does not by itself mean that the complete executable reproduction package has already been published.  
+> 下列結果整理自本專案已記錄的實驗。結果被記錄在此，並不代表完整可執行的重現套件已經公開。
 
-## Research questions
+## Documentation / 文件導覽
 
-The completed experimental core investigates five-class, multi-label ECG classification:
+- [Frozen preprocessing record / 凍結前處理紀錄](docs/preprocessing.md)  
+  Jupyter/SciPy reference processing, MATLAB independent validation, Kaggle/SciPy reproduction, QC and cohort reconciliation.  
+  Jupyter/SciPy 參考前處理、MATLAB 獨立驗證、Kaggle/SciPy 重現、QC 與 cohort 對齊說明。
+- [Model registry / 模型登錄表](docs/model_registry.csv)  
+  Compact registry of recorded model entries and evidence gaps.  
+  已記錄模型與證據缺口的精簡登錄表。
+- [Reproduction guide / 重現指南](docs/reproduction.md)  
+  Evidence-first requirements for metric recalculation, inference reproduction and training reproduction.  
+  以證據為優先的指標重算、推論重現與訓練重現要求。
+- [Candidate C model card / Candidate C 模型卡](docs/candidate_c_model_card.md)  
+  Intended task, training settings, evaluation summary and limitations.  
+  預定任務、訓練設定、評估摘要與限制。
+- [Public data and provenance policy / 公開資料與來源追溯政策](docs/data_provenance.md)  
+  What may be published here, what stays external, and how derived artifacts should be identified.  
+  說明哪些內容可公開、哪些資料維持外部保存，以及衍生產物的識別方式。
 
-1. How do learned spatial representations compare with a direct 1D waveform baseline?
-2. What does demographic-based coloring contribute, and how should it be compared with grayscale controls?
-3. Does Candidate C color provide a measurable advantage over luminance grayscale under the documented shared architecture and training settings?
-4. Which input regions influence the frozen models, and are their explanations faithful and stable?
+## Research questions / 研究問題
 
-Posterior-lead reconstruction and ECG-based potassium estimation are separate research branches. Classification results do not establish waveform reconstruction accuracy or potassium estimation performance. This project is not yet a validated unified multi-task clinical system.
+The completed experimental core investigates five-superclass, multi-label ECG classification.  
+目前完成的實驗核心聚焦於五大 superclass 的多標籤 ECG 分類。
 
-## Data and prediction task
+1. How do learned spatial representations compare with a direct 1D waveform baseline?  
+   學習式空間表示與直接 1D 波形基準相比，表現如何？
+2. What does demographic-based coloring contribute, and how should it be compared with grayscale controls?  
+   以人口學資訊進行著色能提供什麼額外資訊？應如何與灰階對照進行公平比較？
+3. Does Candidate C color provide a measurable advantage over luminance grayscale under the documented shared architecture and training settings?  
+   在已記錄的相同架構與訓練設定下，Candidate C 彩色表示是否比亮度灰階具有可量化的優勢？
+4. Which input regions influence the frozen models, and are their explanations faithful and stable?  
+   哪些輸入區域會影響凍結模型？這些解釋是否具有忠實性與穩定性？
 
-| Item | Project definition |
+Posterior-lead reconstruction and ECG-based potassium estimation are continuing branches. Classification results do not establish waveform-reconstruction accuracy or potassium-estimation validity.  
+後壁導程重建與以 ECG 估測血鉀是持續進行中的研究分支。分類結果本身不能證明波形重建準確度或血鉀估測有效性。
+
+The broader scientific theme is recovering latent spatial and physiological information from a standard 12-lead ECG while keeping measured signals and task-specific reference standards separate from AI estimates.  
+更廣泛的科學主題，是從標準 12 導程 ECG 中恢復潛在的空間與生理資訊，同時明確區分實際量測訊號、任務專屬參考標準與 AI 估測結果。
+
+## Data and preprocessing / 資料與前處理
+
+| Item / 項目 | Project definition / 專案定義 |
 |---|---|
-| Source | PTB-XL |
-| Source records | 21,799 |
-| Analytic cohort | 21,387 ECGs |
-| Training | 17,083 ECGs; folds 1–8 |
-| Validation | 2,146 ECGs; fold 9 |
-| Held-out test | 2,158 ECGs from 1,877 patients; fold 10 |
-| Processed waveform input | 12 leads × 2,500 samples at 250 Hz |
-| Target order | NORM, MI, STTC, CD, HYP |
-| Learning task | Multi-label classification with sigmoid outputs |
+| Source / 資料來源 | PTB-XL v1.0.3 |
+| Source records / 原始記錄 | 21,799 ECGs |
+| Source patients / 原始病人 | 18,869 patients |
+| Frozen source rate / 凍結前原始取樣率 | 500 Hz |
+| Frozen output rate / 凍結後輸出取樣率 | 250 Hz |
+| Output shape / 輸出形狀 | 2,500 × 12 |
+| Physical unit / 物理單位 | mV |
+| Lead order / 導程順序 | I, II, III, aVR, aVL, aVF, V1–V6 |
+| Preprocessing exclusion / 前處理排除 | ECG 12722 / patient 2818, low-variance/flat V5 |
+| Preprocessing-ready cohort / 前處理後可用 cohort | 21,798 ECGs; 18,868 patients |
+| Supervised analytic cohort / 監督式分析 cohort | 21,387 ECGs |
 
-**HYP means hypertrophy/enlargement, not hyperkalemia.** Targets are not mutually exclusive softmax classes.
+The frozen signal pipeline is: high-pass 0.50 Hz Butterworth order 2 → low-pass 100 Hz Butterworth order 4 → 50 Hz notch Q=30 → resample 500→250 Hz → float32/single in physical mV.  
+凍結訊號處理流程為：0.50 Hz 二階 Butterworth 高通 → 100 Hz 四階 Butterworth 低通 → 50 Hz notch（Q=30）→ 500→250 Hz 重取樣 → 保留實際 mV 的 float32/single。
 
-The historical label specification aggregates diagnostic SCP-code presence without a likelihood threshold, retains zero-likelihood codes and preserves NORM overlaps. Supervised eligibility requires at least one mapped superclass.
+No amplitude normalization is applied during preprocessing. Model-specific scaling is documented separately and must be fitted using training data only.  
+前處理階段不進行振幅正規化。模型專用縮放另行記錄，且只能使用訓練資料進行擬合。
 
-The documented cohort reconciliation attributes the 412-record difference to 411 records without mapped target classes and ECG 12722, excluded for a low-variance/flat-lead QC finding. Supporting reconciliation artifacts should accompany a future reproducible release.
+The 21,387-record supervised cohort is smaller than the 21,798 preprocessing-ready cohort because 411 additional records do not contain at least one mapped target class for the five-superclass modelling task.  
+21,387 筆監督式分析 cohort 小於 21,798 筆前處理後可用 cohort，是因為另有 411 筆記錄在五大 superclass 模型任務中沒有至少一個可映射目標類別。
 
-Frozen split SHA-256:
+See [docs/preprocessing.md](docs/preprocessing.md) for the full cross-environment QC and reconciliation record.  
+完整的跨環境 QC 與 cohort 對齊紀錄請參閱 [docs/preprocessing.md](docs/preprocessing.md)。
+
+## Prediction task / 預測任務
+
+| Item / 項目 | Project definition / 專案定義 |
+|---|---|
+| Training / 訓練 | 17,083 ECGs; folds 1–8 |
+| Validation / 驗證 | 2,146 ECGs; fold 9 |
+| Held-out test / 保留測試集 | 2,158 ECGs from 1,877 patients; fold 10 |
+| Target order / 目標順序 | NORM, MI, STTC, CD, HYP |
+| Learning task / 學習任務 | Multi-label classification with sigmoid outputs / 使用 sigmoid 輸出的多標籤分類 |
+
+**HYP means hypertrophy/enlargement, not hyperkalemia.**  
+**HYP 代表心肌肥厚／心臟擴大，而不是高血鉀。**
+
+Targets are not mutually exclusive softmax classes.  
+這些目標並不是互斥的 softmax 類別。
+
+The historical label specification aggregates diagnostic SCP-code presence without a likelihood threshold, retains zero-likelihood codes and preserves NORM overlaps. Supervised eligibility requires at least one mapped superclass.  
+歷史標籤規格依診斷 SCP code 是否出現進行聚合，不使用 likelihood threshold，保留 zero-likelihood codes，也保留 NORM 與其他標籤的重疊。進入監督式分析至少需要一個可映射 superclass。
+
+Frozen split SHA-256:  
+凍結資料切分 SHA-256：
 
 ```
 935cbe9c3f51fcc664e816e4703062839a0bc46fc16882dc6a5049c0c43738ae
 ```
 
-## Model families and experiment map
+## Model families and experiment map / 模型家族與實驗地圖
 
-| Notebook | Model-building role | Documented status |
+| Notebook | Model-building role / 模型角色 | Documented status / 已記錄狀態 |
 |---|---|---|
-| N01–N05 | Early preparation, QC and pilot work | Exact notebook-by-notebook scope awaits source review |
-| N06 | PTBXL_CompactResNet1D_v1 waveform baseline | Training and internal test evaluation reported complete |
-| N07 | Age-color representation and grayscale control | Historical experiments reported; artifact reconciliation remains necessary |
-| N08 | SpatialLeadTimeCNN using lead/time and view-coordinate information | Training and internal test evaluation reported complete |
-| N09 | Statistical and demographic-matched comparisons | Evaluation work; not a new model |
-| N10 | Original-coloring experiments, protocol and shared initialization artifacts | Full experiment inventory requires source review |
-| N11 | Candidate C color versus luminance grayscale with legacy_xception | Both arms trained; test comparison completed through N12 |
-| N12 | Synthetic posterior-lead exploration/QC and continuation of N11 evaluation | No measured V7–V9 validation established |
-| N13 | Continuing internal/external validation framework | Georgia feasibility audited; external model evaluation not performed at the last confirmed update |
+| N01–N05 | Dataset understanding, EDA and preprocessing/QC / 資料理解、EDA、前處理與 QC | Core preprocessing now documented / 核心前處理已文件化 |
+| N06 | PTBXL_CompactResNet1D_v1 waveform baseline / 波形基準 | Training and internal test evaluation reported complete / 已記錄完成訓練與內部測試 |
+| N07 | Age-color representation and grayscale control / 年齡著色與灰階對照 | Historical experiments; artifact reconciliation remains / 歷史實驗；仍需完成 artifact 對齊 |
+| N08 | SpatialLeadTimeCNN with lead/time and view coordinates / 導程時間與視角座標空間表示 | Training and internal test evaluation reported complete / 已記錄完成訓練與內部測試 |
+| N09 | Statistical and demographic-matched comparisons / 統計與人口學配對比較 | Evaluation work; not a new model / 評估工作；非新模型 |
+| N10 | Original-coloring experiments and protocol / 原始 Coloring 實驗與流程 | Inventory still under source review / 實驗清單仍需來源核對 |
+| N11 | Candidate C color vs luminance grayscale / Candidate C 彩色 vs 亮度灰階 | Both arms trained; comparison completed through N12 / 兩組皆已訓練；比較延續至 N12 |
+| N12 | Synthetic posterior-lead exploration/QC + N11 continuation / 合成後壁導程探索/QC + N11 延續 | No measured V7–V9 validation established / 尚未建立實測 V7–V9 驗證 |
+| N13 | Continuing validation framework / 持續驗證框架 | Internal/external validation planning / 內部與外部驗證規劃 |
+| N14 | Frozen-model XAI / 凍結模型 XAI | Planned/bounded analysis / 已規劃之有限範圍分析 |
+| N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | Planned synthesis / 已規劃整合工作 |
 
-Notebook locations reflect the working history. Scientific comparisons are organized by experiment and artifact provenance rather than notebook number alone.
+Notebook numbers reflect the working history. Scientific comparisons are organized by experiment and provenance rather than notebook number alone.  
+Notebook 編號反映工作歷程；科學比較以實驗與來源追溯為主，而不是只依 notebook 編號整理。
 
-### N06: waveform baseline
+### N06: waveform baseline / 波形基準
 
-The recorded configuration uses a compact residual 1D network with global average pooling and five outputs. Signals are scaled using a shared RMS value fitted on training data only. Training uses Adam, unweighted BCEWithLogitsLoss, validation-BCE checkpoint selection, learning-rate reduction and early stopping.
+The recorded configuration uses a compact residual 1D network with global average pooling and five outputs. Signals are scaled using a shared RMS value fitted on training data only.  
+已記錄設定使用精簡 residual 1D 網路、global average pooling 與五個輸出。訊號以只從訓練資料擬合的 shared RMS 進行縮放。
 
-### N08: spatial representation
+Training uses Adam, unweighted BCEWithLogitsLoss, validation-BCE checkpoint selection, learning-rate reduction and early stopping.  
+訓練使用 Adam、未加權 BCEWithLogitsLoss、依 validation BCE 選擇 checkpoint、學習率下降與 early stopping。
 
-SpatialLeadTimeCNN evaluates a lead/time representation incorporating view-coordinate information. Because architecture and representation differ from N06, this is a **system comparison**, not an isolated test of color alone.
+### N08: spatial representation / 空間表示
 
-### N11: Candidate C color versus grayscale
+SpatialLeadTimeCNN evaluates a lead/time representation incorporating view-coordinate information. Because architecture and representation differ from N06, this is a **system comparison**, not an isolated test of color alone.  
+SpatialLeadTimeCNN 評估結合導程／時間與視角座標資訊的表示方式。由於其架構與表示方式都不同於 N06，因此這是**系統層級比較**，不是單獨測試顏色本身的效果。
 
-| Component | Recorded configuration |
+### N11: Candidate C color versus grayscale / Candidate C 彩色與灰階比較
+
+| Component / 元件 | Recorded configuration / 已記錄設定 |
 |---|---|
-| Architecture | timm legacy_xception |
-| Arms | Candidate C color and luminance grayscale |
-| Render size | 384 × 512 pixels |
-| Gray derivation | PIL RGB-to-L conversion of the same color render, replicated to three channels |
-| Normalization | image / 127.5 − 1.0 |
-| Initialization | Shared recorded initial checkpoint |
+| Architecture / 架構 | timm legacy_xception |
+| Arms / 組別 | Candidate C color and luminance grayscale / Candidate C 彩色與亮度灰階 |
+| Render size / 渲染尺寸 | 384 × 512 |
+| Gray derivation / 灰階來源 | PIL RGB→L from the same color render, then replicated to 3 channels / 由相同彩色渲染以 PIL RGB→L，再複製為 3 通道 |
+| Normalization / 正規化 | image / 127.5 − 1.0 |
+| Initialization / 初始化 | Shared recorded initial checkpoint / 共用已記錄初始 checkpoint |
 | Seed | 42 |
-| Optimizer | Adam; learning rate 0.0001; weight decay 0 |
+| Optimizer / 優化器 | Adam; learning rate 0.0001; weight decay 0 |
 | Batch size | 8 |
-| Training | Full fine-tuning; maximum 30 epochs |
-| Loss | BCEWithLogitsLoss |
-| Checkpoint selection | Lowest validation BCE |
-| Early-stopping patience | 7 epochs |
-| Precision | CUDA FP16 autocast with gradient scaling |
+| Loss / 損失函數 | BCEWithLogitsLoss |
+| Checkpoint selection / checkpoint 選擇 | Lowest validation BCE / 最低 validation BCE |
+| Early stopping | patience 7 |
+| Precision / 精度 | CUDA FP16 autocast with gradient scaling |
 
-The grayscale arm completed 10 epochs and selected epoch 3. Later training loss decreased while validation loss increased, illustrating why evaluation uses the best-validation checkpoint rather than the final epoch.
+The grayscale arm completed 10 epochs and selected epoch 3. Later training loss decreased while validation loss increased, illustrating why evaluation uses the best-validation checkpoint rather than the final epoch.  
+灰階組完成 10 個 epochs，並選擇第 3 epoch。之後 training loss 持續下降而 validation loss 上升，因此評估使用最佳 validation checkpoint，而不是最後一個 epoch。
 
-A runnable release must preserve the exact renderer, model definition, dependencies and preprocessing implementation alongside these settings.
+## Reported internal evaluation / 已記錄的內部評估
 
-## Reported internal evaluation
+Values below are rounded summaries. Original machine-readable outputs remain authoritative for exact calculations.  
+下列數值為四捨五入摘要；精確計算仍以原始機器可讀輸出為準。
 
-Values are rounded summaries. Original machine-readable outputs remain the authority for exact calculations.
-
-| Experiment | Macro AUROC ↑ | Macro AP ↑ | Macro Brier ↓ |
+| Experiment / 實驗 | Macro AUROC ↑ | Macro AP ↑ | Macro Brier ↓ |
 |---|---:|---:|---:|
-| N06 waveform baseline | 0.932798 | 0.835431 | 0.078989 |
-| N08 spatial representation | 0.926166 | 0.825882 | 0.081641 |
-| N11 Candidate C color | 0.9127 | 0.7812 | 0.0891 |
-| N11 Candidate C luminance gray | 0.9130 | 0.7822 | 0.0892 |
+| N06 waveform baseline / 波形基準 | 0.932798 | 0.835431 | 0.078989 |
+| N08 spatial representation / 空間表示 | 0.926166 | 0.825882 | 0.081641 |
+| N11 Candidate C color / 彩色 | 0.9127 | 0.7812 | 0.0891 |
+| N11 Candidate C luminance gray / 亮度灰階 | 0.9130 | 0.7822 | 0.0892 |
 
-This describes the reported systems on the project test cohort. It does not isolate architecture, representation and demographic-input effects across all rows.
+These values describe the reported systems on the project test cohort. They do not isolate architecture, representation and demographic-input effects across all rows.  
+這些數值描述各已記錄系統在專案測試 cohort 上的表現，但不能跨所有列單獨分離架構、表示方式與人口學輸入的個別效果。
 
-### N06 versus N08
+### N06 versus N08 / N06 與 N08
 
-The paired patient-cluster bootstrap reportedly produced 5,000 valid draws.
+The paired patient-cluster bootstrap reportedly produced 5,000 valid draws.  
+已記錄的成對 patient-cluster bootstrap 產生 5,000 次有效抽樣。
 
-| Metric | N06 minus N08 | Reported 95% interval |
+| Metric / 指標 | N06 minus N08 / N06−N08 | Reported 95% interval / 已記錄 95% 區間 |
 |---|---:|---|
 | Macro AUROC | +0.006632 | [+0.003173, +0.010070] |
 | Macro AP | +0.009549 | [+0.002117, +0.016886] |
 | Macro Brier | −0.002652 | [−0.004705, −0.000576] |
 
-The comparison favors the waveform baseline on these metrics. Demographic-matched analyses are post-hoc sensitivity analyses; the full cohort remains primary.
+The comparison favors the waveform baseline on these metrics. Demographic-matched analyses are post-hoc sensitivity analyses; the full cohort remains primary.  
+這些指標的比較較有利於波形基準。人口學配對分析屬於事後敏感度分析；完整 cohort 仍為主要分析。
 
-### Candidate C color versus grayscale
+### Candidate C color versus grayscale / Candidate C 彩色與灰階
 
-The paired patient-cluster bootstrap reportedly produced 2,000 valid draws.
+The paired patient-cluster bootstrap reportedly produced 2,000 valid draws.  
+已記錄的成對 patient-cluster bootstrap 產生 2,000 次有效抽樣。
 
-| Metric | Color | Gray | Gray minus color | Reported 95% interval for difference |
+| Metric / 指標 | Color / 彩色 | Gray / 灰階 | Gray−color / 灰階−彩色 | Reported 95% interval / 已記錄 95% 區間 |
 |---|---:|---:|---:|---|
 | Macro AUROC | 0.9127 | 0.9130 | +0.0002 | [−0.0031, +0.0035] |
 | Macro AP | 0.7812 | 0.7822 | +0.0010 | [−0.0062, +0.0081] |
 | Macro BCE | 0.2924 | 0.2947 | +0.0022 | [−0.0038, +0.0075] |
 | Macro Brier | 0.0891 | 0.0892 | +0.0000 | [−0.0017, +0.0017] |
 
-Differences were calculated before rounding; subtraction of displayed arm values may differ from displayed differences.
+Differences were calculated before rounding; subtraction of displayed arm values may differ from displayed differences.  
+差異是在四捨五入前計算，因此直接以表中顯示值相減可能與顯示的差異略有不同。
 
-**Interpretation:** No clear overall color advantage was detected. These intervals do not establish equivalence. Patient resampling describes uncertainty for the evaluated frozen models; it does not quantify variability across independent training seeds.
+**Interpretation:** No clear overall color advantage was detected. These intervals do not establish equivalence. Patient resampling describes uncertainty for the evaluated frozen models; it does not quantify variability across independent training seeds.  
+**解讀：** 尚未觀察到明確的整體彩色優勢。這些區間不能證明兩者等效。病人層級重抽樣描述的是已評估凍結模型的不確定性，並不量化不同訓練 seed 之間的變異。
 
-## Provenance and reproducibility limitations
+## Provenance and reproducibility limitations / 來源追溯與可重現性限制
 
-Both Candidate C best-validation checkpoints were verified against recorded hashes:
+Both Candidate C best-validation checkpoints were verified against recorded hashes.  
+兩個 Candidate C 最佳 validation checkpoints 均已依記錄的雜湊值完成核對。
 
-- Color: `a89c381ef859afa2cfde00a4291566d609640d9035634d323c81b8c54e932359`
-- Luminance gray: `ea690131c536f2890edb624f95ba61e99d356a5bab6f850d4ded50c69dcdce71`
+- Color / 彩色: `a89c381ef859afa2cfde00a4291566d609640d9035634d323c81b8c54e932359`
+- Luminance gray / 亮度灰階: `ea690131c536f2890edb624f95ba61e99d356a5bab6f850d4ded50c69dcdce71`
 
-The original training-cache manifest with expected SHA-256 `7e72a862fd5655c347c527dca6451a0f865cd82eac9e039c5cf3830b6a3a656a` was not recovered exactly.
+The original training-cache manifest with expected SHA-256 `7e72a862fd5655c347c527dca6451a0f865cd82eac9e039c5cf3830b6a3a656a` was not recovered exactly.  
+預期 SHA-256 為 `7e72a862fd5655c347c527dca6451a0f865cd82eac9e039c5cf3830b6a3a656a` 的原始 training-cache manifest 尚未被完全找回。
 
-Evaluation completion and training-image provenance completion are separate statuses. Verified checkpoints and predictions do not prove that a rebuilt cache is identical to the original.
+Evaluation completion and training-image provenance completion are separate statuses. Verified checkpoints and predictions do not prove that a rebuilt cache is identical to the historical cache.  
+「評估完成」與「訓練影像來源追溯完成」是不同狀態。已驗證 checkpoints 與 predictions，並不能證明重建快取與歷史快取完全相同。
 
-A future reproducible release should include:
+## Continuing branches / 持續研究分支
 
-- Exact source/configuration and dependency versions.
-- Cohort, split and row-mapping manifests.
-- Renderer and input-parity checks.
-- Training histories and checkpoint selection.
-- Evaluation code, attempted/valid bootstrap counts, seeds and confidence-interval definitions.
-- Artifact hashes and instructions to regenerate permitted outputs.
+### N14: frozen-model XAI / 凍結模型 XAI
 
-## Next model-development work
+Planned work reproduces saved probabilities before explanation, compares a gradient-based method with occlusion, includes randomization sanity checks and matched perturbation controls, and separates faithfulness, stability and clinical plausibility.  
+規劃中的工作會先重現已儲存機率，再進行解釋；比較梯度式方法與 occlusion；加入 randomization sanity checks 與 matched perturbation controls；並區分忠實性、穩定性與臨床合理性。
 
-### N14: frozen-model XAI
+### Posterior-lead reconstruction / 後壁導程重建
 
-Planned work uses validation-set examples shared between the color and grayscale arms:
+The intended technical objective is not limited to posterior-MI classification. The broader target is estimation of virtual posterior waveforms V7–V9 from standard 12-lead ECG, with paired measured V7–V9 required for true reconstruction validation.  
+預定技術目標不侷限於 posterior MI 分類，而是由標準 12 導程 ECG 估測虛擬後壁波形 V7–V9；真正的重建驗證必須使用成對的實測 V7–V9。
 
-- Reproduce saved probabilities before interpreting explanations.
-- Run a small pilot before a larger, bounded sample.
-- Compare a gradient-based method with occlusion.
-- Include randomization sanity checks and matched perturbation controls.
-- Separate explanation faithfulness, stability and clinical plausibility.
+Synthetic or visually plausible posterior leads do not establish waveform fidelity. Posterior-MI detection is one clinically important downstream stress test, not the only purpose of reconstruction.  
+合成或視覺上合理的後壁導程不能證明波形忠實度。Posterior MI 偵測是重要的下游臨床壓力測試之一，但不是重建的唯一目的。
 
-### Posterior-lead branch
+### Potassium branch / 血鉀分支
 
-Generated V7–V9 remain synthetic. Visual QC and retention do not establish waveform fidelity. Reconstruction evaluation requires paired measured posterior leads; posterior-MI detection additionally requires a suitable diagnostic reference standard.
+ECG–laboratory pairing feasibility comes before model development. Access, timing, specimen definition, cohort size and patient-separated evaluation must be established.  
+在模型開發前，必須先確認 ECG 與實驗室血鉀的配對可行性，包括資料存取、時間間隔、檢體定義、cohort 大小與病人層級分離評估。
 
-### Potassium branch
+The intended outputs may include continuous potassium estimation, abnormal-potassium classification and uncertainty, but no potassium performance result is claimed in this repository yet.  
+預定輸出可包含連續血鉀估測、異常血鉀分類與不確定性；但本儲存庫目前尚未宣稱任何血鉀模型效能結果。
 
-ECG–laboratory pairing feasibility comes before model development. Access, timing, specimen definitions, cohort size and patient-separated evaluation must be established. No potassium model or performance result is claimed here.
+## Public release boundaries / 公開發布界線
 
-### Development boundaries
+This repository will not publish restricted clinical datasets, credentialed PhysioNet data under access agreements, private institutional data, secrets, credentials or patient-identifiable data.  
+本儲存庫不會發布受限制的臨床資料集、受存取協議約束的 PhysioNet credentialed data、私人機構資料、密鑰、登入憑證或可識別病人的資料。
 
-The previously evaluated PTB-XL fold-10 cohort will not be used for further tuning or model selection. Newly adapted models require a documented development and evaluation plan. Georgia classification feasibility does not substitute for posterior-lead or potassium validation.
+Large public datasets should normally be obtained from their authoritative source rather than duplicated here.  
+大型公開資料集原則上應由其權威來源取得，而不是在此重複上傳。
 
-## Publication plan and research use
+Compact manifests, schemas, checksums, configuration files, code and permitted derived outputs may be published after review.  
+精簡 manifest、schema、checksum、設定檔、程式碼與允許公開的衍生輸出，可在審閱後發布。
 
-The immediate goal is an understandable, auditable model-building record. Code and compact, shareable artifacts will be added after review. Large source datasets and credentialed patient data are not intended for redistribution here.
+## Research-use statement / 研究用途聲明
 
-Until executable code and dependencies are published, this repository should not be described as a fully reproducible implementation.
+This is an ongoing academic research project, not a clinical diagnostic product.  
+這是一項持續進行中的學術研究專案，不是臨床診斷產品。
 
-This is an ongoing academic research project, not a clinical diagnostic product. Completed findings, exploratory work and planned extensions are distinguished throughout.
+Completed findings, exploratory work and planned extensions are distinguished throughout the documentation.  
+文件中會明確區分已完成結果、探索性工作與未來規劃。
 
-Project documentation was prepared with AI assistance from author-supplied experiment records. Source artifacts remain the authority for exact methods and results.
+Project documentation has been prepared with AI assistance from author-supplied experiment records; original source artifacts remain authoritative for exact methods and results.  
+專案文件部分內容由 AI 協助整理作者提供的實驗紀錄；精確方法與結果仍以原始來源 artifacts 為最高依據。
