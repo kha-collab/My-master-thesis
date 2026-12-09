@@ -10,6 +10,12 @@ Documentation updated: 9 December 2026
 
 > **Repository status:** This repository currently provides project documentation. Executable notebooks, trained weights, environments and evaluation artifacts have not yet been published here. Results below summarize author-supplied project records; they have not been independently reproduced from this repository.
 
+## Modelling documentation
+
+- [Model registry](docs/model_registry.csv): six recorded model entries and outstanding evidence gaps.
+- [Reproduction guide](docs/reproduction.md): requirements for metric recalculation, inference reproduction and training reproduction.
+- [Candidate C model card](docs/candidate_c_model_card.md): intended task, training settings and limitations.
+
 ## Research questions
 
 The completed experimental core investigates five-class, multi-label ECG classification:
