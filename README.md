@@ -7,7 +7,7 @@ Author: Kyaw Htin Aung (丘寶廷)
 作者：Kyaw Htin Aung（丘寶廷）
 
 Programme: Master Program of AI Application in Health Industry, Kaohsiung Medical University  
-學程：高雄醫學大學健康產業人工智慧應用碩士學位學程
+學程：[高雄醫學大學人工智慧健康產業應用碩士學位學程](https://aihi.kmu.edu.tw/index.php/zh-tw/)
 
 Thesis supervisor: Prof. Henry Horng-Shing Lu  
 論文指導教授：Prof. Henry Horng-Shing Lu
@@ -18,13 +18,16 @@ Clinical advisor: Dr. Tsai
 Documentation updated: 10 December 2026  
 文件更新日期：2026 年 12 月 10 日
 
-> **Repository status:** This public repository currently provides reviewed project documentation and compact metadata only. Large datasets, credentialed patient data, private clinical data, trained weights and unreconciled caches are intentionally not redistributed here.  
-> **儲存庫狀態：** 本公開儲存庫目前提供已審閱的專案文件與精簡中繼資料。大型資料集、需授權的病人資料、私人臨床資料、訓練權重與尚未完成來源核對的快取檔案，均不在此重新散布。
+> This repository includes the locked Candidate C protocol, the renderer used for evaluation, a patient-bootstrap scoring command and 24 published aggregate results.  
+> 本儲存庫收錄 Candidate C 的鎖定流程、評估時使用的繪圖程式、病人群集重抽樣計分工具，以及 24 列已公布的彙總結果。
 
-> Results below summarize the project's recorded experiments. A result being documented here does not by itself mean that the complete executable reproduction package has already been published.  
-> 下列結果整理自本專案已記錄的實驗。結果被記錄在此，並不代表完整可執行的重現套件已經公開。
+> Start with the CPU example to see how one color–gray comparison is scored. The example uses fabricated data. [Run the checks / 執行範例](docs/candidate_c_qc.md)  
+> CPU 範例使用虛構資料，可查看彩色與灰階的成對計分過程。[執行範例 / Run the checks](docs/candidate_c_qc.md)
 
 ## Documentation / 文件導覽
+
+- [Candidate C results, figures and runnable examples / Candidate C 結果、圖表與可執行範例](docs/candidate_c_qc.md)
+- [Notebook 12 signal paths and posterior-lead QC / 第 12 號筆記本的訊號來源與後壁導程品管](docs/notebook12_qc.md)
 
 - [Frozen preprocessing record / 凍結前處理紀錄](docs/preprocessing.md)  
   Jupyter/SciPy reference processing, MATLAB independent validation, Kaggle/SciPy reproduction, QC and cohort reconciliation.  
@@ -44,8 +47,8 @@ Documentation updated: 10 December 2026
 
 ## Research questions / 研究問題
 
-The completed experimental core investigates five-superclass, multi-label ECG classification.  
-目前完成的實驗核心聚焦於五大 superclass 的多標籤 ECG 分類。
+The first three questions concern five-superclass, multilabel classification. The fourth defines the planned frozen-model explanation study.  
+前三題探討五大診斷類別的多標籤分類。第四題為規劃中的凍結模型解釋研究。
 
 1. How do learned spatial representations compare with a direct 1D waveform baseline?  
    學習式空間表示與直接 1D 波形基準相比，表現如何？
@@ -59,8 +62,8 @@ The completed experimental core investigates five-superclass, multi-label ECG cl
 Posterior-lead reconstruction and ECG-based potassium estimation are continuing branches. Classification results do not establish waveform-reconstruction accuracy or potassium-estimation validity.  
 後壁導程重建與以 ECG 估測血鉀是持續進行中的研究分支。分類結果本身不能證明波形重建準確度或血鉀估測有效性。
 
-The broader scientific theme is recovering latent spatial and physiological information from a standard 12-lead ECG while keeping measured signals and task-specific reference standards separate from AI estimates.  
-更廣泛的科學主題，是從標準 12 導程 ECG 中恢復潛在的空間與生理資訊，同時明確區分實際量測訊號、任務專屬參考標準與 AI 估測結果。
+The broader research question asks which spatial or physiological information a standard 12-lead ECG can support. Each task requires its own reference measurements.  
+更廣泛的研究問題是標準 12 導程心電圖能提供哪些空間或生理資訊，各項任務皆須有相應的參考量測。
 
 ## Data and preprocessing / 資料與前處理
 
@@ -81,8 +84,8 @@ The broader scientific theme is recovering latent spatial and physiological info
 The frozen signal pipeline is: high-pass 0.50 Hz Butterworth order 2 → low-pass 100 Hz Butterworth order 4 → 50 Hz notch Q=30 → resample 500→250 Hz → float32/single in physical mV.  
 凍結訊號處理流程為：0.50 Hz 二階 Butterworth 高通 → 100 Hz 四階 Butterworth 低通 → 50 Hz notch（Q=30）→ 500→250 Hz 重取樣 → 保留實際 mV 的 float32/single。
 
-No amplitude normalization is applied during preprocessing. Model-specific scaling is documented separately and must be fitted using training data only.  
-前處理階段不進行振幅正規化。模型專用縮放另行記錄，且只能使用訓練資料進行擬合。
+The 250 Hz classification array retains physical mV. N06 fits its shared RMS scale on training data. The N11 renderer scales each lead within each ECG for display.  
+250 Hz 分類陣列保留實際 mV。N06 以訓練集估計共用的均方根尺度。N11 繪圖時則針對每筆心電圖的每個導程個別調整顯示尺度。
 
 The 21,387-record supervised cohort is smaller than the 21,798 preprocessing-ready cohort because 411 additional records do not contain at least one mapped target class for the five-superclass modelling task.  
 21,387 筆監督式分析 cohort 小於 21,798 筆前處理後可用 cohort，是因為另有 411 筆記錄在五大 superclass 模型任務中沒有至少一個可映射目標類別。
@@ -106,8 +109,8 @@ See [docs/preprocessing.md](docs/preprocessing.md) for the full cross-environmen
 Targets are not mutually exclusive softmax classes.  
 這些目標並不是互斥的 softmax 類別。
 
-The historical label specification aggregates diagnostic SCP-code presence without a likelihood threshold, retains zero-likelihood codes and preserves NORM overlaps. Supervised eligibility requires at least one mapped superclass.  
-歷史標籤規格依診斷 SCP code 是否出現進行聚合，不使用 likelihood threshold，保留 zero-likelihood codes，也保留 NORM 與其他標籤的重疊。進入監督式分析至少需要一個可映射 superclass。
+The five targets follow the presence of mapped SCP diagnostic codes, including codes with a likelihood value of zero (unknown in PTB-XL). The historical rule preserves overlaps with NORM and requires at least one mapped superclass for eligibility.  
+五項標籤以映射後的 SCP 診斷碼是否出現為準，包含 likelihood 為 0 的代碼（PTB-XL 定義為未知）。歷史規則保留與 NORM 的重疊，一筆記錄至少需對應到一個診斷大類才納入分析。[PTB-XL v1.0.3 說明 / Dataset documentation](https://physionet.org/content/ptb-xl/1.0.3/)
 
 Frozen split SHA-256:  
 凍結資料切分 SHA-256：
@@ -166,8 +169,13 @@ SpatialLeadTimeCNN 評估結合導程／時間與視角座標資訊的表示方�
 | Early stopping | patience 7 |
 | Precision / 精度 | CUDA FP16 autocast with gradient scaling |
 
-The grayscale arm completed 10 epochs and selected epoch 3. Later training loss decreased while validation loss increased, illustrating why evaluation uses the best-validation checkpoint rather than the final epoch.  
-灰階組完成 10 個 epochs，並選擇第 3 epoch。之後 training loss 持續下降而 validation loss 上升，因此評估使用最佳 validation checkpoint，而不是最後一個 epoch。
+Both arms completed 10 epochs and reached their lowest validation BCE at epoch 3. The locked protocol specified macro AUROC as the primary test metric.  
+兩組皆完成 10 輪訓練，第 3 輪的驗證 BCE 最低。訓練前鎖定的流程將宏平均 AUROC 指定為主要測試指標。
+
+![Same invented signal rendered with fixed lead colors and matched grayscale / 同一組虛構訊號的固定導程配色與亮度灰階圖](docs/figures/candidate-c-rendering.png)
+
+Each row displays ten seconds from one lead. The two versions share their geometry and lead-dependent brightness. The within-lead scaling limits comparisons of absolute amplitude across leads.  
+每列顯示一個導程的十秒訊號。兩種影像保留相同的幾何配置及各導程的對應亮度。各導程分別縮放，因而限制導程間絕對振幅的比較。
 
 ## Reported internal evaluation / 已記錄的內部評估
 
@@ -216,7 +224,13 @@ Differences were calculated before rounding; subtraction of displayed arm values
 **Interpretation:** No clear overall color advantage was detected. These intervals do not establish equivalence. Patient resampling describes uncertainty for the evaluated frozen models; it does not quantify variability across independent training seeds.  
 **解讀：** 尚未觀察到明確的整體彩色優勢。這些區間不能證明兩者等效。病人層級重抽樣描述的是已評估凍結模型的不確定性，並不量化不同訓練 seed 之間的變異。
 
+The four macro intervals and the 20 exploratory label-by-metric intervals are available together. The STTC BCE difference was +0.0105 (nominal 95% CI +0.0011 to +0.0198), indicating higher loss for gray on this label. These label-level intervals are unadjusted for multiple comparisons.  
+可一併查閱四項宏平均區間與 20 項探索性類別指標區間。STTC 的 BCE 差值為 +0.0105（名目 95% 信賴區間 +0.0011 至 +0.0198），表示灰階組在此類別的損失較大。類別層級的區間未經多重比較校正。[All 24 estimates / 完整 24 列估計值](results/candidate_c/fold10_reported_4dp.csv)
+
 ## Provenance and reproducibility limitations / 來源追溯與可重現性限制
+
+The recovered protocol matches the SHA-256 recorded by both arms. The historical image-cache manifest has its own expected digest. [Protocol and training records / 鎖定流程與訓練紀錄](docs/candidate_c_qc.md)  
+所尋回的流程檔符合兩組訓練紀錄的 SHA-256。歷史訓練影像快取清單另有獨立的預期雜湊值。
 
 Both Candidate C best-validation checkpoints were verified against recorded hashes.  
 兩個 Candidate C 最佳 validation checkpoints 均已依記錄的雜湊值完成核對。
@@ -244,6 +258,9 @@ The intended technical objective is not limited to posterior-MI classification. 
 
 Synthetic or visually plausible posterior leads do not establish waveform fidelity. Posterior-MI detection is one clinically important downstream stress test, not the only purpose of reconstruction.  
 合成或視覺上合理的後壁導程不能證明波形忠實度。Posterior MI 偵測是重要的下游臨床壓力測試之一，但不是重建的唯一目的。
+
+The completed QC screen retained 38/38 reviewed records in the 21,387-ECG synthetic cache. The source plots and calibrated native-signal path are documented in the [Notebook 12 review / 第 12 號筆記本品管紀錄](docs/notebook12_qc.md).  
+合成快取涵蓋 21,387 筆心電圖，38 筆須複核的記錄全數保留。上列品管紀錄說明原始導程的視覺複核與原生訊號的校正流程。
 
 ### Potassium branch / 血鉀分支
 

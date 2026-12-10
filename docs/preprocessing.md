@@ -83,8 +83,8 @@ The authoritative MATLAB rebuild processed all 21,799 ECGs in 44 chunks with no 
 It identified the same single low-variance exclusion and 248 extreme-amplitude review flags.  
 它辨識出相同的單一低變異排除記錄，以及 248 筆極端振幅人工複核標記。
 
-The one-count difference in extreme-amplitude flags versus the Python implementations is treated as an implementation-sensitive threshold effect, not as evidence of a different preprocessing protocol.  
-相較 Python 實作，極端振幅標記多 1 筆，被視為臨界值附近的實作敏感差異，而不是不同前處理流程的證據。
+The paired review identifies five ECGs for which the >5 mV flags differed. The evidence below gives the full cross-tabulation. An implementation-sensitive threshold effect is a possible explanation.  
+逐筆複核發現有五筆心電圖的 >5 mV 標記不同，完整交叉表如下。差異可能與門檻對實作細節的敏感性有關。
 
 ## 5. Kaggle/SciPy reproduction and production / Kaggle/SciPy 重現與生產
 
@@ -133,21 +133,21 @@ Preprocessing produces 21,798 model-ready waveform records after the single sign
 The later five-superclass modelling task additionally excludes 411 records without at least one mapped target class.  
 後續五大診斷 superclass 模型任務另排除 411 筆沒有至少一個可映射目標類別的記錄。
 
-Therefore:  
-因此：
+The counts below trace records through signal QC, target mapping and the patient-separated split.  
+下圖呈現記錄如何依序通過訊號品管、標籤映射及以病人為單位的資料切分。
 
-```text
-21,799 PTB-XL source records
-−     1 signal-QC exclusion (ECG 12722)
-= 21,798 preprocessing-ready records
-
-21,798 preprocessing-ready records
-−   411 records without a mapped modelling target
-= 21,387 analytic modelling ECGs
+```mermaid
+flowchart TD
+    A["PTB-XL / 原始資料 21,799"] --> B["Signal QC / 訊號品管"]
+    B --> Q["Flat V5 / V5 低變異排除 1"]
+    B --> C["Preprocessing-ready / 完成前處理 21,798"]
+    C --> D["Five target groups / 五大診斷類別映射"]
+    D --> X["Outside label scope / 無適用標籤 411"]
+    D --> E["Analytic cohort / 分析群體 21,387"]
+    E --> TR["Training / 訓練 17,083"]
+    E --> VA["Validation / 驗證 2,146"]
+    E --> TE["Test / 測試 2,158"]
 ```
-
-This distinction is important for reproducibility and should remain explicit in all future reports.  
-此差異對可重現性非常重要，未來所有報告都應明確保留。
 
 ## 8. Cross-environment summary / 跨環境摘要
 
@@ -157,8 +157,13 @@ This distinction is important for reproducibility and should remain explicit in 
 | MATLAB | Independent validation / 獨立驗證 | 21,799 | 1 | 248 | 0 |
 | Kaggle/SciPy | Independent reproduction + production / 獨立重現＋生產 | 21,799 | 1 | 247 | 0 |
 
-The small threshold discrepancy in extreme-amplitude flags was investigated as a numerical/implementation boundary effect; it does not change the sole exclusion or the frozen preprocessing definition.  
-極端振幅標記的小幅差異已視為數值／實作邊界效應進行處理；它不會改變唯一排除記錄，也不會改變凍結的前處理定義。
+| Jupyter/SciPy flag / 標記 | MATLAB flagged / MATLAB 有標記 | MATLAB unflagged / MATLAB 無標記 |
+|---|---:|---:|
+| Flagged / 有標記 | 245 | 2 |
+| Unflagged / 無標記 | 3 | 21,549 |
+
+The archived MATLAB compact report (cells 19C-4B) gives 21,794/21,799 matching amplitude decisions and the two marginal totals. The cells above follow from those counts. Low-variance decisions agreed on all 21,799 ECGs, including the one exclusion.  
+封存的 MATLAB 精簡報告（19C-4B）記載 21,799 筆中有 21,794 筆振幅判定一致，並列出兩套實作各自的標記總數。上表由這些數字推得。低變異判定於全部 21,799 筆均一致，包含唯一一筆排除記錄。
 
 ## 9. Reproducibility requirements / 可重現性要求
 

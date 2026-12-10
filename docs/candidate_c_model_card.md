@@ -3,8 +3,8 @@
 Updated: 2026-12-10  
 更新：2026 年 12 月 10 日
 
-Evidence status: author-reported records; original executable source is not yet published here.  
-證據狀態：依作者已記錄資料整理；原始可執行程式碼尚未在此公開。
+The locked protocol, training-summary fields, evaluation renderer, scoring code and displayed aggregate results accompany this card. [Evidence and commands / 證據與指令](candidate_c_qc.md)  
+本卡附有鎖定流程、訓練摘要欄位、評估繪圖程式、計分程式與歷史輸出的彙總結果。
 
 ## Intended research task / 預定研究任務
 
@@ -25,8 +25,8 @@ This model has not been validated for clinical decisions, posterior-lead reconst
 Both arms use timm legacy_xception and seed 42 with a recorded shared initialization.  
 兩組皆使用 timm legacy_xception 與 seed 42，並使用已記錄的共同初始化。
 
-Color input is a 384 × 512 RGB render.  
-彩色輸入為 384 × 512 RGB 渲染影像。
+Each 384 × 512 RGB image has twelve rows in fixed lead order. Each row spans ten seconds and its color identifies the lead. The renderer finds the 1st and 99th percentiles per ECG and lead, pads both limits by 10% of their difference, then clips to the padded range. This reduces comparability of absolute amplitude across leads.  
+每張 384 × 512 的 RGB 影像依固定導程順序排列為十二列，每列涵蓋十秒，顏色用以識別導程。程式針對每筆心電圖的各導程取第 1 與第 99 百分位數，向上下各擴張兩者差值的 10%，再將超出範圍的值截限。此作法降低跨導程絕對振幅的可比性。
 
 The luminance control is derived from the same color render using PIL convert("L"), then replicated across three channels.  
 亮度灰階對照由相同彩色渲染影像使用 PIL convert("L") 轉換，再複製為三個通道。
@@ -46,8 +46,8 @@ Best checkpoint is selected by validation BCE; early-stopping patience is 7.
 CUDA FP16 autocast and gradient scaling were recorded.  
 已記錄使用 CUDA FP16 autocast 與 gradient scaling。
 
-Exact library versions and renderer source remain release requirements.  
-精確的套件版本與 renderer 原始碼仍是正式發布前的必要項目。
+The best validation BCE occurred at epoch 3 of 10 for each arm. Macro AUROC was the primary endpoint specified before training.  
+兩組皆訓練 10 輪，驗證 BCE 均於第 3 輪最低。宏平均 AUROC 是訓練開始前指定的主要評估指標。
 
 ## Cohort / Cohort
 
@@ -77,6 +77,9 @@ No clear overall color advantage was detected.
 Equivalence was not established.  
 也尚未證明兩者等效。
 
+Because the grayscale control retains row position and lead-dependent luminance, the contrast estimates the incremental value of hue for these two seed-42 classifiers on PTB-XL.  
+灰階對照保留列位置與各導程的對應亮度，因此這項比較估計的是色相對這兩個 seed 42 分類器在 PTB-XL 上的額外價值。
+
 ## Limitations / 限制
 
 - Single recorded training seed per arm.  
@@ -85,8 +88,8 @@ Equivalence was not established.
   目前僅有 PTB-XL 內部評估；尚未建立外部泛化證據。
 - Original training-cache manifest was not recovered exactly.  
   原始 training-cache manifest 尚未完全找回。
-- No executable source or weights are currently released in this repository.  
-  目前本儲存庫尚未公開可執行原始碼或權重。
+- Public execution covers image rendering, scoring and figure generation. Checkpoints and training dependencies are held in the research archive or await reconciliation.  
+  公開工具可執行影像繪製、計分與圖表產生。模型權重與訓練環境資料由研究端保存或仍待核實。
 - Explanations and clinical plausibility remain to be investigated.  
   模型解釋與臨床合理性仍待研究。
 - Repeated patient records require appropriate clustered uncertainty estimation.  
@@ -94,8 +97,8 @@ Equivalence was not established.
 
 ## Planned analysis / 規劃分析
 
-Verify validation-prediction parity before interpretation.  
-進行解釋前，先驗證 validation prediction 是否與已儲存結果一致。
+Compare regenerated fold-9 probabilities with the archived files before interpreting explanations. [Validation comparison command / 驗證機率比對指令](candidate_c_qc.md)  
+解讀模型解釋前，先核對第 9 折重算機率與封存機率。
 
 Run a bounded XAI pilot on the same records in both arms.  
 在兩組相同記錄上進行有限範圍的 XAI pilot。
