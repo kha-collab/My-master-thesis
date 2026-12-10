@@ -1,4 +1,4 @@
-# PTB-XL ECG Deep Learning — Master's Thesis / PTB-XL 心電圖深度學習碩士論文
+# Evaluating Waveform, Spatial and Color-Coded Representations for Multi-Label Electrocardiogram Classification Using Deep Learning
 
 **A modelling- and preprocessing-focused study of waveform, demographic-coloring and spatial ECG representations.**  
 **以波形、人口學著色與空間心電圖表示為核心的模型與前處理研究。**
