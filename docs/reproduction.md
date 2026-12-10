@@ -3,8 +3,8 @@
 Updated: 2026-12-10  
 更新：2026 年 12 月 10 日
 
-Status: documentation only. This is not yet an executable reproduction recipe.  
-狀態：目前僅為文件說明，尚不是可直接執行的完整重現流程。
+The Candidate C CPU examples run from a clean checkout. The guide covers the archived-prediction scoring command and the requirements for reproducing complete model inference and training. [Candidate C quick start / 快速入門](candidate_c_qc.md)  
+從乾淨的儲存庫即可執行 Candidate C 的 CPU 範例。本指南說明封存預測的重算方式，以及重現完整模型推論與訓練所需的檔案。
 
 Registry entries come from author-supplied records, not from a fresh artifact audit.  
 模型登錄內容來自作者已提供的紀錄，不代表已完成最新一次 artifact 稽核。
@@ -35,7 +35,7 @@ Confirm physical units, lead order, output sampling rate, output shape and the s
 Do not confuse the 21,798 preprocessing-ready ECGs with the 21,387 task-specific analytic ECGs.  
 不得把 21,798 筆前處理後可用 ECG 與 21,387 筆任務專屬分析 ECG 混為一談。
 
-## First release: N06 / 首個重現版本：N06
+## First full inference release planned for N06 / 首個規劃完整重現推論的模型 N06
 
 Obtain the original model-definition and inference/training source, `run_config.json`, frozen split, preprocessing code/configuration, scaling specification, best checkpoint, test predictions and training history.  
 取得原始模型定義、推論／訓練原始碼、`run_config.json`、凍結 split、前處理程式／設定、scaling specification、最佳 checkpoint、test predictions 與 training history。
@@ -78,7 +78,7 @@ No training is required merely to publish source code or replot saved results.
 Do not tune on the already evaluated fold-10 cohort.  
 不得使用已評估過的 fold-10 cohort 進行 tuning。
 
-## Candidate C follow-on release / Candidate C 後續重現版本
+## Candidate C rendering and scoring / Candidate C 影像繪製與計分
 
 Color: 384 × 512 RGB.  
 彩色：384 × 512 RGB。
@@ -89,8 +89,8 @@ Gray: PIL RGB-to-L derived from the same render, then replicated to three equal 
 Recorded normalization: `image / 127.5 - 1.0`.  
 已記錄正規化：`image / 127.5 - 1.0`。
 
-Exact renderer, plotting dependencies and image geometry must be inspected.  
-必須檢查精確 renderer、繪圖依賴套件與影像幾何。
+The evaluation renderer and tested CPU package versions accompany the executable examples. Matching archived validation probabilities still requires frozen checkpoints and the original inputs.  
+可執行範例附有評估繪圖程式及已測試的 CPU 套件版本。與封存驗證機率逐筆比對仍須有凍結的模型檢查點及原始輸入。
 
 Grayscale must derive from the same color rendering, not from an independently drawn waveform with altered geometry.  
 灰階必須由相同彩色渲染影像衍生，而不能由幾何不同的獨立波形重新繪製。
@@ -139,5 +139,5 @@ Do not reconstruct exact differences from rounded README values.
 - Source, configs and compact outputs backed up and hash-verified.  
   原始碼、configs 與精簡輸出完成備份與 hash 驗證。
 
-Until these conditions are met, describe the release as documentation rather than a fully reproduced implementation.  
-在上述條件完成前，應將本儲存庫描述為「文件化紀錄」，而不是「已完全重現的實作」。
+Publicly runnable today are the synthetic rendering and scoring examples and the aggregate figure rebuild. Full inference and repeat training require the artifacts listed above.  
+目前可公開執行的項目包含模擬訊號繪圖、計分範例及彙總圖表重繪。重現完整推論與訓練仍須具備上述檔案。

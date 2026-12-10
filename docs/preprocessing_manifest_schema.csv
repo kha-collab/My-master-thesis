@@ -13,7 +13,7 @@ qc_extreme_gt5mv,Absolute-amplitude greater-than-5mV review flag,絕對振幅大
 preprocessing_excluded,Whether excluded by frozen signal-QC rule,是否依凍結訊號 QC 規則排除,true
 exclusion_reason,Signal-level exclusion reason,訊號層級排除原因,flat/low-variance V5
 analytic_eligible,Whether eligible for the specific modelling task,是否符合特定模型任務資格,false
-analytic_exclusion_reason,Task-specific exclusion reason if any,任務專屬排除原因,no mapped superclass target
+analytic_exclusion_reason,Task-specific exclusion reason if assessed,若有進行任務資格評估則記載原因,not_applicable_after_signal_QC
 artifact_id,Stable identifier for derived artifact,衍生 artifact 的穩定識別碼,ptbxl_250hz_chunk_000
 artifact_sha256,SHA-256 of shareable derived artifact,可公開衍生 artifact 的 SHA-256,<sha256>
 code_version,Notebook/commit/config version that created artifact,產生 artifact 的 notebook/commit/config 版本,<version>

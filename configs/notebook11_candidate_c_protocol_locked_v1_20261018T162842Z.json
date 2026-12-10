@@ -1,0 +1,186 @@
+{
+  "protocol_id": "notebook11_candidate_c_v1",
+  "status": "locked_before_training",
+  "protocol_locked": true,
+  "created_at_utc": "2026-10-18T16:18:35+00:00",
+  "research_question": "Does fixed lead-coded color in a stacked 12-lead ECG rendering improve classification compared with a luminance-matched grayscale rendering, using the same model and data split?",
+  "method_scope": "This is a rendering/input-representation comparison. The colors identify ECG leads; they are not a learned spatial representation, a 3D cardiac map, or a disease-color code.",
+  "data": {
+    "dataset": "PTB-XL v1.0.3",
+    "signal_source": "verified 250 Hz float32 signal array",
+    "signal_shape": [
+      21799,
+      2500,
+      12
+    ],
+    "signal_units": "mV",
+    "split_manifest_sha256": "935cbe9c3f51fcc664e816e4703062839a0bc46fc16882dc6a5049c0c43738ae",
+    "split_counts": {
+      "train": 17083,
+      "validation": 2146,
+      "test": 2158
+    },
+    "patient_safe_split": true,
+    "targets": [
+      "NORM",
+      "MI",
+      "STTC",
+      "CD",
+      "HYP"
+    ],
+    "development_data_use": "train and validation only"
+  },
+  "renderer": {
+    "candidate": "C: stacked full-width lead-coded color ECG",
+    "geometry_pixels": {
+      "height": 384,
+      "width": 512
+    },
+    "layout": "12 horizontal rows; each lead displays the full 10 seconds",
+    "lead_order": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "scaling": "Per ECG and lead: 1st and 99th percentiles, with 10% padding of the percentile range; clip to the padded range.",
+    "color_by_lead": {
+      "I": "#D55E00",
+      "II": "#0072B2",
+      "III": "#009E73",
+      "aVR": "#CC79A7",
+      "aVL": "#E69F00",
+      "aVF": "#56B4E9",
+      "V1": "#332288",
+      "V2": "#AA4499",
+      "V3": "#117733",
+      "V4": "#44AA99",
+      "V5": "#882255",
+      "V6": "#999933"
+    },
+    "control": "Convert the same Candidate C RGB image to grayscale using PIL Image.convert('L'), then replicate the grayscale plane across three channels.",
+    "control_matching": "Same ECG, layout, scaling, and pixel luminance; hue is removed.",
+    "known_limitation": "Per-lead scaling improves trace visibility but reduces between-lead absolute-amplitude comparability.",
+    "reproduction_parameters": {
+      "figure_size_inches_width_height": [
+        5.12,
+        3.84
+      ],
+      "dpi": 100,
+      "output_pixels_height_width": [
+        384,
+        512
+      ],
+      "background": "#FFFFFF",
+      "axes_ticks_labels": "none",
+      "time_coordinate": "sample_index / 250",
+      "time_axis_seconds": [
+        0.0,
+        10.0
+      ],
+      "percentiles_per_ecg_per_lead": [
+        1,
+        99
+      ],
+      "padding_fraction_of_percentile_range": 0.1,
+      "scaled_amplitude_formula": "clip(2 * (signal - lower) / (upper - lower) - 1, -1, 1)",
+      "row_position_formula": "lead_index + 0.5 - 0.42 * scaled_amplitude",
+      "trace_line_width_points": 0.75,
+      "trace_line_cap": "round",
+      "separator_color": "#DDDDDD",
+      "separator_line_width_points": 0.35,
+      "lead_order_direction": "top to bottom as listed"
+    },
+    "visual_qc_note": "Four training ECGs were checked for clipping. Overall clipping ranged from 0.093% to 0.570%; highest single-lead rate was 1.000%. This is limited-sample QC, not a cohort-wide clipping assessment."
+  },
+  "model_input": {
+    "backbone": "timm legacy_xception",
+    "output_classes": 5,
+    "initial_checkpoint_sha256": "a159dc29973747221d807a906d73166ba598b2b2b081a87d66678609e8e082ed",
+    "input_tensor": "[batch, 3, 384, 512]",
+    "pixel_conversion": "uint8 RGB to float32 [0, 1]",
+    "normalization": {
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "augmentation": "none"
+  },
+  "arms": [
+    {
+      "arm_id": "legacy_xception_candidate_c_color_seed42",
+      "representation": "Candidate C lead-coded color"
+    },
+    {
+      "arm_id": "legacy_xception_candidate_c_luminance_gray_seed42",
+      "representation": "Candidate C luminance-matched grayscale"
+    }
+  ],
+  "training": {
+    "seed": 42,
+    "fresh_model_and_optimizer_per_arm": true,
+    "full_finetuning": true,
+    "batch_size": 8,
+    "max_epochs": 30,
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "loss": "BCEWithLogitsLoss",
+    "checkpoint_selection": "lowest validation BCE",
+    "early_stopping_patience": 7,
+    "mixed_precision": "CUDA float16 autocast with gradient scaling",
+    "save_latest_and_best_after_each_epoch": true
+  },
+  "validation_checks": {
+    "expected_rows_per_arm": 2146,
+    "require_unique_validation_ecg_ids": true,
+    "require_exact_validation_id_coverage": true,
+    "save_probabilities_with_ecg_id": true
+  },
+  "planned_final_comparison": {
+    "primary_metric": "macro AUROC",
+    "secondary_metrics": [
+      "per-class AUROC",
+      "macro and per-class average precision",
+      "BCE",
+      "Brier score",
+      "calibration summaries"
+    ],
+    "comparison": "paired predictions on the same held-out ECG IDs",
+    "test_evaluation_performed": false
+  },
+  "benchmarking_note": "Compare directly with prior Notebook 10 methods only after their source and artifact provenance is cleared. Literature results from different datasets or splits will be presented as contextual, not as a direct head-to-head benchmark.",
+  "test_gate": "Closed. Do not load test labels, access test waveforms for development, generate test predictions, or calculate test metrics before the pre-test audit is cleared.",
+  "training_started": false,
+  "test_evaluation_performed": false,
+  "locked_at_utc": "2026-10-18T16:28:42+00:00",
+  "supersedes": {
+    "file": "notebook11_candidate_c_protocol_draft_v1_1_20261018T161940Z.json",
+    "sha256": "3f2ac2057a66c9231394e6c192644575159d94783b11681528c8bfd197cf2849"
+  },
+  "pretraining_qc_evidence": {
+    "renderer_qc_manifest": {
+      "file": "notebook11_candidate_c_renderer_qc_manifest_20261018T162337Z.json",
+      "sha256": "33be46d758206fd6587defbc79da747259a6d801ba71ec0f5808532b6dd2ba0d"
+    },
+    "training_cache_pilot_manifest": {
+      "file": "pilot_manifest.json",
+      "sha256": "ae4c52f4f7cff63dabb9cd94cd4a4df51495a04a02a634adf9cf773dee0994da"
+    }
+  }
+}
