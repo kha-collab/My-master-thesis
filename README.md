@@ -26,6 +26,7 @@ Documentation updated: 10 December 2026
 
 ## Documentation / 文件導覽
 
+- [Annotated ECG references, DOI links and PDFs / 心電圖文獻摘要、DOI 與 PDF](docs/references/README.md)
 - [Candidate C results, figures and runnable examples / Candidate C 結果、圖表與可執行範例](docs/candidate_c_qc.md)
 - [Notebook 12 signal paths and posterior-lead QC / 第 12 號筆記本的訊號來源與後壁導程品管](docs/notebook12_qc.md)
 
