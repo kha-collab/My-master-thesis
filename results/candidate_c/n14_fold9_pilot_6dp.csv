@@ -1,0 +1,6 @@
+target,paired_n,color_logit_advantage,grayscale_logit_advantage,color_probability_drop_advantage,grayscale_probability_drop_advantage,color_positive_cases,grayscale_positive_cases,color_chroma_logit_change,color_chroma_probability_change_pp
+NORM,3,-0.029378,0.036363,-0.004523,-0.001159,0,2,1.013346,3.2363
+MI,3,0.109565,0.055271,0.004681,0.008756,3,2,0.831380,2.0509
+STTC,3,-0.068115,0.052850,-0.000616,0.007729,1,2,-0.531494,-11.6913
+CD,3,0.142904,0.213487,0.003304,0.006758,3,3,1.573161,26.4693
+HYP,3,0.141642,-0.007826,0.030083,0.011126,3,1,-0.341146,-9.6684
