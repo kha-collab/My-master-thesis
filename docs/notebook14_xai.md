@@ -21,23 +21,37 @@ We selected 15 quantitative ECG–target pairs, three per class, using a frozen 
 
 ```mermaid
 flowchart TD
-    F["Frozen fold-9 ECG and target<br/>凍結第 9 折心電圖與目標類別"]
-    C["Fixed lead-color model<br/>固定導程配色模型"]
-    G["Luminance-grayscale model<br/>亮度灰階模型"]
-    M["Target-logit Grad-CAM<br/>目標 logit Grad-CAM"]
-    O["Top vs matched random masks<br/>高歸因與配對隨機遮罩"]
-    H["PIL-L-preserving chroma edit<br/>維持 PIL L 值的色度介入"]
-    R["Paired class summaries<br/>各類別配對摘要"]
-    F --> C & G
-    C & G --> M & H
-    M --> O
-    O & H --> R
+    A["Fold-9 prediction parity / 第 9 折預測一致性"]
+    B["Same ECG and target in both arms / 兩組使用相同心電圖與目標"]
+    C["Class-logit Grad-CAM / 類別 logit Grad-CAM"]
+    D["Chroma edit and gray identity check / 色度介入與灰階恆等查核"]
+    E["Top mask and matched random masks / 高歸因遮罩與配對隨機遮罩"]
+    F["Aggregate pilot results / 先導分析彙總結果"]
+    G["Private illustrative overlays / 私有疊圖展示"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    C --> G
+    E --> F
+    D --> F
 ```
 
 Grad-CAM used the target logit and the last spatial convolution, `conv4.pointwise`. The 12 seeded random masks per case matched the top mask's area, lead coverage and time-bin distribution. Chroma removal preserved the integer PIL L plane and foreground pixel support. White occlusion can remove traces and rendering elements and introduce contrast boundaries.  
 Grad-CAM 使用目標 logit 與最後一個空間卷積層 `conv4.pointwise`。每筆心電圖的 12 個固定亂數種子隨機遮罩，與高歸因遮罩具有相同面積、導程範圍及時間區段分布。移除色度時保留 PIL L 整數值與前景像素範圍。白色遮罩可能移除波形與繪圖元素，也可能產生對比邊界。
 
+![Composition of the 18 completed pairs / 18 組已完成配對的組成](figures/n14-pilot-pair-roles.png)
+
+The 15 quantitative pairs contribute to the class means. The three separately selected illustration pairs were used for display review.  
+15 組量化配對用於計算各類別平均值。另選的三組圖例配對用於顯示品管。
+
 ## Pilot results / 先導分析結果
+
+![Mean differences in logit drops and probability changes by target / 各類別平均 logit 降幅差與機率變化](figures/n14-pilot-effects.png)
+
+The left panel compares target-logit drops. The right panel shows edited minus original probabilities in percentage points for the color arm. Each class has three quantitative pairs.  
+左圖比較目標 logit 的降幅。右圖顯示彩色組編輯後機率減去原始機率，以百分點表示。各類別皆有三組量化配對。
+
 
 | Target / 目標類別 | Color logit advantage / 彩色 logit 優勢 | Grayscale logit advantage / 灰階 logit 優勢 | Positive cases, color / 彩色正值筆數 | Positive cases, grayscale / 灰階正值筆數 | Color probability change after chroma removal / 移除色度後彩色組機率變化 |
 |---|---:|---:|---:|---:|---:|
@@ -64,3 +78,27 @@ These are descriptive pilot estimates based on three ECGs per class. Frozen deci
 The conclusion applies to the frozen models on the selected fold-9 cases under the specified rendering interventions. Fold 10 was outside the XAI analysis. The ECG-level artifacts are held in the research archive.  
 結論適用於所選第 9 折樣本、已凍結模型及指定的影像介入。第 10 折未納入 XAI 分析。個別心電圖產物保存在研究封存中。
 
+
+## Closeout and chart reproduction / 結案與圖表重製
+
+| Check / 查核項目 | Reported status / 執行紀錄 |
+|---|---|
+| Prediction parity / 預測一致性 | 10/10 arm–class checks passed in both runs. Worst P99 was grayscale MI and maximum was grayscale STTC. The full parity run took 8.0 minutes on a Tesla T4. / 預檢與完整執行均通過 10/10 項組別與類別檢查。最高 P99 為灰階 MI，最大單筆差為灰階 STTC。完整一致性查核於 Tesla T4 耗時 8.0 分鐘。 |
+| XAI rerun / XAI 重跑 | Seed 1409. All 18 pairs completed with zero failed arm–case runs. Aggregate effects matched the earlier displayed precision. / 亂數種子 1409。18 組配對均完成，無組別個案執行失敗，彙總結果於顯示精度下重現。 |
+| XAI runtime / XAI 耗時 | 19.73 seconds for paired attempts and 5.15 seconds for rendering. The 49.4-minute full-cohort figure is a projection for one target per ECG. / 配對分析耗時 19.73 秒，繪圖另耗時 5.15 秒。全驗證集 49.4 分鐘為每筆心電圖分析一個目標的推估值。 |
+| Figure / 圖例 | CPU rebuild used six archived native CAMs. Inference and attribution were performed in the earlier run. / CPU 重建使用六張封存的原生 CAM。推論與歸因來自先前的執行。 |
+| Clinical morphology / 臨床波形形態 | Pending. The contribution of the visible row-2 trace distortion to model scores remains unresolved. / 待審閱。第 2 列圖例可見的波形失真是否影響模型分數仍未確認。 |
+
+The parity log is from N14 Version 1, Cell 6, for N11 Candidate C. N07 age-color and grayscale validation reproducibility requires its own run evidence.  
+此一致性紀錄來自 N14 第 1 版第 6 格，適用於 N11 Candidate C。N07 年齡著色與灰階模型的驗證集重現性須另有執行證據。
+
+The figures use only the reported [aggregate CSV](../results/notebook14/pilot_aggregate.csv). The [plotting script](../scripts/plot_notebook14_pilot.py) runs on CPU with Matplotlib.  
+圖表僅使用已報告的[彙總 CSV](../results/notebook14/pilot_aggregate.csv)。[繪圖程式](../scripts/plot_notebook14_pilot.py) 使用 Matplotlib，可在 CPU 上執行。
+
+```bash
+python -m pip install matplotlib
+python scripts/plot_notebook14_pilot.py
+```
+
+Install Noto Sans CJK TC for bilingual plot labels, or set `N14_CJK_FONT` to a standalone font file from that family. The script falls back to English plot labels and the captions here remain bilingual.  
+如需雙語圖表標籤，請安裝 Noto Sans CJK TC，或將 `N14_CJK_FONT` 指向該字型的獨立字型檔。未找到字型時，程式會使用英文圖表標籤，本頁圖說仍提供雙語。

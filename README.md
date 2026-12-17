@@ -24,6 +24,19 @@ Documentation updated: 17 December 2026
 > Start with the CPU example to see how one color–gray comparison is scored. The example uses fabricated data. [Run the checks / 執行範例](docs/candidate_c_qc.md)  
 > CPU 範例使用虛構資料，可查看彩色與灰階的成對計分過程。[執行範例 / Run the checks](docs/candidate_c_qc.md)
 
+## Notebook 14 at a glance / 第 14 號筆記本重點
+
+The fold-9 pilot compared the same 15 ECG–target pairs in the frozen Candidate C color and luminance-grayscale models. Three additional pairs were selected for illustration.  
+第 9 折先導分析以相同的 15 組心電圖與目標類別配對，比較凍結的 Candidate C 彩色與亮度灰階模型。另選三組配對作為圖例。
+
+![N14 paired masking and chroma-removal results / N14 配對遮蔽與移除色度結果](docs/figures/n14-pilot-effects.png)
+
+CD was positive in all three cases in each arm in the top-mask versus matched-random comparison. Removing chroma shifted the mean color-model CD probability by +26.47 percentage points across three selected CD cases.  
+比較高歸因遮罩與配對隨機遮罩時，兩組各三筆 CD 個案的降幅差皆為正值。移除色度後，三筆選定 CD 個案的彩色模型平均預測機率上升 26.47 個百分點。
+
+Clinical morphology review and full-cohort XAI remain pending. [Pilot methods, tables, and charts / 先導分析方法、表格與圖表](docs/notebook14_xai.md)  
+臨床波形形態審閱及全驗證集 XAI 分析仍待進行。
+
 ## Documentation / 文件導覽
 
 - [Notebook 14 XAI pilot / 第 14 號筆記本 XAI 先導分析](docs/notebook14_xai.md)
@@ -133,7 +146,7 @@ Frozen split SHA-256:
 | N11 | Candidate C color vs luminance grayscale / Candidate C 彩色 vs 亮度灰階 | Both arms trained; comparison completed through N12 / 兩組皆已訓練；比較延續至 N12 |
 | N12 | Synthetic posterior-lead exploration/QC + N11 continuation / 合成後壁導程探索/QC + N11 延續 | No measured V7–V9 validation established / 尚未建立實測 V7–V9 驗證 |
 | N13 | Continuing validation framework / 持續驗證框架 | Internal/external validation planning / 內部與外部驗證規劃 |
-| N14 | Frozen-model XAI / 凍結模型 XAI | Planned/bounded analysis / 已規劃之有限範圍分析 |
+| N14 | Frozen-model XAI / 凍結模型 XAI | Fold-9 pilot complete, clinical review pending / 第 9 折先導分析已完成，臨床審閱待進行 |
 | N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | Planned synthesis / 已規劃整合工作 |
 
 Notebook numbers reflect the working history. Scientific comparisons are organized by experiment and provenance rather than notebook number alone.  
