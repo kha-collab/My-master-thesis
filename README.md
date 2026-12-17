@@ -26,7 +26,7 @@ Documentation updated: 10 December 2026
 
 ## Documentation / 文件導覽
 
-- [N07 validation reproducibility results and CPU check / N07 驗證集重現結果與 CPU 查核](docs/n07_reproducibility.md)
+- [N07 validation audit status and CPU checker / N07 驗證集查核進度與 CPU 工具](docs/n07_reproducibility.md)
 - [Candidate C results, figures and runnable examples / Candidate C 結果、圖表與可執行範例](docs/candidate_c_qc.md)
 - [Notebook 12 signal paths and posterior-lead QC / 第 12 號筆記本的訊號來源與後壁導程品管](docs/notebook12_qc.md)
 
