@@ -56,10 +56,32 @@ CD 在兩個模型中各有三筆樣本的 logit 優勢皆為正值。移除色�
 The grayscale identity edit changed zero pixels across 15 cases. The maximum residual absolute differences were 0.00390625 logit and 0.00016677 probability. Median Spearman correlations against randomized-weight native maps were 0.135 for color and 0.388 for grayscale, from three defined pairs per arm. The score residual has an unresolved source, and the randomization check had no prespecified correlation threshold.  
 15 筆灰階恆等對照的像素皆完全相同。最大殘餘絕對差為 0.00390625 logit 與 0.00016677 機率。原生熱圖與權重隨機化熱圖的 Spearman 相關中位數分別為彩色 0.135 與灰階 0.388，每組均有三筆可計算結果。分數殘差的來源尚未確認，權重隨機化檢查未預設相關係數門檻。
 
+## Version 4 rerun / 第 4 版重跑
+
+The Version 4 export records a fresh full-parity pass with the same displayed worst-case differences as Version 1. It reports 3.8 minutes for parity, then 21.02 seconds for 18 paired pilot attempts and 1.07 seconds for rendering. The pilot summaries above reproduced to their displayed precision. The projected 43.9 minutes covers one target per ECG across fold 9.  
+第 4 版匯出檔記錄完整一致性檢查再次通過，顯示的最差差異與第 1 版相同。一致性檢查耗時 3.8 分鐘，18 組先導配對分析耗時 21.02 秒，繪圖耗時 1.07 秒。上列彙總結果在顯示精度下重現。43.9 分鐘為第 9 折每筆心電圖分析一個目標類別的推估時間。
+
+The packaging cell reports a verified pilot ZIP containing 36 native CAM files. The export also shows the corrected waveform-plus-CAM figure and records the panel-QC CSV. The Version 4 panel CSV carries forward earlier observations and marks them for confirmation against the rebuilt figure.  
+封裝儲存格記錄已驗證的先導分析 ZIP，內含 36 個原生 CAM 檔。匯出檔亦顯示修正後的波形與 CAM 疊圖，並記錄逐圖品管 CSV。第 4 版逐圖 CSV 沿用前次觀察，並標記為待與本次重繪圖例核對。
+
+![Two bar charts showing class-wise masking effects and color-arm chroma sensitivity / 各類別遮罩效果與彩色模型色度敏感度的兩張長條圖](figures/n14-fold9-pilot.svg)
+
+Panel A shows mean top-mask logit drop minus mean matched-random drop. Panel B shows mean edited-minus-original probability for the color model in percentage points. Each class contains three quantitative pairs.  
+A 圖顯示高歸因遮罩的平均 logit 降幅減去配對隨機遮罩的平均降幅。B 圖顯示彩色模型移除色度後的平均機率變化，以百分點表示。每個類別包含三組量化配對。
+
+[Aggregate source CSV / 彙總來源 CSV](../results/candidate_c/n14_fold9_pilot_6dp.csv) · [Figure generation code / 圖表重現程式](../scripts/plot_n14_pilot.py)
+
+The CSV was transcribed from the displayed six-decimal pilot outputs. Run the following from the repository root with Matplotlib and a Traditional Chinese font such as Noto Sans CJK TC.  
+CSV 取自先導分析所顯示的六位小數結果。安裝 Matplotlib 及 Noto Sans CJK TC 等繁體中文字型後，可從儲存庫根目錄執行下列指令。
+
+```bash
+python scripts/plot_n14_pilot.py
+```
+
 ## Interpretation and status / 解讀與進度
 
-These are descriptive pilot estimates based on three ECGs per class. Frozen decision thresholds were unavailable, so no decision flips were evaluated. Visual QC of the three illustrations is complete. The CPU rebuild blended archived native CAMs onto re-rendered ECGs. Row 2 was selected for high baseline score disagreement. Lead and time locations are approximate, and clinical morphology adjudication remains pending.  
-以上為每類三筆心電圖的描述性先導估計。未取得原始決策閾值，因此未評估判定翻轉。三組圖例的視覺品管已完成。以 CPU 將封存的原生 CAM 疊加至重新繪製的心電圖。第 2 列圖例依基準分數差異較大選取。導程與時間位置為近似判讀，臨床波形形態仍待審閱。
+These are descriptive pilot estimates based on three ECGs per class. Frozen decision thresholds were unavailable, so no decision flips were evaluated. The original three-illustration visual QC was completed. The CPU rebuild blended archived native CAMs onto re-rendered ECGs, with the two original waveforms shown alongside their respective overlays. Row 2 was selected for high baseline score disagreement. Lead and time locations are approximate, and clinical morphology adjudication remains pending.  
+以上為每類三筆心電圖的描述性先導估計。未取得原始決策閾值，因此未評估判定翻轉。原始三組圖例的視覺品管已完成。以 CPU 將封存的原生 CAM 疊加至重新繪製的心電圖，並將兩組原始波形並列於各自的疊圖旁。第 2 列圖例依基準分數差異較大選取。導程與時間位置為近似判讀，臨床波形形態仍待審閱。
 
 The conclusion applies to the frozen models on the selected fold-9 cases under the specified rendering interventions. Fold 10 was outside the XAI analysis. The ECG-level artifacts are held in the research archive.  
 結論適用於所選第 9 折樣本、已凍結模型及指定的影像介入。第 10 折未納入 XAI 分析。個別心電圖產物保存在研究封存中。
