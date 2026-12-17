@@ -255,6 +255,11 @@ The frozen N11 Candidate C models passed fold-9 probability reproduction checks.
 
 [Read the pilot methods, diagram, controls and results / 閱讀先導分析方法、流程圖、對照與結果](docs/notebook14_xai.md)
 
+Version 4 reproduced the pilot summaries to the displayed precision. The chart shows the five class-level masking and chroma effects, with three quantitative pairs per class.  
+第 4 版於顯示精度下重現先導分析的彙總結果。圖中呈現五個類別的遮罩及色度介入效果，每類三組量化配對。
+
+[![Notebook 14 aggregate bar charts / 第 14 號筆記本彙總長條圖](docs/figures/n14-fold9-pilot.svg)](docs/notebook14_xai.md#version-4-rerun--第-4-版重跑)
+
 ### Posterior-lead reconstruction / 後壁導程重建
 
 The intended technical objective is not limited to posterior-MI classification. The broader target is estimation of virtual posterior waveforms V7–V9 from standard 12-lead ECG, with paired measured V7–V9 required for true reconstruction validation.  
