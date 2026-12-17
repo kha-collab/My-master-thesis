@@ -1,19 +1,8 @@
-# N07 frozen-prediction reproducibility / N07 凍結預測重現性
+# N07 frozen-prediction reproducibility audit / N07 凍結預測重現性查核
 
-**QC verdict — reported pass.** Independent verification of the archived artifacts is pending. This check covers N07 age-color and grayscale validation probabilities. The N11 Candidate C models and the separate N07 fold-10 evaluation (2,158 ECGs from 1,877 patients) have their own evidence.
+**QC status — N07 validation parity remains unverified.** The previously cited log was traced to N11 Candidate C color and luminance-grayscale inference in Notebook 14 Version 1, Cell 6. See the corrected [Candidate C parity record](https://github.com/kha-collab/My-master-thesis/blob/main/docs/notebook14_xai.md). The N07 age-color and grayscale validation comparison requires its own checkpoint, reference, split and execution evidence. The separate N07 fold-10 evaluation has its own record (2,158 ECGs from 1,877 patients).
 
-**品管結論：依執行報告通過。** 封存產物仍待獨立查核。本項檢查涵蓋 N07 年齡著色與灰階模型的驗證集預測機率。N11 Candidate C 模型與 N07 第 10 折測試評估（1,877 位受試者的 2,158 筆心電圖）各有獨立的證據紀錄。
-
-| Arm / 組別 | Worst class P99 / 最大類別 P99 (≤0.0005) | Largest individual difference / 最大單筆差異 (≤0.001) | Reported status / 報告結果 |
-|---|---:|---:|---|
-| Age-color / 年齡著色 | 0.000187204 (CD) | 0.000295163 (CD) | Pass / 通過 (5/5) |
-| Grayscale / 灰階 | 0.000190202 (MI) | 0.000352695 (STTC) | Pass / 通過 (5/5) |
-
-Frozen-checkpoint inference was repeated on the PTB-XL validation cohort (2,146 ECGs from 1,917 patients). For each arm and each diagnostic superclass (NORM, MI, STTC, CD, and HYP), reproduced probabilities were compared with frozen references. Both the 32-ECG preflight and the full validation run met the prespecified P99 and maximum absolute-difference limits in all 10 arm–class combinations. No individual difference exceeded 0.001. The full run took 8.0 minutes. The result establishes numerical agreement within tolerance for the reported validation run.
-
-以凍結的模型權重在 PTB-XL 驗證集（1,917 位受試者的 2,146 筆心電圖）上重新推論，並逐組逐類別比較重現機率與凍結參考機率。五大診斷類別為 NORM、MI、STTC、CD 與 HYP。32 筆心電圖的預檢及完整驗證集推論中，全部 10 個組別與類別組合均符合預先設定的第 99 百分位數與最大絕對差異門檻，無任何單筆差異超過 0.001。完整執行耗時 8.0 分鐘。依本次驗證集執行報告，兩組重現機率均在容許誤差內一致。
-
-**Reported runtime / 回報的執行環境** — Kaggle Tesla T4, PyTorch `2.11.0+cu130`, CUDA build `13.0`, cuDNN `92700`, timm `1.0.30`, NumPy `2.1.3`, Pillow `13.0.0`, Matplotlib `3.10.0` with the `Agg` backend. cuDNN runtime flags / cuDNN 執行參數 — `benchmark=False`, `deterministic=False`, `allow_tf32=True`.
+**品管狀態：N07 驗證集預測一致性尚待查核。** 先前引用的執行紀錄已追溯至第 14 號筆記本第 1 版第 6 格，屬於 N11 Candidate C 彩色與亮度灰階模型的推論。請參閱已更正的 [Candidate C 一致性紀錄](https://github.com/kha-collab/My-master-thesis/blob/main/docs/notebook14_xai.md)。N07 的年齡著色與灰階驗證集比較須使用其對應的權重、參考檔、資料切分及執行紀錄。N07 第 10 折評估（1,877 位受試者的 2,158 筆心電圖）另有獨立紀錄。
 
 ## Notebook review / 筆記本審查
 
@@ -22,11 +11,11 @@ Frozen-checkpoint inference was repeated on the PTB-XL validation cohort (2,146 
 | N01 and both N02 EDA versions / N01 與 N02 兩個探索性分析版本 | Dataset inspection and descriptive analyses. Use the frozen split to determine model cohort membership. / 這些版本用於資料檢視及描述性分析。模型納入名單以凍結切分檔為準。 |
 | N03–N05 Python, MATLAB and Kaggle / N03–N05 前處理 | Keep the signal-processing and artifact QC records upstream of model and prediction checks. / 訊號前處理與產物品管紀錄應保留為模型與預測檢查的上游依據。 |
 | N06 and N08 / 基準與空間表示模型 | N06 defines the supervised split and target row. N08 uses a distinct lead-time representation. / N06 定義監督式分析的切分及標籤列，N08 則另用導程與時間的表示方式。 |
-| N07 / 年齡著色與灰階對照 | The uploaded copy documents rendering, grayscale control and held-out evaluation. Its renderer uses per-lead display limits. The latest validation comparison is documented here from the reported run summary. / 上傳版本記錄繪圖、灰階對照與保留測試評估。繪圖時各導程分別設定顯示範圍。本頁的最新驗證集比對結果來自該次執行摘要。 |
+| N07 / 年齡著色與灰階對照 | The uploaded copy documents rendering, grayscale control and held-out evaluation. Its renderer uses per-lead display limits. N07 validation parity remains pending its own verified run evidence. / 上傳版本記錄繪圖、灰階對照與保留測試評估。繪圖時各導程分別設定顯示範圍。N07 驗證集預測一致性仍待該實驗的執行證據核驗。 |
 | N09–N10 / 結果查核與後續模型 | Keep comparisons tied to the prediction exports and configurations for their specific runs. / 比較結果應連結至各次實驗對應的預測匯出檔與設定。 |
 | N11–N12 / Candidate C 與合成後壁導程 | The Candidate C cache lineage and synthetic posterior-lead QC have separate evidence. See [Candidate C QC](candidate_c_qc.md) and [N12 QC](notebook12_qc.md). / Candidate C 影像快取來源與合成後壁導程品管各有獨立證據，請參考同列連結。 |
 
-## Independent sign-off pending / 待完成的獨立查核
+## N07 evidence required / 待取得的 N07 證據
 
 - Verify checkpoint and reference-file SHA-256 against trusted run records for both arms. Confirm which checkpoints, code revision, preprocessing and renderer configuration the inference actually used. / 依可信的執行紀錄核對兩組權重與參考檔的 SHA-256，並確認實際使用的權重、程式版本、前處理及繪圖設定。
 - Verify the frozen split manifest and exact fold-9 membership and counts. Check the saved preflight IDs and full run outputs. / 核對凍結切分清單、第 9 折成員與筆數，並查核預檢 ECG ID 與完整執行輸出。
@@ -34,9 +23,9 @@ Frozen-checkpoint inference was repeated on the PTB-XL validation cohort (2,146 
 
 ## Run the CPU check / 執行 CPU 查核
 
-Run from the repository root after installing the dependencies in `requirements-qc.txt`. Supply trusted reference digests from your archive. The split digest defaults to the one recorded by this repository.
+Use this checker with independently identified N07 artifacts. Run from the repository root after installing the dependencies in `requirements-qc.txt`. Supply trusted N07 reference digests. Confirm the split digest against the N07 run record before using the repository default.
 
-請於儲存庫根目錄安裝 `requirements-qc.txt` 所列套件後執行，並提供封存紀錄中的可信參考檔雜湊值。切分檔雜湊值預設使用本儲存庫所記錄的版本。
+僅使用已獨立確認屬於 N07 的產物。請從儲存庫根目錄安裝 `requirements-qc.txt` 所列套件後執行，並提供可信的 N07 參考檔雜湊值。使用儲存庫預設切分檔雜湊前，請先與 N07 執行紀錄核對。
 
 ```bash
 PYTHONPATH=src python -m candidate_c.n07_validation_parity \
