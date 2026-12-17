@@ -8,8 +8,11 @@ Notebook 14 completed a paired exploratory XAI pilot for the frozen N11 Candidat
 Candidate C assigns a fixed color to each ECG lead. The grayscale representation uses the same rendering geometry and replicates the PIL L plane across three channels.  
 Candidate C 為每個心電圖導程指定固定配色。灰階表示沿用相同繪圖幾何，並將 PIL L 平面複製至三個通道。
 
-The 32-ECG preflight and full parity checks passed for both arms and all five classes. The full check included 2,146 ECGs from 1,917 patients. The worst class-level P99 absolute probability difference was 0.000190202 and the maximum individual difference was 0.000352695, below the prespecified limits of 0.0005 and 0.001.  
-32 筆心電圖的前置檢查及完整一致性檢查均通過，涵蓋兩個模型與五個類別。完整檢查包含 1,917 位病人的 2,146 筆心電圖。各類別機率絕對差的最高第 99 百分位數為 0.000190202，單筆最大值為 0.000352695，均低於預設門檻 0.0005 與 0.001。
+Notebook 14 Version 1, Cell 6, reports that the 32-ECG preflight and full fold-9 parity checks passed for both N11 Candidate C arms and all five classes. The full check included 2,146 ECGs from 1,917 patients. The worst class-level P99 absolute probability difference was 0.000190202 and the maximum individual difference was 0.000352695, below the prespecified limits of 0.0005 and 0.001.  
+依第 14 號筆記本第 1 版第 6 格的執行紀錄，32 筆心電圖的前置檢查及第 9 折完整一致性檢查均通過，涵蓋 N11 Candidate C 的兩組模型與五個類別。完整檢查包含 1,917 位病人的 2,146 筆心電圖。各類別機率絕對差的最高第 99 百分位數為 0.000190202，單筆最大值為 0.000352695，均低於預設門檻 0.0005 與 0.001。
+
+Version 1 did not record the waveform-file SHA-256. Version 2 recorded it, and the CPU figure rebuild checked the mounted waveform and split digests against Version 2. Exact waveform-file identity for Version 1 remains unverified.  
+第 1 版未記錄波形檔的 SHA-256。第 2 版已記錄該值，後續以 CPU 重建圖例時，將掛載的波形檔與切分檔雜湊值與第 2 版核對。第 1 版的波形檔是否完全相同仍未獨立核實。
 
 ## Paired analysis / 配對分析
 
@@ -50,13 +53,13 @@ logit 優勢為高歸因遮罩的降幅減去配對隨機遮罩的平均降幅�
 CD had positive logit advantages in all three cases in each arm. The same target also had the largest mean color-arm probability shift after chroma removal, an increase of 26.47 percentage points across three selected cases.  
 CD 在兩個模型中各有三筆樣本的 logit 優勢皆為正值。移除色度後，CD 的彩色模型平均機率變化幅度亦為各類別最大，三筆樣本平均上升 26.47 個百分點。
 
-The grayscale identity edit changed zero pixels across 15 cases. The maximum residual absolute differences were 0.00390625 logit and 0.00016677 probability. Median Spearman correlations against randomized-weight native maps were 0.135 for color and 0.388 for grayscale, from three defined pairs per arm.  
-15 筆灰階恆等對照的像素皆完全相同。最大殘餘絕對差為 0.00390625 logit 與 0.00016677 機率。原生熱圖與權重隨機化熱圖的 Spearman 相關中位數分別為彩色 0.135 與灰階 0.388，每組均有三筆可計算結果。
+The grayscale identity edit changed zero pixels across 15 cases. The maximum residual absolute differences were 0.00390625 logit and 0.00016677 probability. Median Spearman correlations against randomized-weight native maps were 0.135 for color and 0.388 for grayscale, from three defined pairs per arm. The score residual has an unresolved source, and the randomization check had no prespecified correlation threshold.  
+15 筆灰階恆等對照的像素皆完全相同。最大殘餘絕對差為 0.00390625 logit 與 0.00016677 機率。原生熱圖與權重隨機化熱圖的 Spearman 相關中位數分別為彩色 0.135 與灰階 0.388，每組均有三筆可計算結果。分數殘差的來源尚未確認，權重隨機化檢查未預設相關係數門檻。
 
 ## Interpretation and status / 解讀與進度
 
-These are descriptive pilot estimates based on three ECGs per class. Frozen decision thresholds were unavailable. Clinical plausibility review of the three paired illustrations is pending.  
-以上為每類三筆心電圖的描述性先導估計。未取得原始決策閾值。三組配對圖例的臨床合理性仍待審閱。
+These are descriptive pilot estimates based on three ECGs per class. Frozen decision thresholds were unavailable, so no decision flips were evaluated. Visual QC of the three illustrations is complete. The CPU rebuild blended archived native CAMs onto re-rendered ECGs. Row 2 was selected for high baseline score disagreement. Lead and time locations are approximate, and clinical morphology adjudication remains pending.  
+以上為每類三筆心電圖的描述性先導估計。未取得原始決策閾值，因此未評估判定翻轉。三組圖例的視覺品管已完成。以 CPU 將封存的原生 CAM 疊加至重新繪製的心電圖。第 2 列圖例依基準分數差異較大選取。導程與時間位置為近似判讀，臨床波形形態仍待審閱。
 
 The conclusion applies to the frozen models on the selected fold-9 cases under the specified rendering interventions. Fold 10 was outside the XAI analysis. The ECG-level artifacts are held in the research archive.  
 結論適用於所選第 9 折樣本、已凍結模型及指定的影像介入。第 10 折未納入 XAI 分析。個別心電圖產物保存在研究封存中。
