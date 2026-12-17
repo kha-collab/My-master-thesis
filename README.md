@@ -15,8 +15,8 @@ Thesis supervisor: Prof. Henry Horng-Shing Lu
 Clinical advisor: Dr. Tsai  
 臨床顧問：Dr. Tsai
 
-Documentation updated: 10 December 2026  
-文件更新日期：2026 年 12 月 10 日
+Documentation updated: 17 December 2026  
+文件更新日期：2026 年 12 月 17 日
 
 > This repository includes the locked Candidate C protocol, the renderer used for evaluation, a patient-bootstrap scoring command and 24 published aggregate results.  
 > 本儲存庫收錄 Candidate C 的鎖定流程、評估時使用的繪圖程式、病人群集重抽樣計分工具，以及 24 列已公布的彙總結果。
@@ -26,6 +26,7 @@ Documentation updated: 10 December 2026
 
 ## Documentation / 文件導覽
 
+- [Notebook 14 XAI pilot / 第 14 號筆記本 XAI 先導分析](docs/notebook14_xai.md)
 - [Candidate C results, figures and runnable examples / Candidate C 結果、圖表與可執行範例](docs/candidate_c_qc.md)
 - [Notebook 12 signal paths and posterior-lead QC / 第 12 號筆記本的訊號來源與後壁導程品管](docs/notebook12_qc.md)
 
@@ -248,8 +249,10 @@ Evaluation completion and training-image provenance completion are separate stat
 
 ### N14: frozen-model XAI / 凍結模型 XAI
 
-Planned work reproduces saved probabilities before explanation, compares a gradient-based method with occlusion, includes randomization sanity checks and matched perturbation controls, and separates faithfulness, stability and clinical plausibility.  
-規劃中的工作會先重現已儲存機率，再進行解釋；比較梯度式方法與 occlusion；加入 randomization sanity checks 與 matched perturbation controls；並區分忠實性、穩定性與臨床合理性。
+The frozen N11 Candidate C models passed fold-9 probability reproduction checks. The paired XAI pilot completed 15 quantitative and three illustrative pairs. Top-attribution masks outperformed matched random masks in all three CD pilot cases for each arm.  
+凍結的 N11 Candidate C 模型已通過第 9 折機率重現檢查。XAI 先導分析完成 15 組量化配對及三組圖例配對。兩個模型各有三筆 CD 樣本在遮蔽高歸因區域後的 logit 降幅皆大於配對隨機遮罩。
+
+[Read the pilot methods, diagram, controls and results / 閱讀先導分析方法、流程圖、對照與結果](docs/notebook14_xai.md)
 
 ### Posterior-lead reconstruction / 後壁導程重建
 
