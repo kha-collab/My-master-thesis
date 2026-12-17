@@ -47,8 +47,8 @@ The full cohort was the primary analysis. The demographic-matched analyses were 
 The N06–N08 full-cohort comparison was independently recalculated from the archived predictions. The frozen split SHA-256 matched, the predictions aligned with the ECG IDs and labels, and test patients were absent from the other splits. All nine displayed point-estimate values and all six interval endpoints agreed with the archived N09 output at six decimal places.  
 已使用封存的預測檔獨立重算 N06–N08 的完整 cohort 比較。凍結切分的 SHA-256 相符，預測檔與心電圖 ID 及標籤對齊，測試集病人未出現在其他切分中。九項表列點估計值及六個信賴區間端點均與 N09 封存輸出相符至小數點後六位。
 
-The recalculation reproduced 5,000 valid AUROC/AP draws in 5,000 attempts and completed the separate 5,000-draw Brier analysis. It ran in Python 3.12.16 with NumPy 2.3.5, pandas 2.2.3 and scikit-learn 1.8.0. The verification covers the full-cohort comparison from saved predictions. Review of the demographic-matched analysis is pending.  
-重算重現了 AUROC 與 AP 的 5,000 次有效抽樣（共嘗試 5,000 次），並完成另一組 5,000 次抽樣的 Brier 分析。執行環境為 Python 3.12.16、NumPy 2.3.5、pandas 2.2.3 與 scikit-learn 1.8.0。此次驗證涵蓋使用封存預測檔的完整 cohort 比較；人口學配對分析仍待核對。
+The recalculation reproduced 5,000 valid AUROC/AP draws in 5,000 attempts and completed the separate 5,000-draw Brier analysis. It ran in Python 3.12.16 with NumPy 2.3.5, pandas 2.2.3 and scikit-learn 1.8.0. The verification covers the full-cohort comparison from saved predictions. The historical demographic-matched analysis is summarized below.  
+重算重現了 AUROC 與 AP 的 5,000 次有效抽樣（共嘗試 5,000 次），並完成另一組 5,000 次抽樣的 Brier 分析。執行環境為 Python 3.12.16、NumPy 2.3.5、pandas 2.2.3 與 scikit-learn 1.8.0。此次驗證涵蓋使用封存預測檔的完整 cohort 比較；歷史人口學配對分析摘要如下。
 
 | Input / 輸入 | Recalculation SHA-256 / 重算檔案 SHA-256 |
 |---|---|
@@ -59,3 +59,37 @@ The recalculation reproduced 5,000 valid AUROC/AP draws in 5,000 attempts and co
 SHA-256 of the mounted N09 notebook / 已掛載 N09 筆記本的 SHA-256
 
 `b771b3bbc49efc9f2d9cc2bf871378f43ffad7753569eda205ed0c45927f83e5`
+
+## Historical demographic-matched sensitivity analysis / 歷史人口學配對敏感度分析
+
+### Reported methods / 交接報告所載方法
+
+According to the historical matching handoff, the analysis selected the earliest eligible fold-10 ECG per patient. When recording dates tied, it selected the ECG with the lowest ID.  
+依歷史配對分析交接報告，分析為每位病人選取第 10 折最早符合納入條件的心電圖。若記錄日期相同，則選取心電圖 ID 最小者。
+
+The handoff describes separate 1:1 samples for each diagnostic label, with exact sex matching, a maximum five-year gap for ordinary ages, and matching records coded with age 300 only to others in the same category. Patients were used at most once within each label.  
+交接報告記載各診斷標籤分別建立一比一配對樣本，性別須完全相同，一般年齡的差距最多為五年，年齡編碼為 300 的紀錄僅與同類紀錄配對。同一病人在各標籤內最多使用一次。
+
+### Reported balance and results / 交接報告所載平衡與結果
+
+| Label / 標籤 | Pairs / 配對數 | Case coverage / 病例涵蓋率 | Ordinary-age SMD, case minus control / 一般年齡標準化平均差（病例減對照） |
+|---|---:|---:|---:|
+| NORM | 638 | 73.5% | −0.155 |
+| MI | 453 | 99.8% | +0.005 |
+| STTC | 434 | 98.9% | 0.000 |
+| CD | 415 | 99.8% | −0.002 |
+| HYP | 228 | 99.6% | 0.000 |
+
+Among ordinary-age pairs, the reported age standardized mean difference ranged from −0.155 to +0.005. NORM retained 638 of 868 cases and had the largest residual age imbalance. The handoff provides post-matching balance statistics.  
+在一般年齡的配對中，交接報告所列年齡標準化平均差介於 −0.155 至 +0.005。NORM 的 868 例中有 638 例成功配對，配對後的年齡不平衡也最大。交接報告提供的是配對後的平衡統計。
+
+All reported N08-minus-N06 point estimates favored N06. Nominal 95% intervals excluded zero for NORM AUROC, average precision and BCE, and for CD AUROC. The N07 grayscale-minus-age-color contrast varied by label and metric. Grayscale had higher reported AUROC and average precision for NORM, MI and CD. Age-color had lower BCE for CD.  
+以 N08 減 N06 表示時，所有報告中的點估計皆較有利於 N06。NORM 的 AUROC、平均精確率及 BCE，以及 CD 的 AUROC，其名目 95% 信賴區間皆未涵蓋零。N07 灰階減年齡著色的比較結果隨標籤與指標而異。灰階在 NORM、MI 與 CD 的 AUROC 及平均精確率較高；CD 的 BCE 則以年齡著色較低。
+
+### Interpretation and verification / 解讀與驗證狀態
+
+These post hoc estimates apply to label-specific samples with 50% case prevalence. The reported bootstrap intervals condition on the selected pairs and are unadjusted across labels and metrics. The full fold-10 cohort remains the primary comparison.  
+這些事後估計值適用於各標籤個別建立、病例比例為 50% 的樣本。報告中的自助重抽樣區間以既定配對為條件，未針對跨標籤及跨指標的多重比較進行校正。完整的第 10 折 cohort 仍為主要比較。
+
+The cohort totals, unmatched counts and coverage percentages reconcile in the handoff. Historical pair assignments, cross-contrast reuse, tie resolution, and minimum-total-age-gap optimality still require source verification. The historical matched estimates and intervals have yet to be independently recalculated.  
+交接報告中的 cohort 總數、未配對筆數及涵蓋率相互一致。歷史配對的個別分派、跨比較組別是否沿用相同配對、平手處理及總年齡差是否達到最小，仍需原始資料驗證。歷史配對分析的估計值及區間尚未獨立重算。
