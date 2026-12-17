@@ -1,5 +1,5 @@
-# Notebook 15 — N09 evidence synthesis and reproducibility
-# 第 15 號筆記本：N09 證據整合與可重現性
+# Notebook 15 — Evidence synthesis and reproducibility
+# 第 15 號筆記本：證據整合與可重現性
 
 ## Primary comparison / 主要比較
 
@@ -93,3 +93,49 @@ These post hoc estimates apply to label-specific samples with 50% case prevalenc
 
 The cohort totals, unmatched counts and coverage percentages reconcile in the handoff. Historical pair assignments, cross-contrast reuse, tie resolution, and minimum-total-age-gap optimality still require source verification. The historical matched estimates and intervals have yet to be independently recalculated.  
 交接報告中的 cohort 總數、未配對筆數及涵蓋率相互一致。歷史配對的個別分派、跨比較組別是否沿用相同配對、平手處理及總年齡差是否達到最小，仍需原始資料驗證。歷史配對分析的估計值及區間尚未獨立重算。
+
+## Candidate C saved-prediction recalculation / Candidate C 封存預測重算
+
+Notebook 15 independently recalculated the N11 Candidate C comparison evaluated in N12 version 9. Both prediction files matched the evaluation manifest's byte sizes and SHA-256 digests. The frozen split digest matched, both files aligned by ECG ID and target-row ID, and the patient-separation check passed for 2,158 ECGs from 1,877 patients.  
+第 15 號筆記本獨立重算 N12 第 9 版所執行的 N11 Candidate C 比較。兩份預測檔的大小與 SHA-256 均符合評估清單。凍結切分雜湊值相符，兩份檔案均依心電圖 ID 與標籤列 ID 對齊，並通過 1,877 位病人共 2,158 筆心電圖的病人切分檢查。
+
+| Macro metric / 宏平均指標 | Color / 彩色 | Luminance gray / 亮度灰階 | Gray − color / 灰階減彩色 | 95% CI / 95% 信賴區間 |
+|---|---:|---:|---:|---:|
+| AUROC | 0.912743 | 0.912954 | +0.000211 | [−0.003078, +0.003544] |
+| Average precision / 平均精確率 | 0.781206 | 0.782174 | +0.000967 | [−0.006181, +0.008086] |
+| BCE / 二元交叉熵 | 0.292443 | 0.294673 | +0.002230 | [−0.003764, +0.007522] |
+| Brier score / Brier 分數 | 0.089139 | 0.089153 | +0.000014 | [−0.001746, +0.001740] |
+
+All 24 rows and 120 numeric fields matched the saved N12 result at its stored precision. The maximum absolute difference was 4.92 × 10⁻¹⁰. The CPU rerun used seed 20261020 and yielded 2,000 valid paired patient-cluster draws in 2,000 attempts, with 95% percentile intervals. The historical manifest records 2,000 requested and valid draws. The attempted-draw count for the historical execution remains unverified.  
+24 列結果及 120 個數值欄位皆與 N12 封存輸出的儲存精度相符，最大絕對差為 4.92 × 10⁻¹⁰。CPU 重算使用種子 20261020，2,000 次嘗試均為有效的成對病人群集重抽樣，並採百分位法計算 95% 信賴區間。歷史清單記載要求與有效抽樣次數皆為 2,000，歷史執行的實際嘗試次數仍未驗證。
+
+All macro intervals span zero. The comparison detected no clear overall advantage, and equivalence remains unestablished. STTC BCE was higher for gray by 0.010484 (nominal 95% CI +0.001090 to +0.019819). This was an exploratory comparison with an unadjusted interval. The original training-cache manifest remains unrecovered.  
+所有宏平均信賴區間均涵蓋零。本比較未偵測到明確整體優勢，等效性仍未建立。灰階組的 STTC BCE 高出 0.010484（名目 95% 信賴區間 +0.001090 至 +0.019819）。此為探索性比較，信賴區間未作多重比較校正。原始訓練快取清單仍未尋回。
+
+[Candidate C methods and published aggregate figure / Candidate C 方法與公開彙總圖](candidate_c_qc.md)
+
+## N12–N14 synthesis / 第 12 至 14 號筆記本整合
+
+**N12 posterior-lead QC.** The original annotation ledger has 38 unique records, all marked reviewed and retained. All 38 were independently aligned to the frozen split. The ledger attributes 32 entries to a ChatGPT source-only visual pass and records no separate reviewer attribution for six earlier entries. Individual review dates are absent. Source-to-derived visibility was unclear in all 38, and clinical validity against measured V7–V9 remains unestablished.  
+**N12 後胸導程品管。** 原始註記表含 38 筆不重複紀錄，皆標記為已審查並保留，且均已獨立核對至凍結切分。表中 32 筆註記歸於 ChatGPT 僅檢視來源波形的視覺審查，較早的六筆無另列審查者。表中無個別審查日期。38 筆的來源與衍生波形可見性均記為不明，與實測 V7–V9 的臨床效度仍待確認。
+
+**N12 cohort counts.** The frozen split has 21,387 unique ECGs and excludes ECG 12722. The reported path from 21,799 source ECGs includes 411 records outside the mapped targets and one signal-QC exclusion. The project-specific source-to-analytic reconciliation and the original preprocessing exclusion record for ECG 12722 still require review.  
+**N12 分析群體計數。** 凍結切分包含 21,387 筆不重複心電圖，未納入 ECG 12722。依既有報告，21,799 筆來源心電圖中有 411 筆不屬於映射目標，另外一筆因訊號品管排除。專案的來源至分析群體核對表，以及 ECG 12722 的原始前處理排除紀錄，仍待查核。
+
+**N13 Georgia feasibility.** The historical backup log records saved feasibility artifacts and three checksum matches. Project documentation reports 10,344 ECGs and a provisional diagnosis crosswalk. Confirmed negatives remain unresolved. The records reviewed for Notebook 15 provide feasibility evidence, with no external performance estimates reported.  
+**N13 Georgia 可行性。** 歷史備份紀錄顯示可行性產物已保存，且三項校驗碼相符。專案文件記載 10,344 筆心電圖及暫定的診斷對照表。陰性病例的判定仍待確認。第 15 號筆記本審查的紀錄提供可行性證據，目前無外部效能估計。
+
+**N14 exploratory XAI.** The Version 4 export documents full fold-9 probability parity within tolerance and completion of 15 quantitative and three illustration pairs. It shows the regenerated waveform-plus-Grad-CAM panel. Its visual notes were carried forward for confirmation against that PNG. Clinical morphology adjudication and final figure-package checksum confirmation remain pending.  
+**N14 探索性可解釋 AI 分析。** 第 4 版匯出檔記載第 9 折全體機率重現結果均在容許範圍內，並完成 15 組量化配對與 3 組圖例配對。匯出檔顯示重新產生的波形與 Grad-CAM 疊圖。其視覺註記沿用前次版本，待對照該 PNG 確認。臨床形態判讀及最終圖組包的校驗碼確認仍待完成。
+
+[N12 posterior-lead QC record / N12 後胸導程品管紀錄](notebook12_qc.md) · [N14 pilot / N14 先導分析](notebook14_xai.md)
+
+## Literature and offline writing / 文獻與離線寫作
+
+The focused literature comparison distinguishes the original PTB-XL waveform benchmark, demographic information encoded through coloring, fixed lead coloring in Candidate C, and clinically informed QT pseudocoloring in a related preprint. Differences in tasks, datasets, inputs and metrics limit cross-study comparisons.  
+核心文獻比較區分原始 PTB-XL 波形基準、以著色加入人口學資訊、Candidate C 的固定導程配色，以及相關預印本中依臨床知識設計的 QT 偽彩色。任務、資料、輸入與指標的差異限制跨研究比較。
+
+[Strodthoff et al. benchmark / 基準研究](https://doi.org/10.1109/JBHI.2020.3022989) · [Chen et al. demographic coloring / 人口學著色研究](https://doi.org/10.1016/j.artmed.2024.102809) · [Hutchinson et al. QT preprint / QT 預印本](https://arxiv.org/abs/2611.09971)
+
+Notebook 15 v1 passed a OneDrive download and SHA-256 round-trip check for the notebook and its embedded outputs. A draft v2 offline writing package passed fresh-folder extraction, manifest checking and figure regeneration in the working environment. Kaggle v2 publication and a disconnected restore on the travel device are pending.  
+第 15 號筆記本 v1 已通過 OneDrive 重新下載與 SHA-256 核對，確認筆記本及內嵌輸出可還原。v2 離線寫作資料包初稿已於工作環境通過新資料夾解壓縮、清單校驗及圖表重建。仍待儲存 Kaggle v2，並於旅行裝置離線還原驗證。

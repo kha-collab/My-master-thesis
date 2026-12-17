@@ -36,7 +36,7 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
 
 ## Documentation / 文件導覽
 
-- [Notebook 15 evidence synthesis and N09 figure / 第 15 號筆記本證據整合與 N09 圖表](docs/notebook15_evidence.md)
+- [Notebook 15 evidence synthesis and reproduced comparisons / 第 15 號筆記本證據整合與重現結果](docs/notebook15_evidence.md)
 - [Notebook 14 XAI pilot / 第 14 號筆記本 XAI 先導分析](docs/notebook14_xai.md)
 - [Candidate C results, figures and runnable examples / Candidate C 結果、圖表與可執行範例](docs/candidate_c_qc.md)
 - [Notebook 12 signal paths and posterior-lead QC / 第 12 號筆記本的訊號來源與後壁導程品管](docs/notebook12_qc.md)
@@ -145,7 +145,7 @@ Frozen split SHA-256:
 | N12 | Synthetic posterior-lead exploration/QC + N11 continuation / 合成後壁導程探索/QC + N11 延續 | No measured V7–V9 validation established / 尚未建立實測 V7–V9 驗證 |
 | N13 | Continuing validation framework / 持續驗證框架 | Internal/external validation planning / 內部與外部驗證規劃 |
 | N14 | Frozen-model XAI / 凍結模型 XAI | Planned/bounded analysis / 已規劃之有限範圍分析 |
-| N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | N09 full-cohort results independently reproduced / 已獨立重現 N09 完整 cohort 結果 |
+| N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | Both fold-10 comparisons independently recalculated; v2 writing package drafted / 已獨立重算兩項第 10 折比較，並完成 v2 寫作資料包初稿 |
 
 Notebook numbers reflect the working history. Scientific comparisons are organized by experiment and provenance rather than notebook number alone.  
 Notebook 編號反映工作歷程；科學比較以實驗與來源追溯為主，而不是只依 notebook 編號整理。
