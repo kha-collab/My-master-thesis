@@ -26,6 +26,7 @@ Documentation updated: 17 December 2026
 
 ## Documentation / 文件導覽
 
+- [Notebook 15 evidence synthesis and N09 figure / 第 15 號筆記本證據整合與 N09 圖表](docs/notebook15_evidence.md)
 - [Notebook 14 XAI pilot / 第 14 號筆記本 XAI 先導分析](docs/notebook14_xai.md)
 - [Candidate C results, figures and runnable examples / Candidate C 結果、圖表與可執行範例](docs/candidate_c_qc.md)
 - [Notebook 12 signal paths and posterior-lead QC / 第 12 號筆記本的訊號來源與後壁導程品管](docs/notebook12_qc.md)
@@ -134,7 +135,7 @@ Frozen split SHA-256:
 | N12 | Synthetic posterior-lead exploration/QC + N11 continuation / 合成後壁導程探索/QC + N11 延續 | No measured V7–V9 validation established / 尚未建立實測 V7–V9 驗證 |
 | N13 | Continuing validation framework / 持續驗證框架 | Internal/external validation planning / 內部與外部驗證規劃 |
 | N14 | Frozen-model XAI / 凍結模型 XAI | Planned/bounded analysis / 已規劃之有限範圍分析 |
-| N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | Planned synthesis / 已規劃整合工作 |
+| N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | N09 source and saved outputs reviewed / 已核對 N09 封存程式與輸出 |
 
 Notebook numbers reflect the working history. Scientific comparisons are organized by experiment and provenance rather than notebook number alone.  
 Notebook 編號反映工作歷程；科學比較以實驗與來源追溯為主，而不是只依 notebook 編號整理。
@@ -195,8 +196,8 @@ These values describe the reported systems on the project test cohort. They do n
 
 ### N06 versus N08 / N06 與 N08
 
-The paired patient-cluster bootstrap reportedly produced 5,000 valid draws.  
-已記錄的成對 patient-cluster bootstrap 產生 5,000 次有效抽樣。
+The saved N09 notebook records 5,000 valid patient-cluster bootstrap draws for AUROC and AP. Brier used a separate 5,000-draw run.  
+N09 封存筆記本記錄 AUROC 與 AP 共 5,000 次有效的病人群集自助重抽樣。Brier 分數另以 5,000 次重抽樣估計。 [Methods and figure / 方法與圖表](docs/notebook15_evidence.md)
 
 | Metric / 指標 | N06 minus N08 / N06−N08 | Reported 95% interval / 已記錄 95% 區間 |
 |---|---:|---|
