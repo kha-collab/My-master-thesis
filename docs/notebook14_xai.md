@@ -56,6 +56,21 @@ CD 在兩個模型中各有三筆樣本的 logit 優勢皆為正值。移除色�
 The grayscale identity edit changed zero pixels across 15 cases. The maximum residual absolute differences were 0.00390625 logit and 0.00016677 probability. Median Spearman correlations against randomized-weight native maps were 0.135 for color and 0.388 for grayscale, from three defined pairs per arm. The score residual has an unresolved source, and the randomization check had no prespecified correlation threshold.  
 15 筆灰階恆等對照的像素皆完全相同。最大殘餘絕對差為 0.00390625 logit 與 0.00016677 機率。原生熱圖與權重隨機化熱圖的 Spearman 相關中位數分別為彩色 0.135 與灰階 0.388，每組均有三筆可計算結果。分數殘差的來源尚未確認，權重隨機化檢查未預設相關係數門檻。
 
+## Waveform and Grad-CAM gallery / 波形與 Grad-CAM 圖集
+
+![Paired ECG traces and Grad-CAM overlays for three fold-9 illustrations / 第 9 折三組圖例的配對心電圖與 Grad-CAM 疊圖](figures/n14-waveform-gradcam.webp)
+
+**Waveforms with overlays.** From left to right, each row shows color ECG, color overlay, grayscale ECG, and grayscale overlay. Rows show the NORM-only example, the NORM high-baseline-disagreement example, and the STTC chroma-intervention example.  
+**波形與疊圖。** 每列由左至右依序為彩色心電圖、彩色疊圖、灰階心電圖及灰階疊圖。三列分別為僅有 NORM 標籤、NORM 基準分數差異較大，以及 STTC 色度介入的圖例。
+
+![Paired heatmap-only Grad-CAM views for the same three illustrations / 同三組圖例的配對 Grad-CAM 純熱圖](figures/n14-paired-gradcam-heatmaps.webp)
+
+**Heatmap-only view.** The left column is color and the right column is grayscale. The titles report baseline target probability and the signed change in target logit after chroma removal, expressed as original minus edited. Each map is scaled separately for display. These three illustrations were selected separately from the 15 quantitative pairs.  
+**純熱圖。** 左欄為彩色組，右欄為灰階組。標題標示基準目標機率及移除色度後的有號 logit 降幅，方向為原始值減去編輯後數值。各熱圖各自縮放以利顯示。三組圖例與 15 組量化配對分開選取。
+
+Source waveforms adapted from Wagner, Strodthoff, Bousseljot, Samek, and Schaeffter, [PTB-XL v1.0.3](https://doi.org/10.13026/kfzx-aw45), PhysioNet, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This project applies per-lead display scaling, color or luminance-grayscale rendering, and model-derived attribution overlays. The web images were resized and converted to WebP.  
+波形改編自 Wagner、Strodthoff、Bousseljot、Samek 與 Schaeffter 於 PhysioNet 發布的 [PTB-XL v1.0.3](https://doi.org/10.13026/kfzx-aw45)，採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。本研究對各導程進行顯示縮放，繪製彩色或亮度灰階影像，並加入模型歸因疊圖。網頁影像經縮放並轉為 WebP。
+
 ## Version 4 rerun / 第 4 版重跑
 
 The Version 4 export records a fresh full-parity pass with the same displayed worst-case differences as Version 1. It reports 3.8 minutes for parity, then 21.02 seconds for 18 paired pilot attempts and 1.07 seconds for rendering. The pilot summaries above reproduced to their displayed precision. The projected 43.9 minutes covers one target per ECG across fold 9.  
@@ -83,6 +98,6 @@ python scripts/plot_n14_pilot.py
 These are descriptive pilot estimates based on three ECGs per class. Frozen decision thresholds were unavailable, so no decision flips were evaluated. The original three-illustration visual QC was completed. The CPU rebuild blended archived native CAMs onto re-rendered ECGs, with the two original waveforms shown alongside their respective overlays. Row 2 was selected for high baseline score disagreement. Lead and time locations are approximate, and clinical morphology adjudication remains pending.  
 以上為每類三筆心電圖的描述性先導估計。未取得原始決策閾值，因此未評估判定翻轉。原始三組圖例的視覺品管已完成。以 CPU 將封存的原生 CAM 疊加至重新繪製的心電圖，並將兩組原始波形並列於各自的疊圖旁。第 2 列圖例依基準分數差異較大選取。導程與時間位置為近似判讀，臨床波形形態仍待審閱。
 
-The conclusion applies to the frozen models on the selected fold-9 cases under the specified rendering interventions. Fold 10 was outside the XAI analysis. The ECG-level artifacts are held in the research archive.  
-結論適用於所選第 9 折樣本、已凍結模型及指定的影像介入。第 10 折未納入 XAI 分析。個別心電圖產物保存在研究封存中。
+The conclusion applies to the frozen models on the selected fold-9 cases under the specified rendering interventions. Fold 10 was outside the XAI analysis. The native CAM files and record-level exports are held in the research archive.  
+結論適用於所選第 9 折樣本、已凍結模型及指定的影像介入。第 10 折未納入 XAI 分析。原生 CAM 檔案及逐筆匯出資料保存在研究封存中。
 

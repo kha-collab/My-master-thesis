@@ -24,6 +24,16 @@ Documentation updated: 17 December 2026
 > Start with the CPU example to see how one color–gray comparison is scored. The example uses fabricated data. [Run the checks / 執行範例](docs/candidate_c_qc.md)  
 > CPU 範例使用虛構資料，可查看彩色與灰階的成對計分過程。[執行範例 / Run the checks](docs/candidate_c_qc.md)
 
+## Featured result · Notebook 14 / 精選成果 · 第 14 號筆記本
+
+[![Three PTB-XL ECG examples with color and grayscale Grad-CAM overlays / 三組 PTB-XL 心電圖的彩色與灰階 Grad-CAM 疊圖](docs/figures/n14-waveform-gradcam.webp)](docs/notebook14_xai.md#waveform-and-grad-cam-gallery--波形與-grad-cam-圖集)
+
+Each row pairs the same ECG and target across color and grayscale. The columns show each rendered ECG alongside its Grad-CAM overlay. [View both figures and pilot results.](docs/notebook14_xai.md)  
+每列比較同一筆心電圖及目標類別在彩色與灰階模型中的結果，並將各組心電圖與 Grad-CAM 疊圖並列。[查看兩張圖與先導分析結果。](docs/notebook14_xai.md)
+
+Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/kfzx-aw45), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).  
+波形改編自 Wagner 等人之 [PTB-XL v1.0.3](https://doi.org/10.13026/kfzx-aw45)，採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。
+
 ## Documentation / 文件導覽
 
 - [Notebook 15 evidence synthesis and N09 figure / 第 15 號筆記本證據整合與 N09 圖表](docs/notebook15_evidence.md)
