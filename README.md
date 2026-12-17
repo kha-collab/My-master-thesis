@@ -135,7 +135,7 @@ Frozen split SHA-256:
 | N12 | Synthetic posterior-lead exploration/QC + N11 continuation / 合成後壁導程探索/QC + N11 延續 | No measured V7–V9 validation established / 尚未建立實測 V7–V9 驗證 |
 | N13 | Continuing validation framework / 持續驗證框架 | Internal/external validation planning / 內部與外部驗證規劃 |
 | N14 | Frozen-model XAI / 凍結模型 XAI | Planned/bounded analysis / 已規劃之有限範圍分析 |
-| N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | N09 source and saved outputs reviewed / 已核對 N09 封存程式與輸出 |
+| N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | N09 full-cohort results independently reproduced / 已獨立重現 N09 完整 cohort 結果 |
 
 Notebook numbers reflect the working history. Scientific comparisons are organized by experiment and provenance rather than notebook number alone.  
 Notebook 編號反映工作歷程；科學比較以實驗與來源追溯為主，而不是只依 notebook 編號整理。

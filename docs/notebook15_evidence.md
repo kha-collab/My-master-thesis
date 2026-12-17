@@ -44,8 +44,17 @@ N06 had higher AUROC and average precision and a lower Brier score on this cohor
 The full cohort was the primary analysis. The demographic-matched analyses were post hoc sensitivity analyses. The reported intervals quantify patient-sampling uncertainty for the evaluated models.  
 完整 cohort 為主要分析。人口學配對分析屬於事後敏感度分析。此處的區間反映受評模型在病人抽樣下的不確定性。
 
-The saved N09 outputs and bootstrap source were reviewed. Independent calculation from the original prediction files and validation against the frozen split are pending.  
-已核對 N09 封存輸出與自助重抽樣程式。使用原始預測檔獨立重算以及與凍結切分清單核對仍待完成。
+The N06–N08 full-cohort comparison was independently recalculated from the archived predictions. The frozen split SHA-256 matched, the predictions aligned with the ECG IDs and labels, and test patients were absent from the other splits. All nine displayed point-estimate values and all six interval endpoints agreed with the archived N09 output at six decimal places.  
+已使用封存的預測檔獨立重算 N06–N08 的完整 cohort 比較。凍結切分的 SHA-256 相符，預測檔與心電圖 ID 及標籤對齊，測試集病人未出現在其他切分中。九項表列點估計值及六個信賴區間端點均與 N09 封存輸出相符至小數點後六位。
+
+The recalculation reproduced 5,000 valid AUROC/AP draws in 5,000 attempts and completed the separate 5,000-draw Brier analysis. It ran in Python 3.12.16 with NumPy 2.3.5, pandas 2.2.3 and scikit-learn 1.8.0. The verification covers the full-cohort comparison from saved predictions. Review of the demographic-matched analysis is pending.  
+重算重現了 AUROC 與 AP 的 5,000 次有效抽樣（共嘗試 5,000 次），並完成另一組 5,000 次抽樣的 Brier 分析。執行環境為 Python 3.12.16、NumPy 2.3.5、pandas 2.2.3 與 scikit-learn 1.8.0。此次驗證涵蓋使用封存預測檔的完整 cohort 比較；人口學配對分析仍待核對。
+
+| Input / 輸入 | Recalculation SHA-256 / 重算檔案 SHA-256 |
+|---|---|
+| Frozen supervised split / 凍結監督式切分 | `935cbe9c3f51fcc664e816e4703062839a0bc46fc16882dc6a5049c0c43738ae` |
+| N06 predictions / N06 預測 | `57c630782b5139e53976da09b0439b2286d330119e29fc61727c834b650b3afb` |
+| N08 predictions / N08 預測 | `7661c1559aa94bfd27fae73198c4344891fb6fde9de5c19c672ce5f9d5315365` |
 
 SHA-256 of the mounted N09 notebook / 已掛載 N09 筆記本的 SHA-256
 
