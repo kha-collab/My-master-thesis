@@ -36,6 +36,7 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
 
 ## Documentation / 文件導覽
 
+- [Illustrated ECG knowledge section / 心電圖圖解知識專區](docs/knowledge/README.md)
 - [Notebook 15 evidence synthesis and reproduced comparisons / 第 15 號筆記本證據整合與重現結果](docs/notebook15_evidence.md)
 - [Notebook 14 XAI pilot / 第 14 號筆記本 XAI 先導分析](docs/notebook14_xai.md)
 - [Candidate C results, figures and runnable examples / Candidate C 結果、圖表與可執行範例](docs/candidate_c_qc.md)
