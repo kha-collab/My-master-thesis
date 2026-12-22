@@ -1,0 +1,9 @@
+panel,label_en,label_zh,records
+threshold,>20 mV,>20 mV,38
+threshold,>50 mV,>50 mV,7
+threshold,>100 mV,>100 mV,4
+tag,Step or shift,階躍或位移,20
+tag,Baseline drift or offset,基線漂移或偏移,17
+tag,Brief transient,短暫瞬變,17
+tag,Repeated change,重複變化,9
+tag,No clear visual pattern,未見明確型態,3

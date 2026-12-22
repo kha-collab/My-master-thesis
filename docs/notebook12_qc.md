@@ -21,7 +21,20 @@ flowchart TD
 | Synthetic V7–V9 / 合成後壁導程 | 5,000 samples in 10 s. The WFDB header supplies gain and baseline for the native samples. / 每筆 10 秒、5,000 個取樣點，依 WFDB 檔頭的增益與基線換算。 | A fixed linear projection of I, II and V1–V6 generates three synthetic waveforms. / 將 I、II 及 V1–V6 共八個導程線性投影為三條合成波形。 |
 | N11 held-out classification, N12 v9 / N11 保留集分類，由 N12 v9 執行 | 2,500 × 12 processed samples per ECG. The test fold comprised 2,158 ECGs from 1,877 patients. / 每筆前處理後為 2,500 × 12 個取樣值，測試折含 1,877 位病人的 2,158 筆心電圖。 | Two frozen checkpoints score matched color and grayscale images for the five diagnostic superclasses. / 以兩個已凍結的模型檢查點對相對應的彩色及灰階影像預測五大診斷類別。 |
 
+## Projection illustration / 投影圖解
+
+![Weights used by the historical N12 fixed projection / N12 歷史固定投影的係數](figures/n12-projection-coefficients.png)
+
+The heatmap from the progress materials shows the 8 × 3 coefficient matrix used in the archived N12 export. Each synthetic lead is a weighted linear combination of the eight measured leads. Coefficient magnitudes describe the implemented projection. They do not establish clinical lead importance or measured waveform fidelity.  
+此進度資料熱圖呈現 N12 封存匯出檔所使用的 8 × 3 係數矩陣。各合成導程為八個實測導程的加權線性組合。係數大小描述程式採用的投影，無法建立臨床導程重要性或與實測波形的一致性。
+
 ## Amplitude review / 振幅複核
+
+![Final threshold counts and source-trace tags for the 38-record review / 最終 38 筆複核的門檻計數及來源波形標記](figures/n12-final-qc.png)
+
+The final plot uses the frozen threshold counts and all 38 ledger entries. It supersedes the preliminary 32-annotation chart. The [aggregate data](../results/supervisor-review/n12_qc_aggregate.csv) and [CPU plotting script](../scripts/plot_n12_qc_aggregate.py) regenerate the plot. Use `N12_CJK_FONT` to specify a standalone Noto Sans CJK TC font when the installed Traditional Chinese font is not detected by Matplotlib.  
+最終圖表採用凍結的門檻計數及全部 38 筆註記，取代先前 32 筆註記的初稿。[彙總資料](../results/supervisor-review/n12_qc_aggregate.csv)及 [CPU 繪圖程式](../scripts/plot_n12_qc_aggregate.py)可用於重製圖表。若 Matplotlib 未辨識已安裝的繁體中文字型，可用 `N12_CJK_FONT` 指定獨立的 Noto Sans CJK TC 字型檔。
+
 
 Each screen used the largest absolute sample across the three derived leads over the full ten seconds. The 168 cache chunks contained 21,387 unique ECG IDs. All 38 flagged records matched the frozen split and were retained in the cache. Annotations were recorded in a separate ledger.  
 每筆取三個衍生導程於完整十秒內的最大絕對振幅。快取共 168 個區塊，包含 21,387 個不重複的心電圖識別碼。38 筆標記記錄均成功對應至已凍結的資料切分，並全數保留於快取中。註記另存於複核表。
@@ -32,8 +45,8 @@ Each screen used the largest absolute sample across the three derived leads over
 | >50 mV | 7 | Included in the 38 / 包含於上述 38 筆 |
 | >100 mV | 4 | Included in the 7 / 包含於上述 7 筆 |
 
-Reviewers inspected source-lead plots. Tags can overlap within an ECG. At least one selected PTB-XL QC metadata field was populated for 29 of the 38 records. Those fields and the visual tags were recorded separately.  
-複核使用原始導程圖，同一筆心電圖可有多個視覺標記。38 筆中有 29 筆在所選的 PTB-XL 品質欄位中至少有一欄有值。原始品質欄位與視覺標記各自記錄。
+The ledger records a source-only ChatGPT visual pass for 32 entries. Six earlier entries have no separate reviewer attribution. Tags can overlap within an ECG. At least one selected PTB-XL QC metadata field was populated for 29 of the 38 records. Those fields and the visual tags were recorded separately.  
+複核表中有 32 筆記載為 ChatGPT 僅檢視來源導程圖的視覺複核，較早六筆未另列複核者。同一筆心電圖可有多個視覺標記。38 筆中有 29 筆在所選的 PTB-XL 品質欄位中至少有一欄有值。原始品質欄位與視覺標記各自記錄。
 
 | Source-lead visual tag / 原始導程視覺標記 | Records out of 38 / 筆數（共 38 筆） |
 |---|---:|

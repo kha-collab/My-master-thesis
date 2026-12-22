@@ -116,11 +116,11 @@ All macro intervals span zero. The comparison detected no clear overall advantag
 
 ## N12–N14 synthesis / 第 12 至 14 號筆記本整合
 
-**N12 posterior-lead QC.** The original annotation ledger has 38 unique records, all marked reviewed and retained. All 38 were independently aligned to the frozen split. The ledger attributes 32 entries to a ChatGPT source-only visual pass and records no separate reviewer attribution for six earlier entries. Individual review dates are absent. Source-to-derived visibility was unclear in all 38, and clinical validity against measured V7–V9 remains unestablished.  
-**N12 後胸導程品管。** 原始註記表含 38 筆不重複紀錄，皆標記為已審查並保留，且均已獨立核對至凍結切分。表中 32 筆註記歸於 ChatGPT 僅檢視來源波形的視覺審查，較早的六筆無另列審查者。表中無個別審查日期。38 筆的來源與衍生波形可見性均記為不明，與實測 V7–V9 的臨床效度仍待確認。
+**N12 posterior-lead QC.** The original annotation ledger has 38 unique records, all marked reviewed and retained. All 38 were independently aligned to the frozen split. The ledger attributes 32 entries to a ChatGPT source-only visual pass and records no separate reviewer attribution for six earlier entries. Individual review dates are absent. Source-to-derived visibility was unclear in all 38, and waveform agreement with measured V7–V9 and downstream clinical diagnostic validity remain unestablished.  
+**N12 後胸導程品管。** 原始註記表含 38 筆不重複紀錄，皆標記為已審查並保留，且均已獨立核對至凍結切分。表中 32 筆註記歸於 ChatGPT 僅檢視來源波形的視覺審查，較早的六筆無另列審查者。表中無個別審查日期。38 筆的來源與衍生波形可見性均記為不明，與實測 V7–V9 的波形一致性及下游臨床診斷效度均尚未建立。
 
-**N12 cohort counts.** The frozen split has 21,387 unique ECGs and excludes ECG 12722. The reported path from 21,799 source ECGs includes 411 records outside the mapped targets and one signal-QC exclusion. The project-specific source-to-analytic reconciliation and the original preprocessing exclusion record for ECG 12722 still require review.  
-**N12 分析群體計數。** 凍結切分包含 21,387 筆不重複心電圖，未納入 ECG 12722。依既有報告，21,799 筆來源心電圖中有 411 筆不屬於映射目標，另外一筆因訊號品管排除。專案的來源至分析群體核對表，以及 ECG 12722 的原始前處理排除紀錄，仍待查核。
+**N12 cohort counts.** A subsequent audit matched 21,799 source ECGs to the original N03 QC decisions, confirmed ECG 12722 as the only signal-QC exclusion and reapplied the N06 label rule. All 411 ECGs outside the five-target task lacked a mapped diagnostic superclass. The resulting 21,387 ECG IDs and all five labels matched the frozen split. Raw age=300 occurred 293 times in the source and preprocessing-ready sets and 285 times in the supervised set. [Cohort audit and input hashes](preprocessing.md#archive-reconciliation--封存紀錄核對)  
+**N12 分析群體計數。** 後續稽核將 21,799 筆來源心電圖與 N03 原始品管決策核對，確認 ECG 12722 為唯一訊號品管排除，並重跑 N06 標籤規則。五大類別任務之外的 411 筆皆無可映射的診斷大類。所得 21,387 筆 ECG ID 與所有五項標籤均符合凍結切分。原始年齡編碼為 300 的筆數在來源及前處理後集合皆為 293 筆，監督式分析集合為 285 筆。[研究族群稽核及輸入檔雜湊](preprocessing.md#archive-reconciliation--封存紀錄核對)
 
 **N13 Georgia feasibility.** The historical backup log records saved feasibility artifacts and three checksum matches. Project documentation reports 10,344 ECGs and a provisional diagnosis crosswalk. Confirmed negatives remain unresolved. The records reviewed for Notebook 15 provide feasibility evidence, with no external performance estimates reported.  
 **N13 Georgia 可行性。** 歷史備份紀錄顯示可行性產物已保存，且三項校驗碼相符。專案文件記載 10,344 筆心電圖及暫定的診斷對照表。陰性病例的判定仍待確認。第 15 號筆記本審查的紀錄提供可行性證據，目前無外部效能估計。
@@ -135,7 +135,7 @@ All macro intervals span zero. The comparison detected no clear overall advantag
 The focused literature comparison distinguishes the original PTB-XL waveform benchmark, demographic information encoded through coloring, fixed lead coloring in Candidate C, and clinically informed QT pseudocoloring in a related preprint. Differences in tasks, datasets, inputs and metrics limit cross-study comparisons.  
 核心文獻比較區分原始 PTB-XL 波形基準、以著色加入人口學資訊、Candidate C 的固定導程配色，以及相關預印本中依臨床知識設計的 QT 偽彩色。任務、資料、輸入與指標的差異限制跨研究比較。
 
-[Strodthoff et al. benchmark / 基準研究](https://doi.org/10.1109/JBHI.2020.3022989) · [Chen et al. demographic coloring / 人口學著色研究](https://doi.org/10.1016/j.artmed.2024.102809) · [Hutchinson et al. QT preprint / QT 預印本](https://arxiv.org/abs/2611.09971)
+[Bilingual comparison tables / 雙語文獻比較表](thesis_comparisons.md) · [Strodthoff et al. benchmark / 基準研究](https://doi.org/10.1109/JBHI.2020.3022989) · [Chen et al. demographic coloring / 人口學著色研究](https://doi.org/10.1016/j.artmed.2024.102809) · [Hutchinson et al. QT preprint / QT 預印本](https://arxiv.org/abs/2611.09971)
 
-Notebook 15 v1 passed a OneDrive download and SHA-256 round-trip check for the notebook and its embedded outputs. A draft v2 offline writing package passed fresh-folder extraction, manifest checking and figure regeneration in the working environment. Kaggle v2 publication and a disconnected restore on the travel device are pending.  
+Notebook 15 v1 passed a OneDrive download and SHA-256 round-trip check for the notebook and its embedded outputs. A draft v2 offline writing package passed fresh-folder extraction, manifest checking and figure regeneration in the working environment. Saving Kaggle v2 and verifying a disconnected restore on the travel device remain pending.  
 第 15 號筆記本 v1 已通過 OneDrive 重新下載與 SHA-256 核對，確認筆記本及內嵌輸出可還原。v2 離線寫作資料包初稿已於工作環境通過新資料夾解壓縮、清單校驗及圖表重建。仍待儲存 Kaggle v2，並於旅行裝置離線還原驗證。

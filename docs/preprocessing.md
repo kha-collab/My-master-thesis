@@ -165,6 +165,45 @@ flowchart TD
 The archived MATLAB compact report (cells 19C-4B) gives 21,794/21,799 matching amplitude decisions and the two marginal totals. The cells above follow from those counts. Low-variance decisions agreed on all 21,799 ECGs, including the one exclusion.  
 封存的 MATLAB 精簡報告（19C-4B）記載 21,799 筆中有 21,794 筆振幅判定一致，並列出兩套實作各自的標記總數。上表由這些數字推得。低變異判定於全部 21,799 筆均一致，包含唯一一筆排除記錄。
 
+### Archive reconciliation / 封存紀錄核對
+
+![Frozen supervised cohort by split / 凍結監督式研究族群的各切分筆數](figures/thesis-cohort-split.png)
+
+The chart from the thesis progress materials shows the frozen supervised split. The source release and preprocessing-ready index have different denominators.  
+此論文進度圖表顯示凍結後的監督式資料切分。原始發行版本及前處理後可用索引的總筆數不同。
+
+| Cohort stage / 族群階段 | ECGs / 心電圖筆數 | Raw age=300 / 原始年齡編碼為 300 |
+|---|---:|---:|
+| PTB-XL v1.0.3 source / 原始資料 | 21,799 | 293 |
+| N03 preprocessing-ready / 前處理後可用 | 21,798 | 293 |
+| Frozen five-superclass analysis / 凍結五大診斷類別分析 | 21,387 | 285 |
+
+On 22 December 2026, the recovered N03 QC-decision CSV and metadata index were reconciled with the official release and the frozen split. The QC row for ECG 12722 records minimum lead standard deviation of 0, reason `LOW_VARIANCE_OR_FLAT_LEAD`, and exclusion from the model-ready set. V5 localization is documented in the preprocessing review.  
+2026 年 12 月 22 日，將尋回的 N03 品管決策 CSV 與後設資料索引，和官方資料與凍結切分完成核對。ECG 12722 的品管列記載最小導程標準差為 0、原因為 `LOW_VARIANCE_OR_FLAT_LEAD`，並從模型可用集合排除。V5 的定位另見前處理複核紀錄。
+
+Reapplying the N06 SCP code-presence rule to the official label dictionary reproduced the 411 ECGs outside the supervised task and all five labels for every included ECG. Patient ID, fold, and waveform-array index also matched. Eight of the 411 out-of-scope records carried raw age=300, accounting for the two reported counts.  
+以官方標籤字典重跑 N06 的診斷碼出現規則後，重現了監督式任務以外的 411 筆心電圖，且所有納入紀錄的五項標籤皆相符。病人 ID、分折及波形陣列索引亦相符。任務以外的 411 筆中有八筆的原始年齡編碼為 300，解釋了兩種計數的差異。
+
+The [local audit script](../scripts/audit_ptbxl_cohort.py) uses the two source CSVs from the [official release](https://physionet.org/content/ptb-xl/1.0.3/), the archived N03 CSVs and the frozen split. It emits aggregate counts and input digests.  
+[本機稽核程式](../scripts/audit_ptbxl_cohort.py) 使用[官方發行版本](https://physionet.org/content/ptb-xl/1.0.3/)的兩個來源 CSV、封存的 N03 CSV 及凍結切分。程式輸出彙總筆數與輸入檔雜湊值。
+
+| Verified input / 已核對的輸入檔 | SHA-256 |
+|---|---|
+| `ptbxl_database.csv` (v1.0.3) | `7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b` |
+| `scp_statements.csv` (v1.0.3) | `ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f` |
+| `ptbxl_final_qc_decisions.csv` (N03) | `28725a2e8937674c83d1f1dcd7c0b920094f43dc00596e73c25c09c6361a2147` |
+| `ptbxl_model_ready_index_metadata_qc.csv` (N03) | `f27341090e40bba3cf2e96db05c8647055af44a4241a6809dd9fd07547a37714` |
+| `supervised_split_manifest.csv` (N06) | `935cbe9c3f51fcc664e816e4703062839a0bc46fc16882dc6a5049c0c43738ae` |
+
+```bash
+python scripts/audit_ptbxl_cohort.py \
+  --source /path/to/ptbxl_database.csv \
+  --scp /path/to/scp_statements.csv \
+  --qc /path/to/ptbxl_final_qc_decisions.csv \
+  --ready /path/to/ptbxl_model_ready_index_metadata_qc.csv \
+  --split /path/to/supervised_split_manifest.csv
+```
+
 ## 9. Reproducibility requirements / 可重現性要求
 
 A reproducible release should preserve the following alongside any executable preprocessing source.  

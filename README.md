@@ -15,8 +15,8 @@ Thesis supervisor: Prof. Henry Horng-Shing Lu
 Clinical advisor: Dr. Tsai  
 臨床顧問：Dr. Tsai
 
-Documentation updated: 17 December 2026  
-文件更新日期：2026 年 12 月 17 日
+Documentation updated: 22 December 2026  
+文件更新日期：2026 年 12 月 22 日
 
 > This repository includes the locked Candidate C protocol, the renderer used for evaluation, a patient-bootstrap scoring command and 24 published aggregate results.  
 > 本儲存庫收錄 Candidate C 的鎖定流程、評估時使用的繪圖程式、病人群集重抽樣計分工具，以及 24 列已公布的彙總結果。
@@ -36,6 +36,12 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
 
 ## Documentation / 文件導覽
 
+- [Thesis results and literature comparisons / 論文結果與文獻比較](docs/thesis_comparisons.md)  
+  Compare waveform, age-color, fixed lead-color and QT pseudocolor studies with their task and cohort limits.  
+  對照波形、年齡著色、固定導程配色及 QT 偽彩色研究，並列出任務與族群的比較界線。
+- [Clinical validation plan / 臨床驗證規劃](docs/clinical_validation_plan.md)  
+  Reference standards for external ECG classification, posterior leads and serum potassium.  
+  外部心電圖分類、後壁導程與血清鉀研究的參考標準。
 - [Illustrated ECG knowledge section / 心電圖圖解知識專區](docs/knowledge/README.md)
 - [Notebook 15 evidence synthesis and reproduced comparisons / 第 15 號筆記本證據整合與重現結果](docs/notebook15_evidence.md)
 - [Notebook 14 XAI pilot / 第 14 號筆記本 XAI 先導分析](docs/notebook14_xai.md)
@@ -145,7 +151,7 @@ Frozen split SHA-256:
 | N11 | Candidate C color vs luminance grayscale / Candidate C 彩色 vs 亮度灰階 | Both arms trained; comparison completed through N12 / 兩組皆已訓練；比較延續至 N12 |
 | N12 | Synthetic posterior-lead exploration/QC + N11 continuation / 合成後壁導程探索/QC + N11 延續 | No measured V7–V9 validation established / 尚未建立實測 V7–V9 驗證 |
 | N13 | Continuing validation framework / 持續驗證框架 | Internal/external validation planning / 內部與外部驗證規劃 |
-| N14 | Frozen-model XAI / 凍結模型 XAI | Planned/bounded analysis / 已規劃之有限範圍分析 |
+| N14 | Frozen-model XAI / 凍結模型 XAI | Fold-9 pilot completed, clinical morphology review pending / 第 9 折先導分析已完成，臨床波形形態待審閱 |
 | N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | Both fold-10 comparisons independently recalculated; v2 writing package drafted / 已獨立重算兩項第 10 折比較，並完成 v2 寫作資料包初稿 |
 
 Notebook numbers reflect the working history. Scientific comparisons are organized by experiment and provenance rather than notebook number alone.  
