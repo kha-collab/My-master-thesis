@@ -39,8 +39,11 @@ flowchart TD
     M --> H["Test fold 10: 2,158 / 測試 2,158 筆"]
 ```
 
-*Figure 1. Documented cohort stages and the frozen supervised split. The project reports one signal-QC exclusion and 411 unmapped records. The frozen analytic count is verified, and the original exclusion and row-level eligibility reconciliation remain under review. [3,5]*  
-*圖 1。已記錄的分析群體階段及凍結的監督式切分。專案記載一筆因訊號品管排除、411 筆無適用映射。凍結分析筆數已核實，原始排除紀錄及逐筆資格核對仍待複核。[3,5]*
+*Figure 1. Documented cohort stages and the frozen supervised split. The archive reconciliation verified one signal-QC exclusion, 411 records without a mapped diagnostic superclass, and the resulting analytic cohort and target labels against the frozen split. [3,5]*  
+*圖 1。已記錄的分析群體階段及凍結的監督式切分。封存核對確認一筆訊號品管排除、411 筆無可映射診斷大類，並驗證所得分析群體與目標標籤皆符合凍結切分。[3,5]*
+
+The earlier dataset exploration shows the frequency of all five diagnostic groups and the number of repeat recordings per patient. [Notebook dataset figures / 筆記本資料集圖表](../../notebook_figures.md#dataset-and-splits--資料集與切分)  
+早期資料探索圖顯示五個診斷大類的頻數，以及每位病人的重複記錄數。[筆記本資料集圖表](../../notebook_figures.md#dataset-and-splits--資料集與切分)
 
 A zero in the frozen label vector reflects the annotation mapping. In external datasets, an absent code may mean an unassessed finding. Agree on explicit positive, negative and unknown states for each task before scoring. This distinction especially matters when external ECGs are selected from a registry with different annotation practices. [1,5–6]  
 凍結標籤向量中的 0 代表依既定規則映射後未標為陽性。外部資料缺少某個代碼，有可能是未評估該項發現。計分前應先訂定各任務的陽性、陰性與未知狀態。外部心電圖來自採不同標註方式的登記資料庫時，這項區分尤其重要。[1,5–6]

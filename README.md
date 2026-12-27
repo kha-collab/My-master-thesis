@@ -15,8 +15,8 @@ Thesis supervisor: Prof. Henry Horng-Shing Lu
 Clinical advisor: Dr. Tsai  
 臨床顧問：Dr. Tsai
 
-Documentation updated: 22 December 2026  
-文件更新日期：2026 年 12 月 22 日
+Documentation updated: 28 December 2026  
+文件更新日期：2026 年 12 月 28 日
 
 > This repository includes the locked Candidate C protocol, the renderer used for evaluation, a patient-bootstrap scoring command and 24 published aggregate results.  
 > 本儲存庫收錄 Candidate C 的鎖定流程、評估時使用的繪圖程式、病人群集重抽樣計分工具，以及 24 列已公布的彙總結果。
@@ -43,6 +43,9 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
   Reference standards for external ECG classification, posterior leads and serum potassium.  
   外部心電圖分類、後壁導程與血清鉀研究的參考標準。
 - [Illustrated ECG knowledge section / 心電圖圖解知識專區](docs/knowledge/README.md)
+- [Notebook figure gallery / 筆記本圖集](docs/notebook_figures.md)  
+  Recorded training ECGs in color and matched grayscale, preprocessing examples and fold-10 reliability curves.  
+  實測訓練集心電圖的彩色與配對灰階圖、前處理範例及第 10 折可靠度曲線。
 - [Notebook 15 evidence synthesis and reproduced comparisons / 第 15 號筆記本證據整合與重現結果](docs/notebook15_evidence.md)
 - [Notebook 14 XAI pilot / 第 14 號筆記本 XAI 先導分析](docs/notebook14_xai.md)
 - [Candidate C results, figures and runnable examples / Candidate C 結果、圖表與可執行範例](docs/candidate_c_qc.md)

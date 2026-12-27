@@ -38,6 +38,9 @@ Table sources / 表格來源 [3–5].
 *Figure 2. The thesis's teaching example uses a fabricated signal. Matching rows describe the same leads at the same times. Each row is scaled separately for display. [3]*  
 *圖 2。論文教學圖採用虛構訊號。左右對應列呈現相同導程及相同時間，各列均獨立調整顯示尺度。[3]*
 
+The same renderer was also demonstrated on recorded training ECGs. Try following the same lead across the paired images in the [notebook gallery / 筆記本圖集](../../notebook_figures.md#candidate-c-color-and-luminance-grayscale--candidate-c-彩色與亮度灰階).  
+同一套繪圖方式也用於實測訓練心電圖。可在筆記本圖集中對照配對圖像裡同一個導程的波形。
+
 **Check your understanding / 自我檢核.** Could two people with identical stored waveforms have different colors? Fixed lead colors would match. An age-based color scheme could assign different colors if their ages differ. [3–4]  
 兩人的已記錄波形若完全一樣，顏色有可能不同嗎？固定導程配色下會相同；若依年齡著色，年齡不同就可能有不同顏色。[3–4]
 

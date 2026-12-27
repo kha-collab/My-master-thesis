@@ -34,6 +34,9 @@ Calibration describes agreement between estimated probabilities and outcome freq
 *Figure 1. Hypothetical groups share the same increasing outcome frequencies. One score agrees with these frequencies and the other is more extreme. The group ranking is unchanged. [2–3]*  
 *圖 1。假想分組具有同一組遞增的結果頻率。一組分數與頻率相符，另一組分數較極端；各組的排序相同。[2–3]*
 
+For an observed example, N09 plotted per-label reliability for N06 and N08 on the same held-out fold. [Fold-10 reliability diagrams / 第 10 折可靠度圖](../../notebook_figures.md#held-out-calibration--保留測試集校準)  
+在實測資料的例子中，N09 比較 N06 與 N08 在同一保留測試折的各標籤可靠度。[第 10 折可靠度圖](../../notebook_figures.md#held-out-calibration--保留測試集校準)
+
 ## Paired patient-cluster bootstrap / 成對病人群集自助重抽樣
 
 A paired test comparison uses the same eligible ECGs and ground-truth labels for both outputs. Check unique record keys, matching target order and matching labels. For each replicate, sample as many patient clusters as present in the original set, with replacement. Include every ECG in each sampled cluster, repeating rows when a cluster is sampled twice. Score both arms on exactly those rows, compute the signed difference, and take the 2.5th and 97.5th percentiles of retained differences for a percentile 95% interval. Report how draws with a missing outcome class are treated, the attempts and valid draws, and the random seed. [4,6–7]  

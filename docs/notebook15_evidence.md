@@ -20,6 +20,9 @@ The table preserves the precision printed in N09. Paired differences were calcul
 **Figure 1.** Points show N06 minus N08. Horizontal bars indicate paired 95% patient-cluster bootstrap percentile intervals.  
 **圖 1。** 各點為 N06 減 N08 的差值。橫線表示以病人為群集、採成對自助重抽樣百分位法估計的 95% 信賴區間。
 
+Notebook 09 also plotted the observed positive proportions and mean predicted probabilities by bin for the same test predictions. [Fold-10 reliability diagrams / 第 10 折可靠度圖](notebook_figures.md#held-out-calibration--保留測試集校準)  
+第 9 號筆記本亦使用同一組測試集預測，繪出各機率區間的觀察陽性比例與平均預測機率。[第 10 折可靠度圖](notebook_figures.md#held-out-calibration--保留測試集校準)
+
 ## Bootstrap methods / 自助重抽樣方法
 
 The archived code aligned predictions by ECG ID and checked label agreement for NORM, MI, STTC, CD and HYP. Each replicate sampled 1,877 patient clusters with replacement and retained all ECGs from each sampled cluster. Both models were scored on the same sampled rows.  

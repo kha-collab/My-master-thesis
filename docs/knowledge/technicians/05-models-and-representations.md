@@ -36,6 +36,9 @@ The grayscale image is derived from the already antialiased color render using P
 *Figure 1. Matched renderings of a fabricated signal from the project documentation. The 12 rows each span the same time axis. [3]*  
 *圖 1。專案文件內一組虛構訊號的配對渲染，12 列皆跨越相同時間軸。[3]*
 
+Saved N11 outputs show the color–luminance pair for a recorded training example, additional full-width signals, a tiled layout and a signed-voltage map. [Notebook representation figures / 筆記本表示法圖集](../../notebook_figures.md#candidate-c-color-and-luminance-grayscale--candidate-c-彩色與亮度灰階)  
+保存的 N11 輸出包含實測訓練樣本的彩色與亮度灰階配對、其他全寬波形、格狀版面及帶正負號的電壓圖。[筆記本表示法圖集](../../notebook_figures.md#candidate-c-color-and-luminance-grayscale--candidate-c-彩色與亮度灰階)
+
 The documented Candidate C runs shared the initial checkpoint, random seed 42, Adam learning rate $10^{-4}$, batch size 8, binary cross-entropy, validation-loss checkpoint rule and mixed-precision setup. Each arm completed 10 epochs with the best validation BCE at epoch 3. Their bit-depth conversion to the normalized model input is equivalent to `pixel / 127.5 - 1`. Saving optimizer state, scheduler state, sample order or random-generator state and checkpoint selection history supports restart and provenance review. A seed records one run policy. Across devices, mixed precision, package versions and kernels can still affect results. [1,3,7]  
 Candidate C 的已記錄實驗共用初始檢查點、亂數種子 42、Adam 學習率 $10^{-4}$、批次大小 8、二元交叉熵、驗證損失挑選準則及混合精度設定。兩組均完成 10 個訓練輪次，第 3 輪驗證 BCE 最低。像素轉為模型輸入後的值相當於 `pixel / 127.5 - 1`。保存最佳化器、學習率排程器狀態、樣本順序或亂數狀態，以及挑選檢查點的歷史，可支援中斷續跑與來源審查。種子記錄單次實驗的亂數政策，但不同裝置、混合精度、套件版本及運算核心仍可能影響結果。[1,3,7]
 

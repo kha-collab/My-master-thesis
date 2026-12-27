@@ -15,6 +15,9 @@ Frequencies above the new Nyquist frequency can fold into the retained band when
 *Figure 1. Synthetic sinusoids. The markers fall on both waveforms at sample instants. Frequencies here illustrate sampling arithmetic. [1,3]*  
 *圖 1。合成正弦訊號。每個取樣時點的標記都同時落在兩條曲線上，頻率用於示範取樣原理。[1,3]*
 
+Notebook 3 adds two recorded-signal examples. One compares 500, 250 and 100 Hz Lead II waveforms. The other adds synthetic baseline drift before comparing recovery methods. [Notebook preprocessing figures / 筆記本前處理圖](../../notebook_figures.md#signal-preprocessing--訊號前處理)  
+第 3 號筆記本另提供兩個實測訊號範例。一圖比較 500、250 及 100 Hz 的導程 II 波形，另一圖加入合成基線漂移後比較各種恢復方式。[筆記本前處理圖](../../notebook_figures.md#signal-preprocessing--訊號前處理)
+
 ## The frozen PTB-XL preprocessing sequence / PTB-XL 凍結前處理順序
 
 | Stage / 階段 | Recorded implementation / 已記錄實作 | Main effect and QC item / 主要作用與品管項目 |
@@ -44,7 +47,7 @@ Recording bandwidth depends on clinical purpose. A 0.50 Hz high-pass filter can 
 |---|---|
 | Jupyter/SciPy reference and Kaggle/SciPy production / Jupyter/SciPy 參考與 Kaggle/SciPy 生產 | Each processed 21,799 records and flagged 247 records with absolute amplitude >5 mV for review. / 各處理 21,799 筆，均標記 247 筆絕對振幅 >5 mV 的記錄供複核。 |
 | Independent MATLAB build / MATLAB 獨立重建 | 248 review flags. Five decisions differed from Jupyter: two Jupyter-only, three MATLAB-only. / 248 筆複核標記。有五筆與 Jupyter 判定不同，其中兩筆僅 Jupyter 標記、三筆僅 MATLAB 標記。 |
-| Low-variance policy / 低變異政策 | One low-variance exclusion was recorded. Notebook 15 confirmed its absence from the split and records the outstanding original exclusion and eligibility evidence. / 歷史紀錄有一筆低變異排除。第 15 號筆記本核實該筆未納入切分，並記載仍待補查的原始排除及納入證據。 |
+| Low-variance policy / 低變異政策 | The December archive audit verified the single low-variance exclusion against the original N03 QC decisions and the frozen split. / 12 月封存稽核已核對 N03 原始品管決策及凍結切分，確認唯一一筆低變異排除。 |
 
 Table sources / 表格來源 [4,6].
 
