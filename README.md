@@ -47,6 +47,8 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
   Recorded training ECGs in color and matched grayscale, preprocessing examples and fold-10 reliability curves.  
   實測訓練集心電圖的彩色與配對灰階圖、前處理範例及第 10 折可靠度曲線。
 - [Notebook 15 evidence synthesis and reproduced comparisons / 第 15 號筆記本證據整合與重現結果](docs/notebook15_evidence.md)
+- [Notebook 13 validation evidence and bilingual figures / 第 13 號筆記本驗證證據與雙語圖表](docs/notebook13_validation.md)
+  - Posterior cache reproducibility and Georgia calibration, duplicate and QC findings; no external model performance yet. / 後壁快取數值重現、Georgia 校正、重複與品質稽核；尚無外部模型效能。
 - [Notebook 14 XAI pilot / 第 14 號筆記本 XAI 先導分析](docs/notebook14_xai.md)
 - [Candidate C results, figures and runnable examples / Candidate C 結果、圖表與可執行範例](docs/candidate_c_qc.md)
 - [Notebook 12 signal paths and posterior-lead QC / 第 12 號筆記本的訊號來源與後壁導程品管](docs/notebook12_qc.md)
@@ -153,7 +155,7 @@ Frozen split SHA-256:
 | N10 | Original-coloring experiments and protocol / 原始 Coloring 實驗與流程 | Inventory still under source review / 實驗清單仍需來源核對 |
 | N11 | Candidate C color vs luminance grayscale / Candidate C 彩色 vs 亮度灰階 | Both arms trained; comparison completed through N12 / 兩組皆已訓練；比較延續至 N12 |
 | N12 | Synthetic posterior-lead exploration/QC + N11 continuation / 合成後壁導程探索/QC + N11 延續 | No measured V7–V9 validation established / 尚未建立實測 V7–V9 驗證 |
-| N13 | Continuing validation framework / 持續驗證框架 | Internal/external validation planning / 內部與外部驗證規劃 |
+| N13 | [Validation evidence v7 / 驗證證據第 7 版](docs/notebook13_validation.md) | Posterior numerical audit completed; Georgia technical audit completed, clinical mapping and external performance pending / 後壁數值稽核及 Georgia 技術稽核完成；臨床對應及外部效能待完成 |
 | N14 | Frozen-model XAI / 凍結模型 XAI | Fold-9 pilot completed, clinical morphology review pending / 第 9 折先導分析已完成，臨床波形形態待審閱 |
 | N15 | Evidence synthesis and reproducibility / 證據整合與可重現性 | Both fold-10 comparisons independently recalculated; v2 writing package drafted / 已獨立重算兩項第 10 折比較，並完成 v2 寫作資料包初稿 |
 
