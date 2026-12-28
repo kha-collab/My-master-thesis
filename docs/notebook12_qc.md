@@ -59,8 +59,14 @@ The ledger records a source-only ChatGPT visual pass for 32 entries. Six earlier
 The checked source headers indicated a gain of 200 digital units/mV and a baseline of 0. The audit counted zero exact digital-rail hits. One record had 16 isolated samples within 0.5% of the positive rail, with a longest run of one. The cause of the excursions remains undetermined.  
 所查來源檔頭的增益皆為每 mV 200 個數位單位，基線為 0。恰好等於數位量程極值的取樣點共 0 個。一筆記錄有 16 個孤立取樣點落在正量程上限的 0.5% 範圍內，最長連續長度為 1。這些振幅異常的成因仍待釐清。
 
-Each source plot showed the measured leads alone, so correspondence to individual derived excursions remains unknown. The six limb-lead identity examples assessed algebraic consistency. Assessing synthetic V7–V9 waveform fidelity requires simultaneous measured posterior leads as a reference. PTB-XL provides the standard 12 leads.  
-每張來源圖僅顯示實測的標準導程，因此個別異常與衍生波形的對應情形仍不明。六筆肢體導程恆等式檢查所評估的是代數一致性。要評估合成 V7–V9 的波形忠實度，須以同步實測的後壁導程作為參考。PTB-XL 提供標準 12 導程。[Dataset description / 資料說明](https://physionet.org/content/ptb-xl/1.0.3/)
+The original N12 source plots showed the measured leads alone. Subsequent N13 synchronized plots examined weighted numerical contributions to the derived peaks; physiological causation remains unestablished. The six limb-lead identity examples assessed algebraic consistency. Assessing synthetic V7–V9 waveform fidelity requires simultaneous measured posterior leads as a reference. PTB-XL provides the standard 12 leads.  
+原始 N12 來源圖只顯示實測的標準導程；後續 N13 同步圖檢查了衍生峰值的加權數值貢獻，但尚未建立生理因果關係。六筆肢體導程恆等式檢查所評估的是代數一致性。要評估合成 V7–V9 的波形忠實度，須以同步實測的後壁導程作為參考。PTB-XL 提供標準 12 導程。[Dataset description / 資料說明](https://physionet.org/content/ptb-xl/1.0.3/)
 
 Source records for this summary are the archived N12 projection, cache-generation and evaluation cells, and the 21 November 2026 bilingual N11–N12 progress report.  
 本摘要依據封存的 N12 投影、快取產生與分類評估程式，以及 2026 年 11 月 21 日的 N11–N12 雙語進度報告編寫。
+
+
+## N13 follow-up (28 December 2026) / N13 後續稽核
+
+[Full posterior reproducibility evidence / 完整後壁重現性證據](notebook13_validation.md#2-posterior-lead-numerical-reproducibility--後壁導程數值可重現性): 20,873/21,387 original exact waveform fingerprints; all 514 discrepancies passed the targeted numerical tolerance audit and reproduced the historical matrix-product hashes. Original bitwise differences remain documented. The 38 flagged records also passed archive parity. This does not validate physical amplitude, measured posterior waveform fidelity or posterior-MI diagnosis. The difference in historical decoding conventions remains an independent calibration question.  
+原始波形指紋完全一致 20,873/21,387；514 筆差異全數通過補充數值容許誤差稽核，並重現歷史矩陣乘法雜湊。保留原始位元差異紀錄；38 筆振幅標記紀錄亦通過快取一致性核對。此結果不驗證物理振幅、實測後壁波形準確性或後壁心肌梗塞診斷。歷史解碼慣例的差異仍為獨立校正問題。
