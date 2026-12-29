@@ -14,7 +14,7 @@ This report distinguishes computational reproducibility, internal evaluation, ex
 | Georgia classification / 外部分類 | Technical feasibility and QC completed; reference endpoint pending / 技術可行性與品質稽核完成；參考終點待定 | No Georgia inference or external performance / 尚無 Georgia 推論與外部效能 |
 | Synthetic V7–V9 / 合成後壁導程 | Full-cohort numerical audit: exact hashes plus targeted tolerance reconciliation / 全族群數值稽核：精確雜湊與差異容許誤差補充核對 | Not measured waveform fidelity; absolute calibration requires separate review / 非真實波形準確性；絕對振幅校正需獨立檢查 |
 | Posterior MI / 後壁心肌梗塞 | Not clinically validated / 尚未臨床驗證 | Requires independent diagnostic reference / 需獨立臨床參考標準 |
-| Potassium / 血鉀 | No validated model or ECG–lab cohort established in N13 / N13 尚無驗證模型或心電圖－檢驗配對族群 | N16 feasibility; access and governance prerequisites / N16 可行性；資料權限及治理為前提 |
+| Potassium / 血鉀 | No validated model or ECG–lab cohort established in N13 / N13 尚無驗證模型或心電圖－檢驗配對族群 | Future separately numbered potassium feasibility study; access and governance prerequisites (N16 is now physiological ECG coloring) / 未來另行編號的血鉀可行性研究；資料權限及治理為前提（N16 現為生理心電圖著色） |
 | XAI / 可解釋人工智慧 | Separate N14 workstream / 由 N14 獨立進行 | N13 parity does not establish explanation faithfulness or plausibility / N13 重現性不證明解釋忠實度或臨床合理性 |
 
 ## 2. Posterior lead numerical reproducibility | 後壁導程數值可重現性

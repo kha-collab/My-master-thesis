@@ -8,8 +8,8 @@
 > **Research question:** Does mapping ECG physiological delineation to color improve five-label classification relative to matched grayscale and displaced-color controls?  
 > **研究問題：** 相較於配對灰階及色彩位置移動對照，將心電圖生理分段資訊轉換為顏色，能否改善五標籤分類效能？
 
-> **Scope:** fold 9 is development-validation, used for checkpoint selection and reporting. Fold 10 was not accessed in N16. This is not an independent test, clinical segmentation validation, or a diagnostic product.  
-> **範圍：** 第 9 折為開發驗證集，用於模型檢查點選擇及結果報告。N16 未存取第 10 折資料內容。本研究並非獨立測試、臨床分段驗證或診斷產品。
+> **Scope:** fold 9 is development-validation, used for checkpoint selection and reporting. Whole-file integrity hashes and identifier/cohort-alignment checks included broader-cohort artifacts containing fold-10 records. No fold-10 waveform samples, target values, clinical measurement values or demographic values were selected for N16 modeling or evaluation. This is not an independent test, clinical segmentation validation, or a diagnostic product.  
+> **範圍：** 第 9 折為開發驗證集，用於模型檢查點選擇及結果報告。整檔完整性雜湊與識別碼／族群對齊核對涵蓋包含第 10 折記錄的較大族群產物；N16 未選取第 10 折波形樣本、目標值、臨床量測值或人口學特徵進行建模或評估。本研究並非獨立測試、臨床分段驗證或診斷產品。
 
 ## 1. Main result / 主要成果
 
@@ -33,7 +33,7 @@ The physiological-color arm had a 0.5921 percentage-point AUROC advantage over g
 | Folds 1–8 / 第 1–8 折 | 17,083 | 14,822 | Training / 訓練 |
 | Fold 9 / 第 9 折 | 2,146 | 1,917 | Development-validation / 開發驗證 |
 | Development total / 開發總計 | 19,229 | 16,739 | Patient-separated / 病人層級分離 |
-| Fold 10 / 第 10 折 | — | — | Not accessed in N16 / N16 未存取 |
+| Fold 10 / 第 10 折 | — | — | Integrity/ID checks only; values not selected for modeling or evaluation / 僅完整性及識別碼核對；未選取數值建模或評估 |
 
 The frozen project split and historical five-superclass targets are retained: NORM, MI, STTC, CD and HYP. The outputs are five independent sigmoid probabilities; HYP denotes hypertrophy/enlargement, not hyperkalemia. No new diagnostic labels or exclusions were introduced in N16.  
 保留專案既有凍結切分與五大診斷類別：NORM（正常）、MI（心肌梗塞）、STTC（ST 段及 T 波改變）、CD（傳導異常）及 HYP（肥厚／擴大，非高血鉀）。使用五個獨立 sigmoid 機率輸出。N16 未新增診斷標籤或排除記錄。
@@ -49,14 +49,30 @@ The frozen project split and historical five-superclass targets are retained: NO
 | D4 | Grayscale / 灰階 | 6-dimensional demographic vector / 6 維人口學向量 | Demographic fusion / 人口學融合 |
 | D5 | Displaced physiological color / 生理色彩位置移動 | Zero / 全零 | Matched color-histogram control / 配對色彩直方圖對照 |
 
-All arms retain the 12-lead 10-second signal geometry (250 Hz, 2,500 samples per lead), fixed median-centered ±2 mV display range, 768 × 1024 RGB image, and common 606-dimensional auxiliary input interface. Inactive features are zero. D3 encodes the same 120 quantitative feature codes used by D2 (10 families × 12 leads); quantile thresholds are fitted on training data only, with an explicit missing code. They are not clinical diagnostic thresholds.  
-各組保留 12 導程、10 秒、250 Hz、每導程 2,500 點之幾何配置，採中位數置中、固定 ±2 mV 顯示範圍、768 × 1024 RGB 影像與共同 606 維輔助輸入介面。未啟用特徵為零。D3 與 D2 使用相同 120 個定量特徵代碼（10 類 × 12 導程）；分位數門檻僅於訓練集擬合，另設缺失代碼，並非臨床診斷門檻。
+All arms retain the 12-lead 10-second signal geometry (250 Hz, 2,500 samples per lead), nominal fixed median-centered ±2 mV display range under historical preprocessing calibration, 768 × 1024 RGB image, and common 606-dimensional auxiliary input interface. Inactive features are zero. D3 encodes the same 120 quantitative feature codes used by D2 (10 families × 12 leads); quantile thresholds are fitted on training data only, with an explicit missing code. They are not clinical diagnostic thresholds.  
+各組保留 12 導程、10 秒、250 Hz、每導程 2,500 點之幾何配置，採依歷史前處理校正慣例中位數置中、名目固定 ±2 mV 顯示範圍、768 × 1024 RGB 影像與共同 606 維輔助輸入介面。未啟用特徵為零。D3 與 D2 使用相同 120 個定量特徵代碼（10 類 × 12 導程）；分位數門檻僅於訓練集擬合，另設缺失代碼，並非臨床診斷門檻。
 
 D1 uses conservatively accepted ECGDeli fiducials from the PTB-XL+ feature dataset (recorded Kaggle mirror v1.0.1). Beat association is provisional: require compatible R anchors and equal marker counts, reject inconsistent intervals, leave conflicts neutral, and infer the ST region between accepted QRS offset and T onset. No independently adjudicated clinical segmentations were established.  
 D1 使用 PTB-XL+ 特徵資料集（已記錄 Kaggle 鏡像 v1.0.1）中保守接受的 ECGDeli 特徵點。心搏對應為暫定方法：要求相容 R 波錨點及相同標記數量，拒絕不一致區間，衝突區域保留中性色，並由接受的 QRS 終點與 T 波起點之間推定 ST 區域。尚未建立獨立臨床判讀分段。
 
 D5 circularly displaces the color sequence within each lead's ink positions while preserving the sampled per-lead color histograms, grayscale appearance and waveform geometry. D5 still contains color proportions and displaced structure; it is not an information-free or random-noise control.  
 D5 在各導程波形墨跡位置內循環移動色彩序列，抽樣核對導程色彩直方圖、灰階外觀及波形幾何保持一致。D5 仍保留顏色比例與移位後的結構，並非無資訊或隨機雜訊對照。
+
+### Additional QC considerations / 追加品質稽核事項
+
+The fiducials are algorithm-derived, not independent expert annotations. Conservative ordinal association requires equal marker counts and compatible global/lead R anchors; neutral or rejected intervals can reflect difficult rhythms, absent waves, ectopy, or delineation failure. Thus D1 may encode timing and morphology as well as the segmentation algorithm's missingness or rejection patterns. D1−D0 evaluates a combined information/representation intervention, not decorative color alone. The local PTB-XL+ mirror hashes are documented, but official-release byte parity remains unverified.  
+特徵點由演算法產生，並非獨立專家標註。保守的序位對應要求標記數相等及全域／導程 R 波錨點相容；中性或拒絕區間可能反映困難心律、波形缺失、異位心搏或分段失敗。因此 D1 可能同時編碼時序、形態，以及分段演算法的缺失或拒絕模式。D1−D0 評估的是資訊與表示方式結合的介入，而非裝飾性顏色本身。已記錄 PTB-XL+ 在地鏡像雜湊，但與官方版本的位元組一致性仍未核對。
+
+ST_Elev feature availability in the frozen development data (recorded Cells 14 and 21A) is structured, not isolated lead-level missingness. Code 0 explicitly denotes missing data. Neither the missingness mechanism nor diagnostic association has yet been independently established.  
+凍結開發資料中 ST_Elev 特徵的可用性（第 14、21A 格記錄）呈結構性缺失，而非零星導程缺失。代碼 0 明確表示缺失。缺失機制及其與診斷的關聯仍未獨立建立。
+
+| Split / 切分 | All 12 ST features available / 12 導程皆可用 | All 12 missing / 12 導程皆缺失 | Missing proportion / 缺失比例 |
+|---|---:|---:|---:|
+| Training / 訓練 | 14,415 | 2,668 | 15.62% |
+| Validation / 驗證 | 1,824 | 322 | 15.00% |
+
+The renderer maps 2,500 samples per lead onto 1,024 horizontal pixels; collisions, median centering and clipping may lose source information. D1 can emphasize timing not as observable in the raster alone. The nominal ±2 mV display range depends on the historical signal preprocessing convention; official-source voltage calibration remains a separate validator audit.  
+繪圖程式將每導程 2,500 個樣本映射至 1,024 個水平像素；像素碰撞、中位數置中與截斷可能造成來源資訊損失。D1 可強調單純柵格波形較不易觀察的時序資訊。名目 ±2 mV 顯示範圍依賴歷史訊號前處理慣例；官方來源的電壓校正仍屬獨立驗證稽核議題。
 
 ### Engineering QC / 工程品質管制
 
@@ -83,6 +99,9 @@ Clipping review triggers were retained, not excluded post hoc. Structural QC cov
 
 A shared compact CNN (648,261 trainable parameters) uses invertible initial pixel rearrangement, separable convolution blocks, spatial average/max pooling, image and auxiliary encoders and five logits. All arms use seed 42, identical initial parameter bytes, matched epoch sample order and no pretrained weights.  
 共用精簡 CNN（648,261 個可訓練參數）包含可逆初始像素重排、可分離卷積區塊、空間平均／最大池化、影像及輔助編碼器與五個 logits。各組採種子 42、相同初始權重位元組、配對每輪樣本順序，無預訓練權重。
+
+The auxiliary encoder has 40,832 parameters (approximately 6.3% of the total). Its bias-free layers yield zero for inactive all-zero auxiliary inputs. D0/D1/D2/D5 have matched active image pathways, whereas D3/D4 activate additional input-dependent processing. D2−D3 is a practical encoding-and-fusion-system comparison, not a pure color-only ablation or fully crossed factorial experiment.  
+輔助編碼器有 40,832 個參數（約占總數 6.3%）；無偏差項的層對未啟用全零輔助輸入產生零輸出。D0/D1/D2/D5 的啟用影像路徑配對，而 D3/D4 啟用額外依輸入變化的處理路徑。D2−D3 為實際編碼與融合系統比較，並非單純顏色消融或完整交叉因子實驗。
 
 | Setting / 設定 | Frozen value / 凍結設定 |
 |---|---|
@@ -173,7 +192,14 @@ The public PNGs above are the exact five embedded display images from Cell 29 in
 Fresh-runtime recovery and full independent retraining were not tested. The private final package references, but does not duplicate, the large compact and physiological-mask caches. Hashes document artifact identity, not clinical correctness.  
 尚未執行全新環境復原或完整獨立重新訓練。私人最終包引用大型精簡快取及生理遮罩快取，但不重複儲存。雜湊證明產物身分，而非臨床正確性。
 
-## 7. Thesis interpretation and next steps / 論文解讀及後續工作
+## 7. Independent project QC and next steps / 專案獨立品管與後續工作
+
+A separate QC assistant's review of Version 4 reported computational integrity PASS, statistical interpretation conditional PASS, and unresolved clinical segmentation validity and independent generalizability. It reported regenerating the patient-draw fingerprint and testing weighted metric implementations on 200 synthetic cases against explicitly expanded calculations (maximum absolute discrepancy approximately 2.22 × 10⁻¹⁶). This is an independent project-level code/record review, not an external replication of training; the reviewer did not directly inspect the final archive bytes. The locally verified private copies remain the authoritative archive evidence. No result, frozen checkpoint or protocol was changed in response to the review.  
+另一品管助理對第 4 版的審閱報告指出：運算完整性通過、統計解讀有條件通過，臨床分段有效性與獨立泛化仍未解決。其報告重現病人抽樣指紋，並將 200 組合成案例的加權指標與明確展開計算比對（最大絕對差異約 2.22 × 10⁻¹⁶）。此為專案層級獨立程式與紀錄審閱，非外部重新訓練；審閱者未直接檢視最終壓縮檔位元組。經本機核對之私人副本仍為封存證據依據。此次審閱未修改任何結果、凍結檢查點或流程。
+
+Priority: bounded fresh-runtime recovery and descriptive diagnosis-stratified missingness/coverage analysis, followed by supervisor review. These are proposed follow-up audits, not completed experiments. No new training or fold-10 modeling/evaluation is authorized by this documentation update.  
+優先順序：範圍受限的全新環境復原、依診斷分層的缺失與覆蓋率描述性分析，之後由指導教授及臨床顧問審閱。此為建議追加稽核，非已完成實驗。本次文件更新不授權新增訓練或第 10 折建模／評估。
+
 
 - **Development only:** preserve the separation from N06/N08/N11 fold-10 findings. Do not rank N16 against those test results or use N16 to claim independent generalization. / **限開發階段：** 與 N06、N08、N11 的第 10 折結果分開呈現，不直接排序或宣稱獨立泛化。
 - **Training uncertainty:** one matched initialization seed; patient resampling does not capture between-seed variation or validation checkpoint-selection optimism. No multiple-comparison correction. / **訓練不確定性：** 單一配對種子；病人重抽樣不涵蓋跨種子變異或驗證集選模的樂觀偏差。未校正多重比較。
