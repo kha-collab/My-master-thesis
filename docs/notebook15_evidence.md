@@ -133,6 +133,24 @@ All macro intervals span zero. The comparison detected no clear overall advantag
 
 [N12 posterior-lead QC record / N12 後胸導程品管紀錄](notebook12_qc.md) · [N14 pilot / N14 先導分析](notebook14_xai.md)
 
+## N16 development-validation addendum / N16 開發驗證增補
+
+N16 v4 compared six ECG encodings on PTB-XL fold 9, comprising 2,146 ECGs from 1,917 patients. Fold 9 was used for checkpoint selection and evaluation. These development estimates are presented separately from the historical held-out internal test results above.  
+N16 第 4 版於 PTB-XL 第 9 折比較六種心電圖編碼，共納入 1,917 位病人的 2,146 份心電圖。第 9 折用於選取權重及評估。本節開發階段估計值與前述既有保留內部測試結果分開呈現。
+
+| Frozen contrast / 凍結比較 | Fold-9 macro AUROC difference / 第 9 折宏平均 AUROC 差異 | Nominal paired 95% CI / 名目成對 95% 信賴區間 |
+|---|---:|---:|
+| D1−D0 physiological color vs grayscale / 生理著色與灰階 | +0.005921 | [+0.002925, +0.008930] |
+| D1−D5 aligned vs displaced physiological color / 對齊與移位生理著色 | +0.005319 | [+0.002238, +0.008582] |
+
+The paired patient-cluster intervals are unadjusted and conditional on one fitted training seed. D1−D5 motivates further study of placement under the implemented displacement control. Clinical delineation validity and independent performance remain unresolved.  
+成對病人叢集區間未經多重比較調整，且以單一訓練種子所得模型為條件。D1−D5 支持在此移位對照下進一步研究著色位置。臨床分段效度與獨立評估表現仍待釐清。
+
+[Full N16 results, six frozen contrasts and published figures / N16 完整結果、六項凍結比較及公開圖表](https://github.com/kha-collab/My-master-thesis/blob/d4e3bed94d7ad16ad53aeb0ab7fec31974d12e7a/docs/notebook16_physiological_coloring.md)
+
+N16 designates physiological ECG coloring. Potassium estimation is a separate future research direction.  
+N16 指心電圖生理著色。血鉀估測是獨立的後續研究方向。
+
 ## Literature and offline writing / 文獻與離線寫作
 
 The focused literature comparison distinguishes the original PTB-XL waveform benchmark, demographic information encoded through coloring, fixed lead coloring in Candidate C, and clinically informed QT pseudocoloring in a related preprint. Differences in tasks, datasets, inputs and metrics limit cross-study comparisons.  
