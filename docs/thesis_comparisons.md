@@ -30,6 +30,13 @@ The historical demographic-matched analysis is a secondary sensitivity analysis.
 
 [Paired intervals, subtraction directions and provenance / 成對信賴區間、相減方向及資料來源](notebook15_evidence.md)
 
+### Separate development-validation experiment: N16 / 獨立列出的開發驗證實驗：N16
+
+N16 compared six ECG representations on fold 9, which was used for selection of the lowest validation BCE checkpoint. Physiological color D1 achieved macro AUROC 0.915626; the matched differences were D1−D0 +0.005921 (95% CI +0.002925 to +0.008930) and D1−D5 +0.005319 (+0.002238 to +0.008582), from 2,000 paired patient-cluster draws. These are unadjusted estimates for one training seed. No N16 fold-10 evaluation was performed; do not directly rank this result against the held-out test table above.  
+N16 於第 9 折比較六種 ECG 表示，並以該驗證集選擇 BCE 最低的檢查點。生理著色 D1 的宏平均 AUROC 為 0.915626；D1−D0 成對差異 +0.005921（95% 信賴區間 +0.002925 至 +0.008930），D1−D5 +0.005319（+0.002238 至 +0.008582），以 2,000 次成對病人群集抽樣估計。以上為單一訓練種子且未校正的估計。N16 未進行第 10 折評估，不應與上列保留測試表直接排名。
+
+[Full N16 protocol, figures and uncertainty / N16 完整流程、圖表及不確定性](notebook16_physiological_coloring.md)
+
 ## 2. Waveforms and image representations in the literature / 文獻中的波形與影像表示
 
 | Study / 研究 | Task and evaluation / 任務與評估 | Benchmark or contrast / 基準或比較 | Comparison boundary / 比較界線 |
