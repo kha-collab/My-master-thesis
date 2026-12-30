@@ -151,3 +151,22 @@ Evidence level: Validator reviewed author-supplied Mac execution transcripts, in
 No entire model experiment is classified VERIFIED_UNAFFECTED; no new training, inference, waveforms, label generation, fold-10 selection or cache modification took place. This bounded source investigation can be closed with limitations rather than repeatedly seeking an unrecorded training-time hash. Private Terminal transcripts should be preserved separately alongside Version 8; no raw signals, record IDs or private packages are published. / 未將任何完整模型實驗列為已驗證無影響；無新增訓練、推論、波形、標籤、fold-10 選模或快取修改。有限來源稽核可帶限制結案，不反覆尋找未記錄的訓練時雜湊；私下另存終端機紀錄，不公開訊號、紀錄識別碼或私人封存。
 
 **Release decision / 放行判定:** preserve all historical artifacts and existing results with these qualifications. Georgia remains **HOLD** until the technical, clinical, statistical and institutional release gates are met. N14/N15/N16S documentation can continue independently. / 保留歷史產物與結果並加註限制；Georgia 仍須待技術、臨床、統計及機構條件滿足方可放行；N14/N15/N16S 文件工作可獨立進行。
+
+
+## 8. Recovered transcript QC dispositions / 復原執行紀錄品管判定
+
+**2026-12-31 (Taipei).** The researcher supplied QC GPT's assessment of the recovered historical chat transcripts for N13H Cells 07, 10A and 11A. The following are reported QC dispositions for these supplied transcripts and source evidence, not a new independent execution of the historical notebooks. / **台北時間 2026-12-31。** 研究者提供 QC GPT 對復原之 N13H 第 07、10A、11A 格歷史對話執行紀錄的評估。以下為回報之紀錄與來源證據品管判定，非重新獨立執行歷史筆記本。
+
+| Check / 檢查 | Reported QC verdict / 回報品管判定 |
+|---|---|
+| Cell 07 N05 historical header inventory: all 21,837 headers reported gain 200 ADC counts/mV, zero baselines and ADC offsets, no header-reading errors. Uniform metadata is not proof of physical calibration. / 歷史標頭清冊顯示全數增益 200、基線及偏移為零、無讀取錯誤；中繼資料一致不證明實體校準。 | PASS |
+| Cell 07 N06 training-only shared RMS transformation: 17,083 training ECGs; no validation/test values used to fit scaling. / 僅訓練集擬合 RMS，未使用驗證或測試值。 | PASS |
+| Cell 10A N03 WFDB physical-signal and NPY producer source / N03 讀取實體訊號與 NPY 產生程式 | PASS |
+| Cell 10A N05 digital/1,000 and NPZ producer source / N05 除以 1,000 與 NPZ 分塊產生程式 | PASS |
+| Cell 10A N06 NPY input and frozen RMS, original array unhashed / N06 陣列與凍結 RMS，原陣列未雜湊 | Conditional PASS / 有條件通過 |
+| Cell 10A N08 NPZ input and shared RMS / N08 分塊輸入及共用 RMS | Conditional PASS / 有條件通過 |
+| Cell 11A six surviving source candidates across N07/N10/N11/N14 / 六份歷史程式候選檔 | PASS |
+
+All three requested transcripts were recovered from the conversation (not byte-identical Terminal log files); no rerun is required for these transcript-level checks. The private Version 8 cell extraction was reported to contain all 49 source cells, six saved-output cells and 43 without saved outputs; four of the latter have potential source-matched outputs from a later partial rerun, not original historical outputs. Missing notebook display output is separate from missing structured experiment results. Retain known evidence packages and source/epoch distinctions; do not fabricate missing output, overwrite earlier artifacts, or rerun the whole notebook to fill display gaps. / 三份紀錄皆自對話復原，非原始終端機檔位元組一致；上述檢查無須重跑。私人第 8 版格子抽取回報 49 份來源、6 格保存輸出、43 格無保存輸出；其中四格後續部分重跑有來源相符的候選結果，非原始歷史輸出。顯示輸出缺失與結構化研究結果缺失不同；保留證據來源及歷史與後續執行區別，不捏造、不覆寫、不因補顯示而全本重跑。
+
+**Disposition / 判定:** the three transcript-level checks are accepted as reported, subject to their stated provenance limits. No full-cohort physical voltage correction, original training-array identity, measured posterior fidelity, clinical diagnostic validity, or external performance is established by this assessment. Georgia inference remains HOLD. / 三份執行紀錄層級之檢查依回報通過，仍受所列來源限制；不證明全族群電壓校正、原訓練陣列身分、實測後壁忠實度、臨床診斷效度或外部效能。Georgia 推論仍暫緩。
