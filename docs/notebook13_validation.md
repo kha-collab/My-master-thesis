@@ -185,3 +185,90 @@ The public repository contains aggregate results and newly designed figures, not
 
 **Current conclusion:** substantial technical preparation and numerical reproducibility evidence have been obtained. External clinical classification, measured V7–V9 fidelity, posterior-MI detection and potassium prediction remain separate, unestablished claims.  
 **目前結論：**已取得重要技術準備及數值可重現性證據；外部分類的臨床效度、真實 V7–V9 波形準確性、後壁心肌梗塞診斷及血鉀預測皆是獨立、尚未確立的主張。
+
+
+---
+
+## 8. N13H — Calibration provenance and cohort reconciliation | 電壓校準來源與族群核對
+
+**30 December 2026 — author-reported N13H Cells 01–08; supplemental evidence, pending independent QC.**  
+**2026 年 12 月 30 日 — 研究者回報 N13H 第 01–08 個儲存格；補充證據，待獨立品質審查。**
+
+This dated addendum supplements, rather than replaces, the December 28 historical evidence. The results below are transcribed from the author's saved outputs and Mac/Kaggle terminal logs; the new source notebook files, archives and checkpoint were not independently reopened for this addendum.  
+本日期增補不取代 12 月 28 日歷史證據。下列結果來自研究者保存的輸出及 Mac／Kaggle 終端紀錄；本次增補並未獨立重新開啟新稽核的原始筆記本、壓縮檔或模型權重。
+
+### Calibration evidence | 校準證據
+
+| Evidence / 證據 | Result / 結果 |
+|---|---|
+| Historical N05 full-directory header audit (recovered saved output) / N05 歷史完整目錄標頭稽核（復原保存輸出） | 21,837 headers, zero read errors; all 12 gains per record 200 counts/mV, zero baselines and ADC zeros reported; 500 Hz, 5,000 samples, 12 leads / 21,837 個標頭、無讀取錯誤；每筆 12 導程增益皆為 200 counts/mV，基線及 ADC 零點回報為零；500 Hz、5,000 點、12 導程 |
+| Official PTB-XL v1.0.3 comparison / 官方版本比較 | 40 distinct training ECGs, five per fold 1–8; eight direct digital comparisons and 32 canonical digital-hash comparisons / 40 筆不重複訓練心電圖，fold 1–8 各五筆；8 筆直接數位比較、32 筆標準化數位雜湊比較 |
+| Digital values represented / 所涵蓋數位值 | 2,400,000 (480,000 directly compared; 1,920,000 represented by hashes) / 2,400,000（480,000 直接比較；1,920,000 由雜湊表示） |
+| Digital identity / 數位一致性 | 40/40; zero missing sentinel values reported / 40/40；回報無缺失哨兵值 |
+| Sampled gain difference / 抽樣增益差異 | Local 200 vs official 1,000 counts/mV, zero baseline; same digital values, fivefold decoded amplitude discrepancy / 本地 200 與官方 1,000 counts/mV，基線為零；相同數位值，解碼振幅相差五倍 |
+| Eight-record direct comparison / 8 筆直接比較 | N06 raw-conversion maximum residual 0; N12 header-conversion max residual 16.584 mV / N06 原始轉換最大差值 0；N12 標頭轉換最大差值 16.584 mV |
+
+N05 source explicitly used digital/1,000 in its calibration investigation and batch preprocessing, including a comparison of MAT/1,000 with WFDB/5. N03 used WFDB physical signals; its input release and exact role in generating the archived N06 array must not be inferred from the filename alone. N06 consumes a frozen preprocessed array and applies training-only shared RMS scaling. The inspected N12 source uses header gain/baseline conversion and a fixed linear projection; the source snapshot has null execution counts, so historical execution is supported separately by the N13B numerical audit, not by those counts.  
+N05 原始程式明確使用數位值除以 1,000 進行校準調查與批次前處理，並比較 MAT/1,000 與 WFDB/5。N03 採用 WFDB 實體訊號；不可僅憑檔名推定其輸入版本或其在產生 N06 歷史陣列中的確切角色。N06 讀取凍結前處理陣列，再進行僅由訓練集估計的共同 RMS 尺度轉換。所檢查 N12 原始程式使用標頭增益與基線換算及固定線性投影；該程式快照的執行次數為空，歷史執行須由 N13B 數值稽核獨立支持。
+
+```mermaid
+flowchart TD
+    A["Same sampled digital values / 相同抽樣數位值"] --> B["N05: D / 1000"]
+    A --> C["N12: (D - baseline) / gain"]
+    B --> D["N06 historical array: producer lineage pending / 陣列來源待確認"]
+    D --> E["Frozen shared training RMS / 凍結訓練 RMS"]
+    C --> F["Local gain 200 vs official 1000 / 本地與官方增益"]
+    F --> G["5× sampled decoded voltage / 抽樣解碼電壓五倍"]
+    G --> H["Linear synthetic V7–V9 / 線性合成後壁導程"]
+```
+
+If a uniform fivefold input scaling applies to all eight inputs and coefficients are fixed, linearity implies a corresponding fivefold output scaling. This is a conditional implication, not a corrected full-cohort result. Historical gain uniformity is distinct from physical accuracy; the 40-record official comparison cannot establish official digital/physical identity for every record. No blanket cache correction, new training or full-cohort reconstruction is authorized by these results.  
+若八個輸入導程皆具有一致五倍尺度差異，且係數固定，依線性性質輸出亦相差五倍。這是條件式推論，並非已校正的全族群結果。歷史增益一致性不等同物理準確性；40 筆官方比較無法證明全部紀錄的官方數位／物理一致性。本結果不授權全面校正快取、重新訓練或重跑全族群重建。
+
+### Record membership reconciliation | 紀錄歸屬核對
+
+Cell 08 reports 21,837 headers and MAT files with identical recognized ID sets, no header-only or MAT-only IDs, and no missing files for the frozen analytic cohort. The recovered historical metadata CSV contains 21,799 unique IDs, all present in the waveform directory. Its official-release byte identity was not verified in Cell 08. Filename membership does not prove waveform content identity.  
+第 08 個儲存格回報 21,837 個標頭與 MAT 檔案，識別碼集合完全一致，無單獨標頭或 MAT 識別碼，凍結分析族群亦無缺檔。復原的歷史中繼資料 CSV 包含 21,799 個唯一識別碼，均存在於波形目錄；第 08 個儲存格未驗證其與官方發布版本的位元組一致性。檔名歸屬不證明波形內容一致。
+
+```mermaid
+flowchart TD
+    A["Historical directory / 歷史目錄: 21,837"] --> B["Recovered source metadata / 復原來源中繼資料: 21,799"]
+    A --> C["Outside source metadata / 來源中繼資料之外: 38"]
+    B --> D["Frozen analytic cohort / 凍結分析族群: 21,387"]
+    B --> E["Source IDs outside analytic cohort / 未納入分析之來源識別碼: 412"]
+```
+
+450 directory IDs lie outside the frozen analytic cohort (412 + 38). The 38 additional directory IDs are outside the analytic cohort; they are disjoint from the 38 N13B historical amplitude flags, which were inside it. The extra records' origin and the earlier exclusion-reason evidence are separate questions. No identifiers are published here.  
+目錄中共有 450 個識別碼未納入凍結分析族群（412＋38）。額外的 38 筆目錄紀錄位於分析族群之外，與分析族群內 N13B 的 38 筆歷史振幅標記互不重疊。額外紀錄來源及先前排除理由證據仍為不同問題。本報告不公開識別碼。
+
+### Frozen N06 input contract | 凍結 N06 輸入規格
+
+The saved run configuration reports shared training RMS `0.2066801650809059` mV, fit on folds 1–8 only (17,083 ECGs, 512,490,000 values, exactly 17,083 × 2,500 × 12). Accumulation Float64; model scaling Float32; no mean subtraction, clipping, per-lead scaling or per-record scaling. The historical printed RMS `0.2066801651` agrees at the displayed precision. Cell 08 did not reload the checkpoint; reconcile its embedded scaling configuration with the previously verified checkpoint before deployment, and use the saved parameter with the historical Float32 transformation rather than refitting on Georgia.  
+保存執行設定回報共同訓練 RMS 為 `0.2066801650809059` mV，僅使用 fold 1–8（17,083 筆心電圖、512,490,000 個值，即 17,083 × 2,500 × 12）。累加採 Float64，模型尺度轉換採 Float32；不減平均值、不截幅、不逐導程或逐紀錄縮放。歷史列印 RMS `0.2066801651` 在顯示精度下一致。第 08 個儲存格未重新載入模型權重；部署前須與先前驗證的模型內嵌尺度設定核對，依歷史 Float32 轉換使用保存參數，而非使用 Georgia 重新估計。
+
+### Evidence register | 證據登錄
+
+All SHA-256 values in this addendum are author-reported from logs; no claim of independent archive inspection.  
+本增補之 SHA-256 均來自研究者紀錄，非獨立壓縮檔稽核。
+
+| Artifact / 物件 | SHA-256 |
+|---|---|
+| N13H original combined 40 evidence ZIP / 原始合併證據 | `0c8dac33606f5681bd58498c6e5502a6b290151c56ccae80b3f41067ebd153f3` |
+| Nested 8-record audit ZIP / 內嵌 8 筆稽核 | `1ebb20e9d9c81d56daad4b65ce9f7b0841360979e188ec0335c79c4bb170ae17` |
+| Official PTB-XL checksum manifest / 官方清單 | `b7224b92b341511ec3ceb13dc6652079b2c36a06504bcb49506f157f51dc695d` |
+| Historical N03 source notebook / 原始筆記本 | `ad0413758db1d40ff80900f46429219699266e0265bea4e9bf4906ada4657685` |
+| Historical N05 source notebook / 原始筆記本 | `746d4cddf6a1f0088b791a5844d3c8a6455fe7fa2e8989368088bffff81c154f` |
+| Historical N06 source notebook / 原始筆記本 | `d1c0170c20081e3e0714a7111c1a58164307f1fed9bf7486e4e9f1107fe2c968` |
+| N12 source snapshot / 原始程式快照 | `405631f81b7e49f88f6b8dc4d6b3496e806b7591ef6ea49e782e3454d39b087c` |
+| Recovered historical metadata / 復原歷史中繼資料 | `7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b` |
+| N06 run configuration / 執行設定 | `e4fbb829f819d8736025cf9b082463e5077bac61b2986e06da3d3606fc20db26` |
+
+The original combined ZIP (3,687,618 bytes; Cells 01–04) reportedly passed 4/4 consolidated and 3/3 nested payload checks, with matching SHA-256 on OneDrive and a Mac offline copy. Cells 05–08 are later log/source-inspection results; they are not asserted to be inside that ZIP. Preserve their executed source/output and logs separately.  
+原始合併 ZIP（3,687,618 位元組；第 01–04 個儲存格）回報通過 4/4 合併及 3/3 內嵌文件核對，OneDrive 與 Mac 離線副本雜湊相符。第 05–08 個儲存格為後續紀錄與程式碼檢查結果，不宣稱已納入此 ZIP。應另行保存其執行程式、輸出及紀錄。
+
+### Go/no-go | 執行決策
+
+- **GO:** document N13H as sampled physical-calibration provenance and historical source/metadata evidence, preserve N13B numerical results, and investigate downstream representation dependencies selectively. / **可行：**將 N13H 記錄為抽樣實體校準來源及歷史程式／中繼資料證據，保留 N13B 數值結果，選擇性追溯後續表示法相依性。
+- **HOLD:** Georgia inference until official calibration, frozen preprocessing/checkpoint contract, reviewed endpoint/comparator, cohort/QC and technical release gates are approved. Broad CD scores are not subtype-specific classifiers. / **暫緩：**Georgia 推論須待官方校準、凍結前處理與模型規格、經審查的終點及比較組、族群與品管及技術放行條件核准。廣義 CD 分數不是亞型專屬分類器。
+- **NO-GO:** whole-cohort physical calibration claims, measured posterior fidelity, posterior-MI diagnostic validity, or automatic historical cache correction. No new fold-10 waveform access in N13H; no model inference or retraining. / **不可行：**宣稱全族群實體校準、實測後壁波形準確性、後壁心肌梗塞診斷效度，或自動校正歷史快取。N13H 無新增 fold-10 波形存取、模型推論或重新訓練。
+
