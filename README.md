@@ -48,7 +48,7 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
 
 - [Notebook 16 physiological coloring experiment / 第 16 號筆記本生理著色實驗](docs/notebook16_physiological_coloring.md) — six-arm development-validation evidence, five figures and private-archive provenance / 六組開發驗證實驗、五張圖及私人封存來源追溯。
 
-- [Notebook 16 supplementary post-QC audit / 第 16 號筆記本追加品質稽核](docs/notebook16_supplementary_post_qc_audit.md) — descriptive engineering audit and sampled CPU recovery; five supplementary figures / 工程描述性稽核與抽樣 CPU 復原；五張補充圖。
+- [Notebook 16 supplementary post-QC audit / 第 16 號筆記本追加品質稽核](docs/notebook16_supplementary_post_qc_audit.md) — descriptive engineering audit and completed standalone fresh-run sampled CPU recovery (480/480); five supplementary figures / 工程描述性稽核及已完成之獨立全新環境抽樣 CPU 復原（480／480）；五張補充圖。
 
 - [Thesis results and literature comparisons / 論文結果與文獻比較](docs/thesis_comparisons.md)  
   Compare waveform, age-color, fixed lead-color and QT pseudocolor studies with their task and cohort limits.  

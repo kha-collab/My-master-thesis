@@ -97,8 +97,28 @@ A constant flag cannot discriminate target groups on its own. Coverage, rejectio
 480/480 comparisons passed; 163 were exactly equal, mean absolute difference approximately 1.84 × 10⁻⁸, maximum 2.0861625671 × 10⁻⁷. Model state fingerprints were unchanged. Historical CPU recovery used the corrected original-array-index mapping (rather than the development row position) without changing the sample selection or tolerance. No optimizer was initialized and no new performance metrics were computed.  
 480／480 項比較通過；163 項完全相等，平均絕對差約 1.84 × 10⁻⁸，最大 2.0861625671 × 10⁻⁷。模型狀態指紋未變。歷史 CPU 復原以修正後原始陣列索引對應取代開發集列位置，未變更抽樣方式與容許誤差。未初始化優化器，亦未計算新效能指標。
 
-This is **sampled numerical inference reproducibility**, not full validation inference, independent retraining, or clinical validation. The standalone recovery notebook now embeds the corrected source and removes the interactive history dependency. Its code syntax has passed; a complete standalone fresh-runtime execution has **not** yet been verified.  
-此為**抽樣數值推論重現性**，非完整驗證集推論、獨立重新訓練或臨床驗證。獨立復原筆記本現已嵌入修正程式並移除互動執行歷史依賴；語法檢查已通過，但**尚未**核對完整獨立筆記本全新環境執行。
+This is **sampled numerical inference reproducibility**, not full validation inference, independent retraining, or clinical validation. The standalone recovery notebook embeds the corrected source and removes the interactive history dependency. On 30 December 2026, all eight code cells completed in a fresh CPU runtime with no saved errors.  
+此為**抽樣數值推論重現性**，非完整驗證集推論、獨立重新訓練或臨床驗證。獨立復原筆記本嵌入修正程式，移除互動執行歷史依賴。2026 年 12 月 30 日，八個程式格於全新 CPU 環境完成執行，無已保存錯誤。
+
+### Standalone fresh-run confirmation / 獨立全新環境執行確認
+
+| Measure / 指標 | Historical N16S audit / 歷史稽核 | Standalone fresh run / 獨立全新執行 |
+|---|---:|---:|
+| Python / PyTorch | 3.13.16 / 2.11.0+cu130 (CPU) | 3.13.18 / 2.11.0+cpu |
+| Recovered models / 復原模型 | 6/6 | 6/6 |
+| Validation ECGs / 驗證 ECG | 16 | 16 |
+| Probability comparisons passed / 通過機率比較 | 480/480 | 480/480 |
+| Exactly equal / 完全相等 | 163 | 152 |
+| Maximum absolute difference / 最大絕對差 | 2.0861625671 × 10⁻⁷ | 2.086162567138672 × 10⁻⁷ |
+| Mean absolute difference / 平均絕對差 | approximately 1.84 × 10⁻⁸ | approximately 1.91 × 10⁻⁸ |
+| Predeclared absolute tolerance / 預先宣告絕對容許誤差 | 0.0001 | 0.0001 |
+| Values exceeding tolerance / 超過容許誤差數 | 0 | 0 |
+
+The deterministic sample, model fingerprints, protocol and tolerance were preserved. Floating-point exact-equality counts need not agree across runtime builds; the observed maximum error was about 479 times smaller than the frozen acceptance tolerance. Thirteen saved descriptive table outputs and the first four supplementary embedded figure previews matched the historical notebook exactly; the fifth preview (Figure S05) was regenerated for the fresh numerical results. The five displayed figures here remain the historical Version 5 previews, not a replacement with the new run's S05.  
+確定性抽樣、模型指紋、流程及容許誤差均保持不變。不同執行環境的浮點完全相等數不必一致；觀察到的最大誤差約為凍結容許誤差的 1/479。13 個保存的描述性表格輸出及前四張補充內嵌預覽圖與歷史筆記本完全相符；第五張預覽圖（圖 S05）依全新數值結果重新產生。此頁五張圖仍為歷史第 5 版預覽圖，未以新執行的 S05 替換。
+
+The saved fresh-run archive was recovered through Kaggle CLI after its interactive download link became unavailable; no notebook cell was rerun to retrieve it. The author's Mac verification matched the exact recorded archive SHA-256, all 36 internal payload hashes (37 members including the manifest), and all 33 separately downloaded publication files. The executed notebook, archive, Kaggle log and checksum inventories were verified in separate local and OneDrive backup folders; cloud synchronization was confirmed by the author. These are recorded artifact-verification results, not an external independent clinical or training replication.  
+互動下載連結失效後，透過 Kaggle CLI 復原已保存的全新執行壓縮檔；復原過程未重新執行程式格。作者於 Mac 核對壓縮檔 SHA-256、36 個內部內容檔雜湊（含清單共 37 個成員）及 33 個另外下載之出版檔案，皆一致。已執行筆記本、壓縮檔、Kaggle 日誌與雜湊清單於本機及 OneDrive 分別備份核對，作者確認雲端同步完成。此為產物核對紀錄，並非外部獨立臨床驗證或重新訓練。
 
 ## 6. Interpretation and limitations / 解讀與限制
 
@@ -117,6 +137,8 @@ The five public PNGs are exact embedded display images from Version 5 Cell 31D, 
 | N16 Version 5 executed notebook / 第 5 版 | `cde23f6f46a1db2bce1b9710eac88f167d8d0e33bb3553b508ed3ff514d87fed` |
 | N16S supplementary archive / 補充證據包 | `43945fb018fd27bfb3b864188a689db867d9dcfb723156797d99c4ee8558ddea` |
 | Corrected Cell 31C source / 修正程式 | `989c6c4b4f92373bd375f6081c9d05377c8716f4a37dbdb8ac526e9505178865` |
-| Standalone recovery notebook / 獨立復原筆記本 (syntax-checked, not end-to-end tested / 已檢查語法，未端到端測試) | `836c46715ccf141c96bcd3114f0b2b02c5ca2ec3b6a5f8fdfc58d1203af98f2c` |
+| Standalone input notebook / 獨立復原原始筆記本（未執行版本） | `836c46715ccf141c96bcd3114f0b2b02c5ca2ec3b6a5f8fdfc58d1203af98f2c` |
+| Executed standalone notebook / 已執行獨立復原筆記本 | `6edbe57a05678f7f27cdfdc5871397d17de5c9823685063088394f935feddd5d` |
+| Standalone fresh-run supplementary archive / 獨立全新執行補充證據包 | `3e595277a743a1c5f75c45781c26fa351b8dca18c0e691b50bbcf449bd23b32e` |
 
-**Source / 來源:** Author-provided N16 Version 5 saved outputs, Cells 31A–31E, and the recorded local verification logs for the private evidence and standalone notebook. Hashes establish artifact identity, not clinical correctness. / 作者提供之 N16 第 5 版第 31A–31E 格已保存輸出，及私人證據與獨立筆記本的本機核對紀錄。雜湊證明產物身分，非臨床正確性。
+**Source / 來源:** Author-provided N16 Version 5 saved outputs, Cells 31A–31E, the executed standalone recovery notebook, and the recorded local verification logs for the private evidence and both standalone artifacts. Hashes establish artifact identity, not clinical correctness. / 作者提供之 N16 第 5 版第 31A–31E 格已保存輸出、已執行獨立復原筆記本，以及私人證據與獨立復原產物的本機核對紀錄。雜湊證明產物身分，非臨床正確性。
