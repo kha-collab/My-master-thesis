@@ -95,3 +95,25 @@ Original N13H Cells 01–04 archive reportedly backed up and verified, SHA-256 `
 - [N13H predecessor pinned report](https://github.com/kha-collab/My-master-thesis/blob/3a6355bc2f93d5a649601076fd2d34f0d73b1226/docs/notebook13_validation.md)
 
 No raw waveforms, clinical labels, private archives, or record-level identifiers published by this addendum. No training, inference, fold-10 waveforms, or cache changes. / 本增補未公開原始波形、臨床標籤、私人封存或紀錄識別碼；無訓練、推論、fold 10 波形存取或快取更改。
+
+
+## 6. Cell 09 — completed official-release and N06 contract verification / 第 09 格官方版本與 N06 規格核對完成
+
+**30 December 2026 — author-reported executed Kaggle output; this dated follow-up supersedes the pending Cell 09 checks in Sections 1, 3 and 4, but not the full release HOLD.** / **2026 年 12 月 30 日 — 研究者提供 Kaggle 執行輸出；本日期追蹤更新第 1、3、4 節內待完成第 09 格事項，但不解除整體放行暫緩。**
+
+| Check / 檢查 | Executed result / 執行結果 |
+|---|---|
+| Archived official PTB-XL checksum manifest / 封存官方雜湊清單 | Recovered from original combined-40 ZIP; SHA-256 PASS / 復原自原始合併 40 筆 ZIP，雜湊通過 |
+| Historical artifacts / 歷史產物 | 7/7 expected SHA-256: metadata CSV, SCP dictionary, final QC decisions, ready index, frozen split, N06 run config, best checkpoint / 7/7 預期雜湊一致 |
+| Official metadata and SCP dictionary / 官方中繼資料及 SCP 字典 | 2/2 official checksum matches, including metadata annotation contents as released / 2/2 官方雜湊一致，涵蓋發布版標註內容 |
+| Official cumulative removals / 官方累計移除 | 38 extra local IDs = 38 official removed IDs; both directional differences zero; official changelog checksum verification passed in executed cell / 38 筆額外識別碼與官方 38 筆移除清單相同；雙向差集為零；執行格核對官方變更紀錄雜湊通過 |
+| Historical December 22 cohort audit inputs / 12 月 22 日族群稽核輸入 | All five input digests match prior audited inputs (source, SCP, QC, ready and split); reuse documented reconciliation, not a fresh label generation / 五項輸入雜湊皆與先前稽核一致（來源、SCP、品管、可用及分割）；沿用既有證據，非重新建立標籤 |
+| Embedded N06 scaling configuration / 權重內嵌尺度設定 | 13/13 saved configuration fields match; checkpoint loaded with weights-only CPU deserialization after hash verification; no model construction / 13/13 保存設定欄位一致，核對雜湊後僅載入權重及設定至 CPU，未建立模型 |
+
+The recorded SHA-256 values match Section 1 and the previous audit. SCP dictionary: `ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f`. Official checksum manifest: `b7224b92b341511ec3ceb13dc6652079b2c36a06504bcb49506f157f51dc695d`. N06 checkpoint: `fa5b12d3ac914eb00812ef7884cc8ef914b93a40744029c0879ef9f4f9e097fd`. N06 run configuration: `e4fbb829f819d8736025cf9b082463e5077bac61b2986e06da3d3606fc20db26`. / 所記錄雜湊與第 1 節及先前稽核一致。
+
+The embedded and saved scaling fields matched: method, formula, scale_mV, fit_split, fit_folds, fit_ecgs, fit_values, accumulation_dtype, output_dtype, mean_subtraction, clipping, per_lead_scaling, per_record_scaling. Exact training-only RMS: `0.2066801650809059` mV; folds 1–8, 17,083 ECGs, 512,490,000 values; Float64 accumulation, historical Float32 transformation. / 內嵌及保存尺度設定之 13 欄位一致；精確訓練集 RMS 如上；fold 1–8、17,083 筆及 512,490,000 值；Float64 累加、歷史 Float32 轉換。
+
+**Disposition / 判定:** historical cohort-input identity and frozen N06 checkpoint-scaling contract are supported by the reported executed checks. Exact original training array identity, N03/N05 producer and assembly lineage, downstream calibration effects, and full-cohort calibration remain unresolved. No new waveform contents accessed, model constructed, inference, labels generated or historical files modified. Georgia inference remains **HOLD** pending all gates. / 歷史族群輸入身分與凍結 N06 權重尺度規格由研究者執行核對支持；原始訓練陣列身分、N03/N05 生產組裝來源、下游校準影響及全族群校準仍未建立。未存取波形內容、建立模型、推論、產生標籤或修改歷史檔案。Georgia 推論須待所有條件核准，仍暫緩。
+
+Cell 09 evidence was reviewed as an author-provided execution transcript; private mounted files were not directly accessed by Validator in this update. Preserve the executed notebook and Cells 05–09 logs separately from the original verified Cells 01–04 ZIP before travel. / 本次依研究者提供之執行紀錄審核第 09 格；Validator 未直接存取私人掛載檔案。出發前另行保存第 05–09 格紀錄及執行筆記本，並保留原始第 01–04 格核對通過之 ZIP。
