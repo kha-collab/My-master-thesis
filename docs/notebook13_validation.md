@@ -272,3 +272,7 @@ The original combined ZIP (3,687,618 bytes; Cells 01–04) reportedly passed 4/4
 - **HOLD:** Georgia inference until official calibration, frozen preprocessing/checkpoint contract, reviewed endpoint/comparator, cohort/QC and technical release gates are approved. Broad CD scores are not subtype-specific classifiers. / **暫緩：**Georgia 推論須待官方校準、凍結前處理與模型規格、經審查的終點及比較組、族群與品管及技術放行條件核准。廣義 CD 分數不是亞型專屬分類器。
 - **NO-GO:** whole-cohort physical calibration claims, measured posterior fidelity, posterior-MI diagnostic validity, or automatic historical cache correction. No new fold-10 waveform access in N13H; no model inference or retraining. / **不可行：**宣稱全族群實體校準、實測後壁波形準確性、後壁心肌梗塞診斷效度，或自動校正歷史快取。N13H 無新增 fold-10 波形存取、模型推論或重新訓練。
 
+
+### Post-QC follow-up | 品質審查後追蹤
+
+[30 December N13H post-QC release-gate register / 12 月 30 日 N13H 品質審查後放行登錄](notebook13h_post_qc_release_gates.md): the 38 additional directory IDs exactly match the official v1.0.3 cumulative removal list (zero differences in either direction); the prior QC/eligibility audit is retained, and downstream dependency statuses and the frozen Georgia/N06 contract are documented. Direct current artifact verification and all inference release gates remain pending. / 38 筆額外目錄識別碼與官方 v1.0.3 累計移除清單完全一致（雙向差集均為零）；保留先前品管及資格稽核，記錄下游相依狀態與 Georgia／N06 擬凍結規格。本次直接產物核對及所有推論放行條件仍待完成。
