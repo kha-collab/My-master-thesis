@@ -1,5 +1,8 @@
 # Thesis results and literature comparisons / 論文結果與文獻比較
 
+> **31 December 2026 — calibration QC:** Interpret N06/N08 as a complete-pipeline comparison with calibration-provenance limitations, not a controlled representation-only comparison. Historical results and literature task boundaries remain unchanged. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** N06/N08 應解讀為具校準來源限制之完整流程比較，非僅表示方式之控制比較。歷史結果及文獻任務界線不變。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 [Project overview / 專案總覽](../README.md) · [N15 evidence synthesis / N15 證據整合](notebook15_evidence.md) · [Clinical validation plan / 臨床驗證規劃](clinical_validation_plan.md)
 
 The tables compare the task, inputs, evaluation cohort and outcome before comparing numerical results. A reported score is tied to the study and evaluation that produced it.  

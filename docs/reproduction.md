@@ -1,5 +1,8 @@
 # Reproduction guide — evidence-first release plan / 重現指南 — 證據優先發布計畫
 
+> **31 December 2026 — calibration QC:** The historical N06 training-array hash was not recorded; the exact N08 chunks and Candidate C training-image manifest remain unresolved. A rebuilt artifact cannot retroactively certify historical identity. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 歷史 N06 訓練陣列未記錄雜湊；N08 原分塊與 Candidate C 訓練影像清單未明。重建產物不能回溯證明歷史身分。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 Updated: 2026-12-10  
 更新：2026 年 12 月 10 日
 

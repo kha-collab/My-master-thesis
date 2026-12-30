@@ -1,13 +1,16 @@
 # PTB-XL preprocessing record / PTB-XL 前處理紀錄
 
+> **31 December 2026 — calibration QC:** The frozen filter/resampling specification remains unchanged. N03 and N05 decoding conventions and the historical input bytes are distinct provenance questions; mV and amplitude flags below describe the intended or historical convention, not independently established full-cohort physical calibration. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 凍結濾波／重取樣規格維持不變。N03 與 N05 解碼慣例及歷史輸入位元組身分為不同來源問題；下列 mV 與振幅標記描述預定或歷史慣例，非獨立建立之全族群實體校準。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 **Status: frozen preprocessing protocol; documentation updated 10 December 2026.**  
 **狀態：前處理流程已凍結；文件更新日期為 2026 年 12 月 10 日。**
 
 This document records the preprocessing layer that precedes the later modelling experiments in this repository.  
 本文件記錄本儲存庫後續模型實驗之前所使用的前處理層。
 
-The three environments below are independent implementations of one protocol; they are not three competing preprocessing algorithms.  
-以下三個環境是同一套流程的獨立實作，並不是三種互相競爭的前處理演算法。
+The three environments below implemented the same intended filtering/resampling protocol; implementation and input calibration equivalence are not established by that intent alone.  
+以下三個環境實作相同的預定濾波／重取樣流程；此意圖不等同於實作及輸入校準一致性已獲證實。
 
 ## 1. Source data / 原始資料
 
@@ -40,12 +43,12 @@ The frozen sequence is:
 凍結後的處理順序如下：
 
 ```text
-raw 500 Hz ECG in physical mV
+raw 500 Hz ECG (intended physical mV; historical calibration qualified)
 → zero-phase high-pass Butterworth, 0.50 Hz, order 2
 → zero-phase low-pass Butterworth, 100 Hz, order 4
 → 50 Hz notch filter, Q = 30
 → resample 500 Hz → 250 Hz
-→ float32/single, physical mV
+→ float32/single, historical nominal mV
 → 2,500 × 12 samples per ECG
 ```
 
@@ -83,8 +86,8 @@ The authoritative MATLAB rebuild processed all 21,799 ECGs in 44 chunks with no 
 It identified the same single low-variance exclusion and 248 extreme-amplitude review flags.  
 它辨識出相同的單一低變異排除記錄，以及 248 筆極端振幅人工複核標記。
 
-The paired review identifies five ECGs for which the >5 mV flags differed. The evidence below gives the full cross-tabulation. An implementation-sensitive threshold effect is a possible explanation.  
-逐筆複核發現有五筆心電圖的 >5 mV 標記不同，完整交叉表如下。差異可能與門檻對實作細節的敏感性有關。
+The paired review identifies five ECGs for which the >5 mV flags differed. The evidence below gives the full cross-tabulation. An implementation-sensitive threshold effect is a possible explanation; the historical decoding/calibration dependency also limits interpretation.  
+逐筆複核發現有五筆心電圖的 >5 mV 標記不同，完整交叉表如下。差異可能與門檻對實作細節的敏感性有關；歷史解碼／校準相依性亦限制解讀。
 
 ## 5. Kaggle/SciPy reproduction and production / Kaggle/SciPy 重現與生產
 
@@ -116,8 +119,8 @@ Therefore the preprocessing model-ready cohort is:
 - 18,868 patients.  
   18,868 位病人。
 
-An absolute amplitude above 5 mV is a review flag only.  
-絕對振幅超過 5 mV 僅作為人工複核標記。
+An absolute amplitude above the historical nominal 5 mV threshold is a review flag only, not a confirmed physical-voltage abnormality.  
+絕對振幅超過歷史名目 5 mV 門檻僅作為人工複核標記，非確認之實體電壓異常。
 
 Extreme-amplitude records are retained unless another explicit exclusion rule applies.  
 除非另有明確排除規則，極端振幅記錄仍予以保留。

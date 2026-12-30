@@ -1,5 +1,8 @@
 # Notebook 12 | Posterior-lead QC and classifier evaluation / 後壁導程品管與分類器評估
 
+> **31 December 2026 — calibration QC:** All amplitude flags below are historical values under the original header decoding; 38/7/4 counts and all retained records are unchanged. N13H established a sampled fivefold conversion discrepancy, not corrected full-cohort amplitudes. Candidate C classification is a separate analysis. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 下列振幅標記皆為原始標頭解碼下之歷史值；38/7/4 筆計數及保留紀錄維持不變。N13H 建立抽樣五倍換算差異，非校正後全族群振幅。Candidate C 分類為不同分析。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 Notebook 12 performed two experiments. Their shared analytic cohort contains 21,387 ECGs. The signal used for each experiment is shown below.  
 第 12 號筆記本執行了兩項實驗，兩者的分析群體皆包含 21,387 筆心電圖。下圖列出各實驗使用的訊號。
 
@@ -7,7 +10,7 @@ Notebook 12 performed two experiments. Their shared analytic cohort contains 21,
 flowchart TD
     A["PTB-XL analytic cohort / 分析群體"] --> B["Native 500 Hz signals / 原生 500 Hz 訊號"]
     A --> C["Frozen 250 Hz signals / 已凍結的 250 Hz 訊號"]
-    B --> D["Header gain and baseline / 依檔頭增益及基線換算 mV"]
+    B --> D["Historical header decode / 歷史標頭換算（名目 mV）"]
     D --> E["8 measured leads / 8 個實測導程"]
     E --> F["Fixed projection to synthetic V7–V9 / 固定投影合成 V7–V9"]
     F --> G["Full-cache amplitude screen / 全快取振幅篩檢"]
@@ -39,7 +42,7 @@ The final plot uses the frozen threshold counts and all 38 ledger entries. It su
 Each screen used the largest absolute sample across the three derived leads over the full ten seconds. The 168 cache chunks contained 21,387 unique ECG IDs. All 38 flagged records matched the frozen split and were retained in the cache. Annotations were recorded in a separate ledger.  
 每筆取三個衍生導程於完整十秒內的最大絕對振幅。快取共 168 個區塊，包含 21,387 個不重複的心電圖識別碼。38 筆標記記錄均成功對應至已凍結的資料切分，並全數保留於快取中。註記另存於複核表。
 
-| Strict threshold / 嚴格大於門檻 | ECGs / 筆數 | Relation / 涵蓋關係 |
+| Historical strict threshold (nominal mV) / 歷史嚴格大於門檻（名目 mV） | ECGs / 筆數 | Relation / 涵蓋關係 |
 |---|---:|---|
 | >20 mV | 38 | Descriptive review set / 描述性複核全集 |
 | >50 mV | 7 | Included in the 38 / 包含於上述 38 筆 |
@@ -68,5 +71,5 @@ Source records for this summary are the archived N12 projection, cache-generatio
 
 ## N13 follow-up (28 December 2026) / N13 後續稽核
 
-[Full posterior reproducibility evidence / 完整後壁重現性證據](notebook13_validation.md#2-posterior-lead-numerical-reproducibility--後壁導程數值可重現性): 20,873/21,387 original exact waveform fingerprints; all 514 discrepancies passed the targeted numerical tolerance audit and reproduced the historical matrix-product hashes. Original bitwise differences remain documented. The 38 flagged records also passed archive parity. This does not validate physical amplitude, measured posterior waveform fidelity or posterior-MI diagnosis. The difference in historical decoding conventions remains an independent calibration question.  
-原始波形指紋完全一致 20,873/21,387；514 筆差異全數通過補充數值容許誤差稽核，並重現歷史矩陣乘法雜湊。保留原始位元差異紀錄；38 筆振幅標記紀錄亦通過快取一致性核對。此結果不驗證物理振幅、實測後壁波形準確性或後壁心肌梗塞診斷。歷史解碼慣例的差異仍為獨立校正問題。
+[Full posterior reproducibility evidence / 完整後壁重現性證據](notebook13_validation.md#2-posterior-lead-numerical-reproducibility--後壁導程數值可重現性): 20,873/21,387 original exact waveform fingerprints; all 514 discrepancies passed the targeted numerical tolerance audit and reproduced the historical matrix-product hashes. Original bitwise differences remain documented. The 38 flagged records also passed archive parity. This does not validate physical amplitude, measured posterior waveform fidelity or posterior-MI diagnosis. N13H subsequently documented the sampled gain discrepancy; no corrected cache or full-cohort physical amplitude analysis has been performed.  
+原始波形指紋完全一致 20,873/21,387；514 筆差異全數通過補充數值容許誤差稽核，並重現歷史矩陣乘法雜湊。保留原始位元差異紀錄；38 筆振幅標記紀錄亦通過快取一致性核對。此結果不驗證物理振幅、實測後壁波形準確性或後壁心肌梗塞診斷。N13H 後續記錄抽樣增益差異；未製作校正快取或進行全族群實體振幅分析。

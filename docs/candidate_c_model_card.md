@@ -1,5 +1,8 @@
 # Candidate C — model-development card / Candidate C — 模型開發卡
 
+> **31 December 2026 — calibration QC:** Frozen results remain reportable with historical cache and physical input provenance qualifications. The per-lead adaptive renderer does not prove exact historical gain invariance. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 凍結結果仍可在歷史快取及實體輸入來源限制下報告；逐導程自適應繪圖非確切歷史增益不變性證明。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 Updated: 2026-12-10  
 更新：2026 年 12 月 10 日
 

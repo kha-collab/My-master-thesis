@@ -1,5 +1,8 @@
 # Run the Candidate C checks / 執行 Candidate C 品管檢查
 
+> **31 December 2026 — calibration QC:** Per-lead percentile normalization can cancel a positive uniform gain in ideal arithmetic, but historical pixel or probability invariance is unverified. The missing N11 training-image manifest is separate from N12 posterior-cache calibration. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 逐導程百分位正規化在理想算術下可抵銷正比例增益，但歷史像素或機率不變性未驗證。N11 訓練影像清單缺失與 N12 後壁快取校準為不同問題。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 The public CPU example uses fabricated signals and predictions. Archive holders can also score original test predictions or compare regenerated validation probabilities on their own computer.  
 公開 CPU 範例使用虛構訊號及預測資料。持有封存檔案者也可在本機重算原始測試成績，或比對重新產生的驗證機率。
 

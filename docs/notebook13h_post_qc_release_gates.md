@@ -1,5 +1,8 @@
 # N13H post-QC calibration and release-gate register / N13H 品質審查後校準與放行登錄
 
+> **31 December 2026 — calibration QC:** All 13 labeled audit stages are accounted for through saved outputs and recovered conversation transcripts. The researcher reported local checksum parity and completed cloud sync; remote restoration and raw-log identity are not independently established. No gate is released by evidence preservation. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 13 個標識稽核階段皆有保存輸出或復原對話紀錄。研究者回報本機雜湊一致及完成雲端同步；遠端還原與原始紀錄身分未獨立建立。證據保存不等同放行。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 **2026-12-30 (Taipei) — Conditional PASS; external inference HOLD / 有條件通過；外部推論暫緩。**
 
 This is a supplemental evidence register, not a new model evaluation. QC GPT supplied the assignments; Validator checked the official changelog against the author-reported Cell 08 list and inspected the current repository's source/documentation. Historical Mac/Kaggle files that were not directly available are explicitly distinguished from directly inspected sources. / 本文件為補充證據登錄，非新增模型評估。QC GPT 提供任務；Validator 將官方變更紀錄與研究者回報第 08 格清單逐筆核對，並檢查現有儲存庫之程式／文件。未直接取得之 Mac／Kaggle 歷史檔案與直接審查來源明確區別。

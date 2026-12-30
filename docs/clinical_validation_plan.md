@@ -1,5 +1,8 @@
 # Clinical validation plan / 臨床驗證規劃
 
+> **31 December 2026 — calibration QC:** Georgia inference remains HOLD until the frozen technical/scaling contract, clinical endpoint/comparator and statistical plan, and institutional authorization are satisfied. Measured-reference V7–V9 fidelity is still unestablished; no reviewer recruitment or label generation is authorized here. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** Georgia 推論仍暫緩，直至凍結技術／尺度規格、臨床終點／比較組、統計計畫及機構授權滿足。實測 V7–V9 忠實度尚未建立；本文件不授權招募或建立標籤。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 [Project overview / 專案總覽](../README.md) · [Evidence synthesis / 證據整合](notebook15_evidence.md) · [Literature comparisons / 文獻比較](thesis_comparisons.md)
 
 The current evidence covers internal ECG classification, an exploratory XAI pilot, and descriptive QC of synthetic posterior leads. The clinical research questions below require their own reference standards.  

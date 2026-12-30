@@ -1,5 +1,8 @@
 # ECG figures from the thesis notebooks / 論文筆記本心電圖圖集
 
+> **31 December 2026 — calibration QC:** Historical ECG figures and amplitude axes reflect their original rendering or decoding conventions, not independently validated physical voltage. Probability reliability plots address prediction calibration, a separate question. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 歷史 ECG 圖及振幅軸反映其原始繪圖或解碼慣例，非經獨立驗證的實體電壓。機率可靠度圖探討預測校準，屬不同議題。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 These figures show recorded PTB-XL training ECGs, signal-processing experiments, and aggregate evaluation plots from the saved notebooks. The captions distinguish model inputs, exploratory previews, and held-out results. [1–5]  
 這些圖來自已保存的筆記本，涵蓋 PTB-XL 訓練集實測心電圖、訊號處理實驗及彙總評估。圖說區分模型輸入、探索性預覽及保留測試集結果。[1–5]
 

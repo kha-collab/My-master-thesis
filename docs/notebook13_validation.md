@@ -1,5 +1,8 @@
 # Notebook 13 — Validation evidence | 驗證證據
 
+> **31 December 2026 — calibration QC:** The later N13H Cells 09–11B checks and separate transcript preservation are documented in the release-gate register. Evidence recovery is closed with limitations, not proof of full-cohort physical calibration; Georgia remains HOLD. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 後續 N13H 第 09–11B 格核對及獨立紀錄保存已載於放行登錄。證據復原帶限制結案，非全族群實體校準證明；Georgia 仍暫緩。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 **Milestone: 28 December 2026 — Notebook 13 Version 7 (author-reported version).**  
 **里程碑：2026 年 12 月 28 日 — Notebook 13 第 7 版（研究者回報的版本）。**
 
@@ -191,8 +194,8 @@ The public repository contains aggregate results and newly designed figures, not
 
 ## 8. N13H — Calibration provenance and cohort reconciliation | 電壓校準來源與族群核對
 
-**30 December 2026 — author-reported N13H Cells 01–08; supplemental evidence, pending independent QC.**  
-**2026 年 12 月 30 日 — 研究者回報 N13H 第 01–08 個儲存格；補充證據，待獨立品質審查。**
+**30 December 2026 — author-reported N13H Cells 01–08; supplemental evidence (see the 31 December QC update above).**  
+**2026 年 12 月 30 日 — 研究者回報 N13H 第 01–08 個儲存格；補充證據（參見上方 12 月 31 日品管更新）。**
 
 This dated addendum supplements, rather than replaces, the December 28 historical evidence. The results below are transcribed from the author's saved outputs and Mac/Kaggle terminal logs; the new source notebook files, archives and checkpoint were not independently reopened for this addendum.  
 本日期增補不取代 12 月 28 日歷史證據。下列結果來自研究者保存的輸出及 Mac／Kaggle 終端紀錄；本次增補並未獨立重新開啟新稽核的原始筆記本、壓縮檔或模型權重。
@@ -275,4 +278,4 @@ The original combined ZIP (3,687,618 bytes; Cells 01–04) reportedly passed 4/4
 
 ### Post-QC follow-up | 品質審查後追蹤
 
-[30 December N13H post-QC release-gate register / 12 月 30 日 N13H 品質審查後放行登錄](notebook13h_post_qc_release_gates.md): the 38 additional directory IDs exactly match the official v1.0.3 cumulative removal list (zero differences in either direction); the prior QC/eligibility audit is retained, and downstream dependency statuses and the frozen Georgia/N06 contract are documented. Direct current artifact verification and all inference release gates remain pending. / 38 筆額外目錄識別碼與官方 v1.0.3 累計移除清單完全一致（雙向差集均為零）；保留先前品管及資格稽核，記錄下游相依狀態與 Georgia／N06 擬凍結規格。本次直接產物核對及所有推論放行條件仍待完成。
+[30 December N13H post-QC release-gate register / 12 月 30 日 N13H 品質審查後放行登錄](notebook13h_post_qc_release_gates.md): the 38 additional directory IDs exactly match the official v1.0.3 cumulative removal list (zero differences in either direction); the prior QC/eligibility audit is retained, and downstream dependency statuses and the frozen Georgia/N06 contract are documented. Subsequent Cell 09 reports the historical hash and embedded-scaling checks passed; original training-array identity and remaining inference release gates are unresolved. / 38 筆額外目錄識別碼與官方 v1.0.3 累計移除清單完全一致（雙向差集均為零）；保留先前品管及資格稽核，記錄下游相依狀態與 Georgia／N06 擬凍結規格。後續第 09 格回報歷史雜湊及內嵌尺度核對通過；原始訓練陣列身分與剩餘推論放行條件仍待確認。

@@ -1,5 +1,8 @@
 # Notebook 16S — Post-QC supplementary audit / 第 16S 號筆記本：追加品質稽核
 
+> **31 December 2026 — calibration QC:** The clipping audit and bounded fresh-runtime recovery remain descriptive engineering evidence under historical inputs; neither establishes physical calibration nor identifies its causal effect on performance. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 截幅稽核與範圍受限全新環境復原仍為歷史輸入下工程描述性證據，非實體校準證明，亦未建立其對效能之因果影響。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 **30 December 2026 / 2026 年 12 月 30 日**
 
 [Main six-arm experiment / 六組主要實驗](notebook16_physiological_coloring.md) · [Figure gallery / 圖集](notebook_figures.md)

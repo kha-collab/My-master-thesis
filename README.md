@@ -15,8 +15,8 @@ Thesis supervisor: Prof. Henry Horng-Shing Lu
 Clinical advisor: Dr. Tsai  
 臨床顧問：Dr. Tsai
 
-Documentation updated: 30 December 2026  
-文件更新日期：2026 年 12 月 30 日
+Documentation updated: 31 December 2026  
+文件更新日期：2026 年 12 月 31 日
 
 > This repository includes the locked Candidate C protocol, the renderer used for evaluation, a patient-bootstrap scoring command and 24 published aggregate results.  
 > 本儲存庫收錄 Candidate C 的鎖定流程、評估時使用的繪圖程式、病人群集重抽樣計分工具，以及 24 列已公布的彙總結果。
@@ -24,7 +24,10 @@ Documentation updated: 30 December 2026
 > Start with the CPU example to see how one color–gray comparison is scored. The example uses fabricated data. [Run the checks / 執行範例](docs/candidate_c_qc.md)  
 > CPU 範例使用虛構資料，可查看彩色與灰階的成對計分過程。[執行範例 / Run the checks](docs/candidate_c_qc.md)
 
-## New result · Notebook 16 / 最新成果 · 第 16 號筆記本
+> **QC update (31 December 2026):** N13H found a fivefold local-versus-official voltage-conversion discrepancy in 40 sampled training ECGs. Historical pipeline provenance and physical calibration remain qualified; saved-prediction results are retained, synthetic posterior amplitudes are not clinically validated, and Georgia inference remains on HOLD. [Read the bilingual calibration dependency matrix](docs/calibration_provenance_qc.md).  
+> **品管更新（2026 年 12 月 31 日）：** N13H 於 40 筆抽樣訓練 ECG 發現本地與官方電壓換算相差五倍。歷史流程來源及實體校準仍受限制；保留保存預測結果，合成後壁振幅未經臨床驗證，Georgia 推論仍暫緩。[閱讀雙語校準相依性矩陣](docs/calibration_provenance_qc.md)。
+
+## Supplementary development result · Notebook 16 / 補充開發成果 · 第 16 號筆記本
 
 [![Six matched ECG representations, absolute macro AUROC, AP and Brier with paired-patient bootstrap intervals / 六組配對心電圖表示之宏平均 AUROC、AP 與 Brier 信賴區間](docs/figures/n16-six-arm-performance.png)](docs/notebook16_physiological_coloring.md)
 
@@ -45,6 +48,8 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
 波形改編自 Wagner 等人之 [PTB-XL v1.0.3](https://doi.org/10.13026/kfzx-aw45)，採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。
 
 ## Documentation / 文件導覽
+
+- [Calibration provenance and final QC matrix / 電壓校準來源及最終品管矩陣](docs/calibration_provenance_qc.md) — thesis claim boundaries and Georgia HOLD / 論文論述界線與 Georgia 暫緩。
 
 - [Notebook 16 physiological coloring experiment / 第 16 號筆記本生理著色實驗](docs/notebook16_physiological_coloring.md) — six-arm development-validation evidence, five figures and private-archive provenance / 六組開發驗證實驗、五張圖及私人封存來源追溯。
 
@@ -120,11 +125,11 @@ The broader research question asks which spatial or physiological information a 
 | Preprocessing-ready cohort / 前處理後可用 cohort | 21,798 ECGs; 18,868 patients |
 | Supervised analytic cohort / 監督式分析 cohort | 21,387 ECGs |
 
-The frozen signal pipeline is: high-pass 0.50 Hz Butterworth order 2 → low-pass 100 Hz Butterworth order 4 → 50 Hz notch Q=30 → resample 500→250 Hz → float32/single in physical mV.  
-凍結訊號處理流程為：0.50 Hz 二階 Butterworth 高通 → 100 Hz 四階 Butterworth 低通 → 50 Hz notch（Q=30）→ 500→250 Hz 重取樣 → 保留實際 mV 的 float32/single。
+The frozen signal pipeline is: high-pass 0.50 Hz Butterworth order 2 → low-pass 100 Hz Butterworth order 4 → 50 Hz notch Q=30 → resample 500→250 Hz → float32/single in the historical nominal mV convention.  
+凍結訊號處理流程為：0.50 Hz 二階 Butterworth 高通 → 100 Hz 四階 Butterworth 低通 → 50 Hz notch（Q=30）→ 500→250 Hz 重取樣 → 依歷史名目 mV 慣例保存 float32/single。
 
-The 250 Hz classification array retains physical mV. N06 fits its shared RMS scale on training data. The N11 renderer scales each lead within each ECG for display.  
-250 Hz 分類陣列保留實際 mV。N06 以訓練集估計共用的均方根尺度。N11 繪圖時則針對每筆心電圖的每個導程個別調整顯示尺度。
+The historical 250 Hz classification array was recorded in nominal mV; original training-array identity and full physical calibration remain unestablished. N06 fits its shared RMS on training data. N08 reuses the N06 RMS through a different storage pathway. N11 scales each lead for display; ideal gain cancellation is not verified pixel or prediction invariance.  
+歷史 250 Hz 分類陣列以名目 mV 記錄；原始訓練陣列身分與完整實體校準尚未建立。N06 以訓練集估計共用 RMS；N08 由不同儲存途徑沿用 N06 RMS。N11 逐導程調整顯示尺度；理想增益抵銷非像素或預測不變性證明。
 
 The 21,387-record supervised cohort is smaller than the 21,798 preprocessing-ready cohort because 411 additional records do not contain at least one mapped target class for the five-superclass modelling task.  
 21,387 筆監督式分析 cohort 小於 21,798 筆前處理後可用 cohort，是因為另有 411 筆記錄在五大 superclass 模型任務中沒有至少一個可映射目標類別。
@@ -188,8 +193,8 @@ Training uses Adam, unweighted BCEWithLogitsLoss, validation-BCE checkpoint sele
 
 ### N08: spatial representation / 空間表示
 
-SpatialLeadTimeCNN evaluates a lead/time representation incorporating view-coordinate information. Because architecture and representation differ from N06, this is a **system comparison**, not an isolated test of color alone.  
-SpatialLeadTimeCNN 評估結合導程／時間與視角座標資訊的表示方式。由於其架構與表示方式都不同於 N06，因此這是**系統層級比較**，不是單獨測試顏色本身的效果。
+SpatialLeadTimeCNN evaluates a lead/time representation incorporating view-coordinate information. Because architecture, representation and historical input pathways differ from N06, this is a **complete-pipeline comparison**, not an isolated test of architecture or color.  
+SpatialLeadTimeCNN 評估結合導程／時間與視角座標資訊的表示方式。由於其架構、表示方式與歷史輸入途徑均不同於 N06，因此這是**完整建模流程比較**，非單獨評估架構或色彩的效果。
 
 ### N11: Candidate C color versus grayscale / Candidate C 彩色與灰階比較
 
@@ -306,8 +311,8 @@ The intended technical objective is not limited to posterior-MI classification. 
 Synthetic or visually plausible posterior leads do not establish waveform fidelity. Posterior-MI detection is one clinically important downstream stress test, not the only purpose of reconstruction.  
 合成或視覺上合理的後壁導程不能證明波形忠實度。Posterior MI 偵測是重要的下游臨床壓力測試之一，但不是重建的唯一目的。
 
-The completed QC screen retained 38/38 reviewed records in the 21,387-ECG synthetic cache. The source plots and calibrated native-signal path are documented in the [Notebook 12 review / 第 12 號筆記本品管紀錄](docs/notebook12_qc.md).  
-合成快取涵蓋 21,387 筆心電圖，38 筆須複核的記錄全數保留。上列品管紀錄說明原始導程的視覺複核與原生訊號的校正流程。
+The completed QC screen retained 38/38 reviewed records in the 21,387-ECG synthetic cache. The source plots and historical header-decoded native-signal path (physical amplitude qualified by N13H) are documented in the [Notebook 12 review / 第 12 號筆記本品管紀錄](docs/notebook12_qc.md).  
+合成快取涵蓋 21,387 筆心電圖，38 筆須複核的記錄全數保留。上列品管紀錄說明原始導程的視覺複核及歷史標頭解碼流程（實體振幅受 N13H 校準限制）。
 
 ### Potassium branch / 血鉀分支
 

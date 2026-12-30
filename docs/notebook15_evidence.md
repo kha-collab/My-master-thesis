@@ -1,6 +1,9 @@
 # Notebook 15 — Evidence synthesis and reproducibility
 # 第 15 號筆記本：證據整合與可重現性
 
+> **31 December 2026 — calibration QC:** N06 minus N08 is a historical complete-pipeline comparison, including differing preprocessing/storage pathways, architectures and representations. Saved-prediction reproduction does not establish correct physical input calibration. Candidate C gray-minus-color results are likewise retained with their cache-provenance limitation. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** N06 減 N08 為歷史完整流程比較，包含不同前處理／儲存途徑、架構及表示方式。保存預測重算不證明實體輸入校準正確。Candidate C 灰階減彩色結果亦在其快取來源限制下保留。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 ## Primary comparison / 主要比較
 
 The held-out PTB-XL fold-10 evaluation included 2,158 ECGs from 1,877 patients. N06 was the 1D waveform baseline and N08 was the SpatialLeadTimeCNN system.  

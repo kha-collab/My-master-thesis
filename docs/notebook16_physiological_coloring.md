@@ -1,5 +1,8 @@
 # Notebook 16 — Clinically informed ECG coloring / 第 16 號筆記本：生理資訊導向心電圖著色
 
+> **31 December 2026 — calibration QC:** Supplementary fold-9 development-validation only. The historical nominal fixed amplitude range is potentially calibration-sensitive; N13H has not demonstrated a fivefold discrepancy in N16 itself. The observed results do not establish clinical benefit or independent generalizability. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 僅補充性第 9 折開發驗證。歷史名目固定振幅範圍可能受校準影響；N13H 未於 N16 本身證實五倍差異。既有結果不證明臨床效益或獨立泛化能力。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 [Project overview / 專案總覽](../README.md) · [Earlier test-cohort evidence / 既有測試族群證據](notebook15_evidence.md) · [Data policy / 資料政策](data_provenance.md)
 
 **Status: completed development experiment, Version 4 (29 December 2026).**  

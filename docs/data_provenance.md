@@ -1,5 +1,8 @@
 # Public data and provenance policy / 公開資料與來源追溯政策
 
+> **31 December 2026 — calibration QC:** Physical calibration, exact historical file identity and prediction reproducibility are separate. The N13H sampled discrepancy does not prove the original training arrays or all downstream experiments share that gain error. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 實體校準、歷史檔案確切身分與預測重現為不同議題。N13H 抽樣差異非原始訓練陣列及全部下游實驗皆有該增益錯誤之證明。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 **Updated: 10 December 2026**  
 **更新：2026 年 12 月 10 日**
 

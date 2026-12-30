@@ -1,5 +1,8 @@
 # Notebook 14 — Candidate C fold-9 XAI pilot / 第 14 號筆記本：Candidate C 第 9 折 XAI 先導分析
 
+> **31 December 2026 — calibration QC:** Fold-9 probability parity and exploratory XAI findings are unchanged. Candidate C adaptive rendering and historical waveform/cache provenance limit physical amplitude interpretation; clinical morphology adjudication remains pending. [Scope and dependency matrix](calibration_provenance_qc.md).  
+> **2026 年 12 月 31 日 — 校準品管：** 第 9 折機率一致性及探索性 XAI 結果不變。Candidate C 自適應繪圖及歷史波形／快取來源限制實體振幅解讀；臨床形態審定仍待完成。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
+
 ## Scope / 範圍
 
 Notebook 14 completed a paired exploratory XAI pilot for the frozen N11 Candidate C color and luminance-grayscale models on PTB-XL fold 9.  
