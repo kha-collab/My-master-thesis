@@ -8,6 +8,9 @@ The table follows the 50 entries in the thesis literature screening. The supplie
 For each candidate comparator, write down the unit (beat, ECG or patient), the target (record annotation, measured waveform or clinical reference), and the test conditions (internal, external, or adapted). Then check available input information, splitting, uncertainty and metric definitions. This is the basis for the focused comparison in Chapter 7. [1–3]  
 對每篇候選比較研究，先記下單位（心搏、心電圖或病人）、目標（記錄標註、實測波形或臨床參考）與測試條件（內部、外部或經適配），再核對可用的輸入資訊、切分、不確定性及指標定義。第七章以此為基礎進行重點比較。[1–3]
 
+For updated evidence on the thesis questions, see the [curated bilingual bibliography and DOI register / 雙語選讀書目與 DOI 登錄](../literature/README.md).  
+與論文研究問題相關的更新查核見雙語選讀書目及 DOI 登錄。
+
 ## Entries 1–17 / 第 1–17 筆
 
 | Entry / 編號 | Topic / 主題 | Why it matters here / 在本論文中的相關性 | DOI |

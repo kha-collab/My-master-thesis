@@ -213,4 +213,7 @@ A separate QC assistant's review of Version 4 reported computational integrity P
 2. N16 Version 4, author-provided executed notebook, Cells 21–30 — primary project evidence; private archive retained / 作者提供之第 4 版執行筆記本第 21–30 格，主要專案證據，私人封存。
 3. [Frozen project preprocessing / 凍結專案前處理](preprocessing.md) and [N15 evidence synthesis / N15 證據整合](notebook15_evidence.md) — previous project protocol and distinct evaluation cohorts / 既有專案流程與不同評估族群。
 
+4. [PTB-XL+ v1.0.1, PhysioNet](https://doi.org/10.13026/g6h6-7g88) and [ECGDeli software paper](https://doi.org/10.1016/j.softx.2020.100639) — official feature release and delineation method / 官方特徵資料版本及波形分段方法。
+5. [N16 research-gap matrix / N16 研究缺口矩陣](knowledge/literature/n16-research-gaps.md) and [citation register / 引用查核登錄](knowledge/literature/citation-register.md) — physiological pseudocolor, lead-specific encoding, numerical fusion, rendering and interpretability precedents / 生理偽彩、固定導程配色、數值融合、渲染及臨床可解讀性之文獻先例。
+
 Research use only; no clinical diagnostic validity is claimed. / 僅供研究使用，不宣稱臨床診斷有效性。

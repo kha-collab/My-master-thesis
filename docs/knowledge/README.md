@@ -14,6 +14,9 @@ Start with a measured ECG and its signal quality. Follow it through versions of 
 The [notebook figure gallery / 筆記本圖集](../notebook_figures.md) shows recorded PTB-XL training examples, signal-processing plots and observed model reliability.  
 筆記本圖集收錄實測 PTB-XL 訓練範例、訊號處理圖及模型的實測可靠度圖。
 
+See the [bilingual thesis literature collection / 雙語論文文獻專區](literature/README.md) for verified citations, N16 prior work, clinical evidence and manuscript guidance.  
+已核對引用、N16 相關先例、臨床證據及論文寫作建議見雙語文獻專區。
+
 ## References / 參考資料
 
 1. Wagner et al. PTB-XL v1.0.3, the exact dataset release used for the project. / 本專案使用的資料集版本。[DOI 10.13026/kfzx-aw45](https://doi.org/10.13026/kfzx-aw45)
