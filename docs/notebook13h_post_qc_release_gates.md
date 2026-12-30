@@ -117,3 +117,37 @@ The embedded and saved scaling fields matched: method, formula, scale_mV, fit_sp
 **Disposition / 判定:** historical cohort-input identity and frozen N06 checkpoint-scaling contract are supported by the reported executed checks. Exact original training array identity, N03/N05 producer and assembly lineage, downstream calibration effects, and full-cohort calibration remain unresolved. No new waveform contents accessed, model constructed, inference, labels generated or historical files modified. Georgia inference remains **HOLD** pending all gates. / 歷史族群輸入身分與凍結 N06 權重尺度規格由研究者執行核對支持；原始訓練陣列身分、N03/N05 生產組裝來源、下游校準影響及全族群校準仍未建立。未存取波形內容、建立模型、推論、產生標籤或修改歷史檔案。Georgia 推論須待所有條件核准，仍暫緩。
 
 Cell 09 evidence was reviewed as an author-provided execution transcript; private mounted files were not directly accessed by Validator in this update. Preserve the executed notebook and Cells 05–09 logs separately from the original verified Cells 01–04 ZIP before travel. / 本次依研究者提供之執行紀錄審核第 09 格；Validator 未直接存取私人掛載檔案。出發前另行保存第 05–09 格紀錄及執行筆記本，並保留原始第 01–04 格核對通過之 ZIP。
+
+
+## 7. Version 8 preservation and downstream source audit (Cells 10A–11B) / 第 8 版保存與下游來源稽核
+
+**2026-12-30 Taipei — bounded source audit, conditional PASS; Georgia inference HOLD. / 台北時間 2026-12-30 — 範圍受限之來源稽核，有條件通過；Georgia 推論暫緩。**
+
+Evidence level: Validator reviewed author-supplied Mac execution transcripts, including uploaded Cell 10B and 11B logs; the underlying private notebook files and historical training arrays were not independently opened in this follow-up. N16 and N16S repository documentation was directly inspected, but their private executed source was not part of this inventory. The following updates supersede source-discovery uncertainties in Section 2 without asserting original file identity. / 證據層級：Validator 審閱研究者提供之 Mac 執行紀錄，含第 10B、11B 格上傳紀錄；本次未直接開啟私人筆記本與歷史訓練陣列。直接查閱 N16 與 N16S 儲存庫文件，但其私人執行程式不在此次清冊中。下列更新僅補充第 2 節的來源探索，非原檔一致性證明。
+
+| Evidence / 證據 | Result / 結果 |
+|---|---|
+| N13 v8 executed notebook / 執行筆記本 | Author reports 49 cells, six saved-output markers present; source SHA-256 `2ae8c86111c60a2fefe36ed94b7d5acb5a42db48669ca7d2f483d2ab88c49013`. / 研究者回報 49 格、6 項保存輸出標記一致。 |
+| Consolidated private backup / 私人整合備份 | Author reports 2/2 payloads, 3/3 verified local copies (Downloads, OneDrive local, independent offline Mac); archive SHA-256 `95a7c21b4ae7f0965d3338e7d7d488718be6a7c556b05edb865e6603d26b487c`. Remote sync not established by this log; separate Terminal transcripts not included. / 2/2 內容、3/3 本機副本通過；此紀錄未證明遠端同步，亦未包含獨立終端機紀錄。 |
+| N03 → N06 / 生產與使用端 | Same historical base directory, processed subdirectory and NPY filename explicitly configured. Surviving OneDrive copy 2,615,880,128 bytes, consistent with 21,799 × 2,500 × 12 Float32 values plus 128 bytes overhead; original training-time digest absent. / 歷史設定路徑與檔名相同；現存檔案大小符合陣列規格及 128 位元組額外資料；原始訓練雜湊缺失。 |
+| N05 → N08 / 分塊途徑 | N05 source explicitly divides digital values by 1,000 and produces NPZ chunks and final manifests; N08 points to the corresponding Kaggle preprocessing directory and uses its QC/manifest. Original chunk byte identity unresolved; loose manifests not located in bounded local inventory. / N05 明確除以 1,000 並產生分塊與清單；N08 指向對應前處理目錄；歷史分塊位元組一致性未明，有限本機清冊未找到獨立清單。 |
+| N10 source copies / 程式副本 | Two surviving notebooks have equal computed SHA-256; redundant source inspection skipped. Six downstream files fingerprinted, five distinct byte contents; this is not verification against six historical expected digests. / 兩份 N10 計算雜湊相同，略過重複審查；六檔共五種位元組內容，非與六個歷史預期雜湊核對。 |
+
+### Updated dependency register / 更新相依性登錄
+
+| Experiment / 實驗 | Updated evidence and scope / 更新證據與範圍 | Status / 狀態 |
+|---|---|---|
+| N03 | WFDB physical signals; NPY producer path reconciled with N06. Historical local source calibration not established. / WFDB 實體訊號；生產路徑已核對，但歷史來源校準未明。 | PROVENANCE_UNRESOLVED |
+| N05 | Explicit digital/1,000 conversion source agrees with sampled official convention; exact original chunks unresolved. / 明確除以 1,000 與抽樣官方慣例一致；原始分塊未明。 | PROVENANCE_UNRESOLVED (chunk identity / 分塊身分) |
+| N06 / N08 | Different storage pathways, shared frozen RMS. N06 original export omitted waveform-array hash; N08 chunk identities remain unresolved. Preserve recorded comparisons as complete-pipeline comparisons, not architecture-only causality. / 不同儲存途徑及共用 RMS；N06 原匯出未雜湊陣列，N08 分塊身分未明。保留完整流程比較，不主張僅架構造成差異。 | PROVENANCE_UNRESOLVED |
+| N07 | Chunk loaders and shared RMS references in historical source; renderer includes percentile and axis-limit logic. Exact final renderer/cache lineage and gain invariance not established. / 分塊讀取、RMS 參照及百分位／座標範圍程式已定位；最終繪圖與快取來源及增益不變性未明。 | PROVENANCE_UNRESOLVED |
+| N09 / N15 | Inherit input-provenance qualifications; saved statistical results preserved. / 承接上游來源限制，保留既有統計結果。 | PROVENANCE_UNRESOLVED |
+| N10 | Uses Kaggle preprocessing/pre-existing age-color and grayscale caches; source references cache manifests and checkpoint hashes. Equal notebook copies do not establish original cache identity. / 使用 Kaggle 前處理及既有年齡色彩與灰階快取；程式參照清單及權重雜湊；副本相等非快取一致性證明。 | PROVENANCE_UNRESOLVED |
+| N11 Candidate C and N12 classification evaluation | Rebuilt source references N06 recovery NPY, percentile-based rendering and expected missing historical training-cache manifest. Previously verified frozen test results retained; ideal positive uniform scaling cancellation is conditional and not bitwise equivalence. / 重建程式參照復原 NPY、百分位繪圖及缺失歷史訓練快取清單；保留已核對測試結果，理想正比例增益抵銷非位元組等同。 | PROVENANCE_UNRESOLVED |
+| N12 posterior and N13B | Sampled fivefold scale issue in header-decoding pathway; original cache numerical reproduction preserved; physical amplitude interpretation qualified, full-cohort correction and measured posterior fidelity not established. / 標頭解碼途徑抽樣五倍差異；保留快取數值重現，限定振幅解讀；全族群校正及實測忠實度未建立。 | CONFIRMED_AFFECTED (sampled pathway only / 僅抽樣途徑) |
+| N14 v2/v4 | Both recovered sources reference processed NPY, per-lead percentiles, clipping/normalized geometry and Candidate C checkpoints. No additional inference; inherits cache and source limitations. / 兩版均參照陣列、逐導程百分位、截幅／正規化幾何及 Candidate C 權重；承接快取來源限制。 | PROVENANCE_UNRESOLVED |
+| N16 / N16S | Directly inspected public documents describe median-centered nominal fixed ±2 mV display, PTB-XL+ ECGDeli fiducials and quantitative feature codes; official mirror byte parity unverified. Historical clipping >1%: 389/17,083 train and 39/2,146 development-validation. Fresh-runtime 480/480 probability tolerance passes establish sampled reproducibility only. N12 fivefold discrepancy has not been demonstrated in N16. / 直接查閱文件：中位數置中名目固定 ±2 mV、PTB-XL+ 特徵點及定量代碼，官方鏡像位元組一致未明；歷史截幅與抽樣重現不證明校準；N16 未證實繼承五倍偏差。 | POTENTIALLY_AFFECTED |
+
+No entire model experiment is classified VERIFIED_UNAFFECTED; no new training, inference, waveforms, label generation, fold-10 selection or cache modification took place. This bounded source investigation can be closed with limitations rather than repeatedly seeking an unrecorded training-time hash. Private Terminal transcripts should be preserved separately alongside Version 8; no raw signals, record IDs or private packages are published. / 未將任何完整模型實驗列為已驗證無影響；無新增訓練、推論、波形、標籤、fold-10 選模或快取修改。有限來源稽核可帶限制結案，不反覆尋找未記錄的訓練時雜湊；私下另存終端機紀錄，不公開訊號、紀錄識別碼或私人封存。
+
+**Release decision / 放行判定:** preserve all historical artifacts and existing results with these qualifications. Georgia remains **HOLD** until the technical, clinical, statistical and institutional release gates are met. N14/N15/N16S documentation can continue independently. / 保留歷史產物與結果並加註限制；Georgia 仍須待技術、臨床、統計及機構條件滿足方可放行；N14/N15/N16S 文件工作可獨立進行。
