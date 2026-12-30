@@ -15,8 +15,8 @@ Thesis supervisor: Prof. Henry Horng-Shing Lu
 Clinical advisor: Dr. Tsai  
 臨床顧問：Dr. Tsai
 
-Documentation updated: 29 December 2026  
-文件更新日期：2026 年 12 月 29 日
+Documentation updated: 30 December 2026  
+文件更新日期：2026 年 12 月 30 日
 
 > This repository includes the locked Candidate C protocol, the renderer used for evaluation, a patient-bootstrap scoring command and 24 published aggregate results.  
 > 本儲存庫收錄 Candidate C 的鎖定流程、評估時使用的繪圖程式、病人群集重抽樣計分工具，以及 24 列已公布的彙總結果。
@@ -47,6 +47,8 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
 ## Documentation / 文件導覽
 
 - [Notebook 16 physiological coloring experiment / 第 16 號筆記本生理著色實驗](docs/notebook16_physiological_coloring.md) — six-arm development-validation evidence, five figures and private-archive provenance / 六組開發驗證實驗、五張圖及私人封存來源追溯。
+
+- [Notebook 16 supplementary post-QC audit / 第 16 號筆記本追加品質稽核](docs/notebook16_supplementary_post_qc_audit.md) — descriptive engineering audit and sampled CPU recovery; five supplementary figures / 工程描述性稽核與抽樣 CPU 復原；五張補充圖。
 
 - [Thesis results and literature comparisons / 論文結果與文獻比較](docs/thesis_comparisons.md)  
   Compare waveform, age-color, fixed lead-color and QT pseudocolor studies with their task and cohort limits.  

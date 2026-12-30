@@ -11,6 +11,12 @@ These figures show recorded PTB-XL training ECGs, signal-processing experiments,
 
 [All five exact saved publication-figure previews, methods and limitations / 五張原始保存之出版圖預覽、方法及限制](notebook16_physiological_coloring.md). This is fold-9 development-validation evidence, not held-out fold-10 or clinical validation. / 此為第 9 折開發驗證證據，並非第 10 折保留測試或臨床驗證。
 
+## Notebook 16S — supplementary post-QC figures / 第 16S 號筆記本追加品管圖集
+
+[![N16S diagnosis-associated physiological color coverage](figures/n16s-diagnosis-stratified-coverage.png)](notebook16_supplementary_post_qc_audit.md)
+
+[Five supplementary figures and bounded fresh-runtime CPU reproduction / 五張補充圖與範圍受限的全新環境 CPU 重現](notebook16_supplementary_post_qc_audit.md). Descriptive, post-hoc development-cohort audits only; not clinical segmentation validation. / 僅開發族群之事後描述性稽核，並非臨床分段驗證。
+
 ## Candidate C color and luminance grayscale / Candidate C 彩色與亮度灰階
 
 The two images below come from the same recorded training ECG. They use the same geometry, with each row showing ten seconds of one lead. Fixed colors distinguish leads. The right image uses PIL luminance conversion of the left image, replicated into three channels. Per-lead percentile scaling makes wave shape visible at this resolution and prevents comparison of absolute mV between rows. [1,3]  

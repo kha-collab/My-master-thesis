@@ -63,8 +63,8 @@ D5 在各導程波形墨跡位置內循環移動色彩序列，抽樣核對導�
 The fiducials are algorithm-derived, not independent expert annotations. Conservative ordinal association requires equal marker counts and compatible global/lead R anchors; neutral or rejected intervals can reflect difficult rhythms, absent waves, ectopy, or delineation failure. Thus D1 may encode timing and morphology as well as the segmentation algorithm's missingness or rejection patterns. D1−D0 evaluates a combined information/representation intervention, not decorative color alone. The local PTB-XL+ mirror hashes are documented, but official-release byte parity remains unverified.  
 特徵點由演算法產生，並非獨立專家標註。保守的序位對應要求標記數相等及全域／導程 R 波錨點相容；中性或拒絕區間可能反映困難心律、波形缺失、異位心搏或分段失敗。因此 D1 可能同時編碼時序、形態，以及分段演算法的缺失或拒絕模式。D1−D0 評估的是資訊與表示方式結合的介入，而非裝飾性顏色本身。已記錄 PTB-XL+ 在地鏡像雜湊，但與官方版本的位元組一致性仍未核對。
 
-ST_Elev feature availability in the frozen development data (recorded Cells 14 and 21A) is structured, not isolated lead-level missingness. Code 0 explicitly denotes missing data. Neither the missingness mechanism nor diagnostic association has yet been independently established.  
-凍結開發資料中 ST_Elev 特徵的可用性（第 14、21A 格記錄）呈結構性缺失，而非零星導程缺失。代碼 0 明確表示缺失。缺失機制及其與診斷的關聯仍未獨立建立。
+ST_Elev feature availability in the frozen development data (recorded Cells 14 and 21A) is structured, not isolated lead-level missingness. Code 0 explicitly denotes missing data. The subsequent [N16S audit](notebook16_supplementary_post_qc_audit.md) describes diagnosis-associated missingness; its mechanism remains unestablished.  
+凍結開發資料中 ST_Elev 特徵的可用性（第 14、21A 格記錄）呈結構性缺失，而非零星導程缺失。代碼 0 明確表示缺失。後續 [N16S 稽核](notebook16_supplementary_post_qc_audit.md) 描述診斷相關缺失；其機制仍未建立。
 
 | Split / 切分 | All 12 ST features available / 12 導程皆可用 | All 12 missing / 12 導程皆缺失 | Missing proportion / 缺失比例 |
 |---|---:|---:|---:|
@@ -189,16 +189,16 @@ The public PNGs above are the exact five embedded display images from Cell 29 in
 | Publication evidence / 出版圖表證據 | `948d9cf013a3abd2e4a0ff380857112866110de21126af340688b2afe21ee442` |
 | Final reproducibility package / 最終重現包 | `348db9994f6103488d9f895ab9b8556ccb81bc3a1f593fc98805c05fbc119caf` |
 
-Fresh-runtime recovery and full independent retraining were not tested. The private final package references, but does not duplicate, the large compact and physiological-mask caches. Hashes document artifact identity, not clinical correctness.  
-尚未執行全新環境復原或完整獨立重新訓練。私人最終包引用大型精簡快取及生理遮罩快取，但不重複儲存。雜湊證明產物身分，而非臨床正確性。
+At Version 4, fresh-runtime recovery and independent retraining had not been tested. The subsequent [N16S supplementary audit](notebook16_supplementary_post_qc_audit.md) verified fresh-runtime artifact recovery and sampled CPU inference; full fresh-runtime validation inference and independent retraining remain untested. The private final package references, but does not duplicate, the large compact and physiological-mask caches. Hashes document artifact identity, not clinical correctness.  
+第 4 版尚未測試全新環境復原及獨立重新訓練。後續 [N16S 補充稽核](notebook16_supplementary_post_qc_audit.md) 已核對全新環境產物復原及抽樣 CPU 推論；全新環境完整驗證集推論及獨立重新訓練仍未測試。私人最終包引用大型精簡快取及生理遮罩快取，但不重複儲存。雜湊證明產物身分，而非臨床正確性。
 
 ## 7. Independent project QC and next steps / 專案獨立品管與後續工作
 
 A separate QC assistant's review of Version 4 reported computational integrity PASS, statistical interpretation conditional PASS, and unresolved clinical segmentation validity and independent generalizability. It reported regenerating the patient-draw fingerprint and testing weighted metric implementations on 200 synthetic cases against explicitly expanded calculations (maximum absolute discrepancy approximately 2.22 × 10⁻¹⁶). This is an independent project-level code/record review, not an external replication of training; the reviewer did not directly inspect the final archive bytes. The locally verified private copies remain the authoritative archive evidence. No result, frozen checkpoint or protocol was changed in response to the review.  
 另一品管助理對第 4 版的審閱報告指出：運算完整性通過、統計解讀有條件通過，臨床分段有效性與獨立泛化仍未解決。其報告重現病人抽樣指紋，並將 200 組合成案例的加權指標與明確展開計算比對（最大絕對差異約 2.22 × 10⁻¹⁶）。此為專案層級獨立程式與紀錄審閱，非外部重新訓練；審閱者未直接檢視最終壓縮檔位元組。經本機核對之私人副本仍為封存證據依據。此次審閱未修改任何結果、凍結檢查點或流程。
 
-Priority: bounded fresh-runtime recovery and descriptive diagnosis-stratified missingness/coverage analysis, followed by supervisor review. These are proposed follow-up audits, not completed experiments. No new training or fold-10 modeling/evaluation is authorized by this documentation update.  
-優先順序：範圍受限的全新環境復原、依診斷分層的缺失與覆蓋率描述性分析，之後由指導教授及臨床顧問審閱。此為建議追加稽核，非已完成實驗。本次文件更新不授權新增訓練或第 10 折建模／評估。
+**30 December follow-up:** bounded fresh-runtime artifact recovery, descriptive diagnosis-stratified missingness/coverage analysis and sampled six-arm CPU inference are documented in the [N16S supplementary audit](notebook16_supplementary_post_qc_audit.md). The standalone recovery notebook has been constructed and syntax-checked, but an end-to-end fresh run remains pending. Supervisor and clinical-advisor review remain appropriate next steps. No new training or fold-10 modeling/evaluation is authorized by this documentation update.  
+**12 月 30 日追蹤：** 範圍受限的全新環境產物復原、依診斷分層之缺失與覆蓋率描述性分析及六組抽樣 CPU 推論已記錄於 [N16S 補充稽核](notebook16_supplementary_post_qc_audit.md)。獨立復原筆記本已建立及通過語法檢查，但全新環境端到端執行仍待完成。後續仍需指導教授及臨床顧問審閱。本次文件更新不授權新增訓練或第 10 折建模／評估。
 
 
 - **Development only:** preserve the separation from N06/N08/N11 fold-10 findings. Do not rank N16 against those test results or use N16 to claim independent generalization. / **限開發階段：** 與 N06、N08、N11 的第 10 折結果分開呈現，不直接排序或宣稱獨立泛化。
