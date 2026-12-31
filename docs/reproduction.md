@@ -1,5 +1,8 @@
 # Reproduction guide — evidence-first release plan / 重現指南 — 證據優先發布計畫
 
+> **Micro-QC 07:** Six local and mounted OneDrive packages and three consolidation files passed reported checksum checks. A [read-only local checksum verifier](../scripts/verify_qc_checksums.py) is available; remote restore and travel-device offline access remain untested. [Closeout and remaining boundaries](micro_qc_20261231.md).  
+> **Micro-QC 07：** 回報六組本機及掛載 OneDrive 工作包及三個整合檔校驗通過。提供[本機唯讀校驗工具](../scripts/verify_qc_checksums.py)；遠端還原及旅行裝置離線存取仍未測試。[結案與剩餘界線](micro_qc_20261231.md)。
+
 > **31 December 2026 — calibration QC:** The historical N06 training-array hash was not recorded; the exact N08 chunks and Candidate C training-image manifest remain unresolved. A rebuilt artifact cannot retroactively certify historical identity. [Scope and dependency matrix](calibration_provenance_qc.md).  
 > **2026 年 12 月 31 日 — 校準品管：** 歷史 N06 訓練陣列未記錄雜湊；N08 原分塊與 Candidate C 訓練影像清單未明。重建產物不能回溯證明歷史身分。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
 

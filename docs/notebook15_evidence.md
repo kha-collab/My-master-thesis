@@ -1,6 +1,9 @@
 # Notebook 15 — Evidence synthesis and reproducibility
 # 第 15 號筆記本：證據整合與可重現性
 
+> **Micro-QC 06–07:** The bounded historical match search is closed with limitations: the prediction candidates and handoff are fingerprinted, but original ordered pairs and matching implementation remain unrecovered. N09 Mac/Kaggle bytes differ; N15 bytes match. Primary full-cohort and Candidate C saved-prediction recalculations are unchanged. N14 aggregate reconciliation is now 390/390; its corrected figure has a verified fingerprint, but V4 region notes and clinical morphology remain pending. [Consolidated closeout](micro_qc_20261231.md).  
+> **Micro-QC 06–07：** 限定歷史配對搜尋帶限制結案：候選預測及交接報告均有指紋，但未取得原始有序配對及配對實作。N09 本機／Kaggle 位元組不同；N15 相同。主要完整族群及 Candidate C 保存預測重算結果不變。N14 彙總核對現為 390/390；修正圖已有校驗指紋，但 V4 區域註記及臨床形態仍待完成。[整合結案](micro_qc_20261231.md)。
+
 > **31 December 2026 — calibration QC:** N06 minus N08 is a historical complete-pipeline comparison, including differing preprocessing/storage pathways, architectures and representations. Saved-prediction reproduction does not establish correct physical input calibration. Candidate C gray-minus-color results are likewise retained with their cache-provenance limitation. [Scope and dependency matrix](calibration_provenance_qc.md).  
 > **2026 年 12 月 31 日 — 校準品管：** N06 減 N08 為歷史完整流程比較，包含不同前處理／儲存途徑、架構及表示方式。保存預測重算不證明實體輸入校準正確。Candidate C 灰階減彩色結果亦在其快取來源限制下保留。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
 

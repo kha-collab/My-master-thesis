@@ -1,5 +1,8 @@
 # ECG voltage calibration provenance — QC decision / 心電圖電壓校準來源 — 品管判定
 
+> **Micro-QC closeout, 31 December:** The six bounded evidence investigations and local preservation checks are complete. The surviving N03 array matched all 480,000 values for 16 official training records; N05 metadata recovered 10/10, with 44/44 chunk names and sizes. The original N11 protocol was also hash-verified directly from the repository. These strengthen provenance but do not establish full historical waveform/cache identity or release Georgia inference. [Detailed bilingual closeout](micro_qc_20261231.md).  
+> **12 月 31 日微型品管結案：** 六項限定證據調查及本機保存核對已完成。現存 N03 陣列之 16 筆官方訓練紀錄共 480,000 值完全相符；N05 復原 10/10 中繼資料及 44/44 分塊名稱與大小。另直接核對儲存庫內 N11 原始流程雜湊。此加強來源追溯，但不證明完整歷史波形／快取身分，亦不放行 Georgia 推論。[雙語詳細結案](micro_qc_20261231.md)。
+
 **31 December 2026 (Taipei) · Conditional PASS for historical thesis consolidation; Georgia inference HOLD.**  
 **2026 年 12 月 31 日（台北時間）· 歷史論文證據整合有條件通過；Georgia 推論暫緩。**
 

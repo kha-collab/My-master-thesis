@@ -1,5 +1,8 @@
 # PTB-XL preprocessing record / PTB-XL 前處理紀錄
 
+> **Micro-QC 01–02 follow-up:** 16 sampled training records matched official header and waveform bytes; reconstructed N03 rows matched 480,000/480,000 float32 values. The ten N05 metadata files are recovered, including the digital/1,000 conversion config and freeze state (21,799 processed, 21,798 ready, 247 extreme flags retained). All 44 chunk names/sizes match, not necessarily historical bytes. [Closeout](micro_qc_20261231.md).  
+> **Micro-QC 01–02 追加結果：** 16 筆抽樣訓練紀錄與官方標頭及波形位元組相符；N03 重建列 480,000/480,000 float32 值相同。已復原十份 N05 中繼資料，含數位值除以 1,000 設定及凍結狀態（21,799 筆前處理、21,798 筆可用、247 筆極值標記保留）。44 個分塊名稱與大小相符，非歷史位元組證明。[結案](micro_qc_20261231.md)。
+
 > **31 December 2026 — calibration QC:** The frozen filter/resampling specification remains unchanged. N03 and N05 decoding conventions and the historical input bytes are distinct provenance questions; mV and amplitude flags below describe the intended or historical convention, not independently established full-cohort physical calibration. [Scope and dependency matrix](calibration_provenance_qc.md).  
 > **2026 年 12 月 31 日 — 校準品管：** 凍結濾波／重取樣規格維持不變。N03 與 N05 解碼慣例及歷史輸入位元組身分為不同來源問題；下列 mV 與振幅標記描述預定或歷史慣例，非獨立建立之全族群實體校準。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
 

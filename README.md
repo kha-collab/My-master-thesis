@@ -27,6 +27,22 @@ Documentation updated: 31 December 2026
 > **QC update (31 December 2026):** N13H found a fivefold local-versus-official voltage-conversion discrepancy in 40 sampled training ECGs. Historical pipeline provenance and physical calibration remain qualified; saved-prediction results are retained, synthetic posterior amplitudes are not clinically validated, and Georgia inference remains on HOLD. [Read the bilingual calibration dependency matrix](docs/calibration_provenance_qc.md).  
 > **品管更新（2026 年 12 月 31 日）：** N13H 於 40 筆抽樣訓練 ECG 發現本地與官方電壓換算相差五倍。歷史流程來源及實體校準仍受限制；保留保存預測結果，合成後壁振幅未經臨床驗證，Georgia 推論仍暫緩。[閱讀雙語校準相依性矩陣](docs/calibration_provenance_qc.md)。
 
+## Micro-QC closeout (31 December 2026) / 微型品管結案（2026 年 12 月 31 日）
+
+**Six bounded investigations closed; six local and mounted OneDrive evidence packages verified in the reported closeout. Conditional PASS for historical thesis consolidation, not clinical approval.**  
+**六項限定調查已結案；回報結案中六組本機及掛載 OneDrive 證據包核對通過。歷史論文整合有條件通過，非臨床核准。**
+
+| Evidence / 證據 | Latest outcome / 最新結果 |
+|---|---|
+| N03–N06 training sample / 訓練抽樣 | 16/16 official records, 480,000/480,000 float32 values matched / 官方紀錄及數值全數相符 |
+| N05–N08 provenance / 來源追溯 | 10/10 metadata recovered; 44/44 names and sizes / 中繼資料復原、分塊名稱與大小核對 |
+| N11 cache / 快取 | 144/144 recorded entries agree with completed working manifest; exact training cache still missing / 記錄相符，確切訓練快取仍缺 |
+| N12–N13B | Numerical tolerance passed; conditional amplitude scenario only / 數值容許值通過；僅條件式振幅情境 |
+| N14 XAI | 390/390 aggregate rows reproduced; clinical review pending / 彙總列重現；臨床審閱待辦 |
+| N09 matching / 配對 | Search closed; original pairs unavailable / 搜尋結案；原始配對未取得 |
+
+[Read the full bilingual QC report, flowchart, threshold table and verification guide / 閱讀完整雙語品管報告、流程圖、門檻表及核對指南](docs/micro_qc_20261231.md)
+
 ## Supplementary development result · Notebook 16 / 補充開發成果 · 第 16 號筆記本
 
 [![Six matched ECG representations, absolute macro AUROC, AP and Brier with paired-patient bootstrap intervals / 六組配對心電圖表示之宏平均 AUROC、AP 與 Brier 信賴區間](docs/figures/n16-six-arm-performance.png)](docs/notebook16_physiological_coloring.md)
@@ -48,6 +64,8 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
 波形改編自 Wagner 等人之 [PTB-XL v1.0.3](https://doi.org/10.13026/kfzx-aw45)，採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。
 
 ## Documentation / 文件導覽
+
+- [Micro-QC consolidated closeout / 微型品管整合結案](docs/micro_qc_20261231.md) — recovered provenance, numerical checks, residual limitations and private archive fingerprints / 復原來源、數值核對、剩餘限制及私人封存指紋。
 
 - [Calibration provenance and final QC matrix / 電壓校準來源及最終品管矩陣](docs/calibration_provenance_qc.md) — thesis claim boundaries and Georgia HOLD / 論文論述界線與 Georgia 暫緩。
 
@@ -119,7 +137,7 @@ The broader research question asks which spatial or physiological information a 
 | Frozen source rate / 凍結前原始取樣率 | 500 Hz |
 | Frozen output rate / 凍結後輸出取樣率 | 250 Hz |
 | Output shape / 輸出形狀 | 2,500 × 12 |
-| Physical unit / 物理單位 | mV |
+| Intended physical unit / 預定物理單位 | mV (historical calibration qualified / 歷史校準有條件) |
 | Lead order / 導程順序 | I, II, III, aVR, aVL, aVF, V1–V6 |
 | Preprocessing exclusion / 前處理排除 | ECG 12722 / patient 2818, low-variance/flat V5 |
 | Preprocessing-ready cohort / 前處理後可用 cohort | 21,798 ECGs; 18,868 patients |

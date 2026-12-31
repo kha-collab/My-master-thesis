@@ -1,5 +1,8 @@
 # Notebook 13 — Validation evidence | 驗證證據
 
+> **Micro-QC 01–07:** The bounded downstream evidence recovery has closed, with all six local and mounted OneDrive packages checksum-verified in the reported runs. Physical calibration remains conditional; measured posterior reference and Georgia release gates remain unresolved. [Detailed closeout](micro_qc_20261231.md).  
+> **Micro-QC 01–07：** 限定範圍下游證據復原結案；回報執行中六組本機及掛載 OneDrive 工作包皆通過校驗。實體校準仍有條件；實測後壁參考及 Georgia 放行條件仍未解。[詳細結案](micro_qc_20261231.md)。
+
 > **31 December 2026 — calibration QC:** The later N13H Cells 09–11B checks and separate transcript preservation are documented in the release-gate register. Evidence recovery is closed with limitations, not proof of full-cohort physical calibration; Georgia remains HOLD. [Scope and dependency matrix](calibration_provenance_qc.md).  
 > **2026 年 12 月 31 日 — 校準品管：** 後續 N13H 第 09–11B 格核對及獨立紀錄保存已載於放行登錄。證據復原帶限制結案，非全族群實體校準證明；Georgia 仍暫緩。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
 

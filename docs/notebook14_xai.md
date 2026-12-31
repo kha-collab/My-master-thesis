@@ -1,5 +1,8 @@
 # Notebook 14 — Candidate C fold-9 XAI pilot / 第 14 號筆記本：Candidate C 第 9 折 XAI 先導分析
 
+> **Micro-QC 05:** 390/390 aggregate rows and 30/30 case–arm contrasts reproduced from archived case effects (12 random masks averaged within each ECG–arm–target group), and 108 CAM checksum entries matched. All 15 grayscale edits changed zero pixels. The V2/V4 local notebook copies lack saved output; historical parity is reported, not newly reverified. Clinical morphology and V4 figure-region confirmation remain pending. [Closeout](micro_qc_20261231.md).  
+> **Micro-QC 05：** 封存個案效果重現 390/390 彙總列及 30/30 個案–組別對比（每 ECG–模型–目標組先平均 12 個隨機遮罩），108 筆 CAM 校驗碼相符。15 筆灰階介入均無像素變更。本機 V2/V4 筆記本無保存輸出；歷史機率一致性為回報結果，非本次重新核實。臨床形態及 V4 圖區域確認仍待完成。[結案](micro_qc_20261231.md)。
+
 > **31 December 2026 — calibration QC:** Fold-9 probability parity and exploratory XAI findings are unchanged. Candidate C adaptive rendering and historical waveform/cache provenance limit physical amplitude interpretation; clinical morphology adjudication remains pending. [Scope and dependency matrix](calibration_provenance_qc.md).  
 > **2026 年 12 月 31 日 — 校準品管：** 第 9 折機率一致性及探索性 XAI 結果不變。Candidate C 自適應繪圖及歷史波形／快取來源限制實體振幅解讀；臨床形態審定仍待完成。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
 

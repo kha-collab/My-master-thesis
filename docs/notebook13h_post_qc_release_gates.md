@@ -1,5 +1,8 @@
 # N13H post-QC calibration and release-gate register / N13H 品質審查後校準與放行登錄
 
+> **Micro-QC follow-up (31 December):** Evidence recovery and preservation are complete within the bounded scope, not technical or clinical release. The additional sampled N03 and N05 metadata evidence supports historical pathway provenance; full original-array and chunk identity are not established. No Georgia inference is authorized by this update. [Closeout](micro_qc_20261231.md).  
+> **微型品管追加（12 月 31 日）：** 限定範圍內證據復原及保存完成，非技術或臨床放行。追加 N03 抽樣及 N05 中繼資料證據支持歷史途徑來源；原始完整陣列與分塊身分未建立。本更新不授權 Georgia 推論。[結案](micro_qc_20261231.md)。
+
 > **31 December 2026 — calibration QC:** All 13 labeled audit stages are accounted for through saved outputs and recovered conversation transcripts. The researcher reported local checksum parity and completed cloud sync; remote restoration and raw-log identity are not independently established. No gate is released by evidence preservation. [Scope and dependency matrix](calibration_provenance_qc.md).  
 > **2026 年 12 月 31 日 — 校準品管：** 13 個標識稽核階段皆有保存輸出或復原對話紀錄。研究者回報本機雜湊一致及完成雲端同步；遠端還原與原始紀錄身分未獨立建立。證據保存不等同放行。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
 

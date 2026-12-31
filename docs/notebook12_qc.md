@@ -1,5 +1,8 @@
 # Notebook 12 | Posterior-lead QC and classifier evaluation / 後壁導程品管與分類器評估
 
+> **Micro-QC 04:** Historical numerical evidence reconciled all 21,387 records and the 514 initial fingerprint discrepancies. A conditional division of archived peaks by five yields four rather than 38 record peaks above the strict 20 threshold, only if uniform scale and linearity assumptions hold. This is not an empirically corrected cache; all original flags and records remain. [Conditional threshold table](micro_qc_20261231.md).  
+> **Micro-QC 04：** 歷史數值證據核對 21,387 筆及初始 514 筆指紋差異。僅在一致尺度及線性假設成立下，封存峰值除以五後大於紀錄層級 20 門檻者為四筆而非 38 筆。此非實證校正快取；原有標記及紀錄均保留。[條件式門檻表](micro_qc_20261231.md)。
+
 > **31 December 2026 — calibration QC:** All amplitude flags below are historical values under the original header decoding; 38/7/4 counts and all retained records are unchanged. N13H established a sampled fivefold conversion discrepancy, not corrected full-cohort amplitudes. Candidate C classification is a separate analysis. [Scope and dependency matrix](calibration_provenance_qc.md).  
 > **2026 年 12 月 31 日 — 校準品管：** 下列振幅標記皆為原始標頭解碼下之歷史值；38/7/4 筆計數及保留紀錄維持不變。N13H 建立抽樣五倍換算差異，非校正後全族群振幅。Candidate C 分類為不同分析。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
 

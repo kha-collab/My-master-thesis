@@ -1,5 +1,8 @@
 # Run the Candidate C checks / 執行 Candidate C 品管檢查
 
+> **Micro-QC 03:** Original October protocol raw SHA-256 was directly verified from the repository; 144/144 partial chunk records match the completed 301-chunk working manifest. The exact training-referenced cache manifest is still absent. November protocol reconciliation evidence is incomplete; no later authorization or actual cache binding is inferred. [Closeout](micro_qc_20261231.md).  
+> **Micro-QC 03：** 已直接核對儲存庫內 10 月原始流程之 SHA-256；部分清單 144/144 分塊紀錄與完整 301 分塊工作清單相符。訓練引用的確切快取清單仍缺失。11 月流程調和證據不完整，不推論後續授權或實際快取綁定。[結案](micro_qc_20261231.md)。
+
 > **31 December 2026 — calibration QC:** Per-lead percentile normalization can cancel a positive uniform gain in ideal arithmetic, but historical pixel or probability invariance is unverified. The missing N11 training-image manifest is separate from N12 posterior-cache calibration. [Scope and dependency matrix](calibration_provenance_qc.md).  
 > **2026 年 12 月 31 日 — 校準品管：** 逐導程百分位正規化在理想算術下可抵銷正比例增益，但歷史像素或機率不變性未驗證。N11 訓練影像清單缺失與 N12 後壁快取校準為不同問題。 [範圍與相依性矩陣](calibration_provenance_qc.md)。
 
