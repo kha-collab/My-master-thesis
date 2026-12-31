@@ -17,6 +17,10 @@ The [notebook figure gallery / 筆記本圖集](../notebook_figures.md) shows re
 See the [bilingual thesis literature collection / 雙語論文文獻專區](literature/README.md) for verified citations, N16 prior work, clinical evidence and manuscript guidance.  
 已核對引用、N16 相關先例、臨床證據及論文寫作建議見雙語文獻專區。
 
+
+The [ECG and medical AI textbook / 心電圖與醫療人工智慧教科書](textbook/README.md) develops the same subjects from high-school foundations to research. Chapters pair English with Traditional Chinese and include calculations, examples and review questions.  
+新教材由高中程度一路銜接至研究主題，每章以英繁對照，並含計算、實作及複習題。
+
 ## References / 參考資料
 
 1. Wagner et al. PTB-XL v1.0.3, the exact dataset release used for the project. / 本專案使用的資料集版本。[DOI 10.13026/kfzx-aw45](https://doi.org/10.13026/kfzx-aw45)

@@ -80,6 +80,7 @@ Waveforms adapted from Wagner et al., [PTB-XL v1.0.3](https://doi.org/10.13026/k
   Reference standards for external ECG classification, posterior leads and serum potassium.  
   外部心電圖分類、後壁導程與血清鉀研究的參考標準。
 - [Illustrated ECG knowledge section / 心電圖圖解知識專區](docs/knowledge/README.md)
+- [Bilingual ECG and medical AI textbook / 心電圖與醫療人工智慧雙語教材](docs/knowledge/textbook/README.md) — four initial chapters, runnable examples and the 13-volume curriculum / 首批四章、可執行範例及十三冊課程。
 - [Literature and clinical knowledge / 文獻與臨床知識](docs/knowledge/literature/README.md) — bilingual annotated sources, DOI register, N16 research gaps and manuscript citations / 雙語註解書目、DOI 登錄、N16 研究缺口及論文引用。
 - [Notebook figure gallery / 筆記本圖集](docs/notebook_figures.md)  
   Recorded training ECGs in color and matched grayscale, preprocessing examples and fold-10 reliability curves.  
