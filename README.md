@@ -15,8 +15,8 @@ Thesis supervisor: Prof. Henry Horng-Shing Lu
 Clinical advisor: Dr. Tsai  
 臨床顧問：Dr. Tsai
 
-Documentation updated: 31 December 2026  
-文件更新日期：2026 年 12 月 31 日
+Documentation updated: 1 January 2027  
+文件更新日期：2027 年 1 月 1 日
 
 > This repository includes the locked Candidate C protocol, the renderer used for evaluation, a patient-bootstrap scoring command and 24 published aggregate results.  
 > 本儲存庫收錄 Candidate C 的鎖定流程、評估時使用的繪圖程式、病人群集重抽樣計分工具，以及 24 列已公布的彙總結果。
@@ -26,6 +26,48 @@ Documentation updated: 31 December 2026
 
 > **QC update (31 December 2026):** N13H found a fivefold local-versus-official voltage-conversion discrepancy in 40 sampled training ECGs. Historical pipeline provenance and physical calibration remain qualified; saved-prediction results are retained, synthetic posterior amplitudes are not clinically validated, and Georgia inference remains on HOLD. [Read the bilingual calibration dependency matrix](docs/calibration_provenance_qc.md).  
 > **品管更新（2026 年 12 月 31 日）：** N13H 於 40 筆抽樣訓練 ECG 發現本地與官方電壓換算相差五倍。歷史流程來源及實體校準仍受限制；保留保存預測結果，合成後壁振幅未經臨床驗證，Georgia 推論仍暫緩。[閱讀雙語校準相依性矩陣](docs/calibration_provenance_qc.md)。
+
+## Research computing environment and data preservation / 研究運算環境與資料保存
+
+This thesis is conducted using a hybrid personal-computing and cloud-computing workflow. My primary local research workstation is an Apple Mac mini with the M2 Pro chip. I also use a 2018 11-inch iPad Pro for MATLAB-based signal-processing work and Kaggle cloud notebooks for preprocessing and NVIDIA CUDA-based deep-learning experiments.  
+本論文採用結合個人運算與雲端運算的研究流程。我的主要本機研究工作站為搭載 Apple M2 Pro 晶片的 Mac mini，另使用 2018 年款 11 吋 iPad Pro 進行 MATLAB 訊號處理，並透過 Kaggle 雲端筆記本執行前處理及使用 NVIDIA CUDA 的深度學習實驗。
+
+| Platform / 平台 | Software and environment / 軟體與環境 | Research role / 研究用途 |
+|---|---|---|
+| Apple Mac mini (M2 Pro) | macOS, Jupyter Notebook, Python, NumPy, SciPy | Main local workstation: ECG preprocessing (N03), data analysis, software development, QC and evidence management. / 主要本機工作站：心電圖前處理（N03）、資料分析、程式開發、品質管制及證據管理。 |
+| Apple iPad Pro 11-inch (2018) | MathWorks MATLAB environment / MathWorks MATLAB 環境 | Independent ECG preprocessing implementation and cross-environment numerical validation. / 獨立心電圖前處理實作與跨環境數值驗證。 |
+| Kaggle cloud notebooks / Kaggle 雲端筆記本 | Python, SciPy, PyTorch; NVIDIA CUDA GPU runtime when required / 視需要使用 NVIDIA CUDA GPU 執行環境 | Cloud-based preprocessing (N05), model training, inference, explainability and computational reproducibility experiments. / 雲端前處理（N05）、模型訓練、推論、可解釋性及運算可重現性實驗。 |
+| KMU institutional Microsoft OneDrive / 高雄醫學大學機構版 Microsoft OneDrive | University-provided 1 TB storage / 校方提供 1 TB 儲存空間 | Research results, selected checkpoints, notebook outputs, evaluation tables, figures, manifests and QC archive backups. / 研究結果、已選定模型權重、筆記本輸出、評估表格、圖表、清單及品管封存備份。 |
+| GitHub | Git version control / Git 版本控制 | Public research documentation, reviewed code, aggregate evidence and bilingual educational materials. / 公開研究文件、經審閱的程式碼、彙總證據及雙語教材。 |
+
+The Mac mini uses Apple Silicon, not an NVIDIA CUDA GPU. CUDA-based experiments therefore use Kaggle's cloud GPU environment rather than native CUDA execution on the Mac or iPad. The iPad is used to access the MathWorks MATLAB environment; this does not imply that the full MATLAB computational engine runs locally on the tablet.  
+Mac mini 採用 Apple Silicon，而非 NVIDIA CUDA GPU。因此，使用 CUDA 的實驗透過 Kaggle 雲端 GPU 環境執行，而非在 Mac 或 iPad 上原生執行 CUDA。iPad 用於存取 MathWorks MATLAB 環境，並不表示完整 MATLAB 運算引擎在平板本機執行。
+
+### Three preprocessing pathways and preservation / 三種前處理途徑與保存流程
+
+```mermaid
+flowchart TD
+    A["PTB-XL source / 原始資料"] --> B["Mac mini M2 Pro<br/>Jupyter + Python/SciPy"]
+    A --> C["2018 iPad Pro<br/>MathWorks MATLAB"]
+    A --> D["Kaggle cloud / 雲端<br/>Python/SciPy"]
+    B --> E["Reference preprocessing<br/>參考前處理 N03"]
+    C --> F["Independent validation<br/>獨立驗證"]
+    D --> G["Cloud preprocessing<br/>雲端前處理 N05"]
+    E --> H["Model development and QC<br/>模型開發及品管"]
+    F --> H
+    G --> H
+    H --> I["Kaggle NVIDIA CUDA as required<br/>依需求使用雲端 GPU"]
+    H --> J["Local research archive<br/>本機研究封存"]
+    I --> J
+    J --> K["KMU OneDrive 1 TB<br/>校方雲端備份"]
+    H --> L["Reviewed public evidence<br/>GitHub 審閱後公開證據"]
+```
+
+The three preprocessing implementations provide complementary reference, independent validation and cloud-production pathways. They should not be interpreted as proof of full historical byte identity or identical physical calibration. The recovered evidence and remaining input-provenance qualifications are documented in the [preprocessing record](docs/preprocessing.md) and [Micro-QC closeout](docs/micro_qc_20261231.md).  
+三種前處理實作分別提供參考、獨立驗證與雲端生產途徑，彼此互補；但不能視為歷史完整位元組一致或實體校準完全相同的證明。已復原證據與剩餘輸入來源限制記載於[前處理紀錄](docs/preprocessing.md)及[微型品管結案報告](docs/micro_qc_20261231.md)。
+
+Research artifacts are backed up using the university-provided OneDrive storage alongside local copies, with SHA-256 checks where documented. The December 31 closeout verified six QC packages and three consolidation files against local and mounted OneDrive copies; remote cloud restoration and travel-device offline access remain untested. Private or restricted evidence is not made public through GitHub, and any storage of controlled-access data remains subject to applicable institutional and data-use requirements.  
+研究產物除本機副本外，亦備份至校方提供的 OneDrive 儲存空間，並依紀錄執行 SHA-256 校驗。12 月 31 日結案已核對六組品管工作包及三份整合檔案的本機與掛載 OneDrive 副本；遠端雲端還原與旅行裝置離線存取尚未測試。私人或受限制的證據不透過 GitHub 公開，受管制資料的儲存須遵循適用的機構規範及資料使用要求。
 
 ## Micro-QC closeout (31 December 2026) / 微型品管結案（2026 年 12 月 31 日）
 
